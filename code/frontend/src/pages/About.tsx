@@ -2,7 +2,7 @@ import { T, useList } from "../editable";
 import { usePageMeta } from "../seo";
 import { useCollection, useRecord } from "../data";
 import { Picture } from "../picture";
-import type { Faq, Member, Product, Review, Shop } from "../lib/shop";
+import { ratingOf, type Faq, type Member, type Product, type Review, type Shop } from "../lib/shop";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
 import Rating from "../components/Rating";
@@ -25,6 +25,8 @@ export default function About() {
   const faqs = useCollection<Faq>("faqs", { pageSize: 20 }).items;
   const steps = useList<{ when: string; what: string }>("pages.about.steps");
   const nameOf = (id: string) => products.find((p) => p.id === id)?.name;
+  // One rating for the shop: its cakes' own counts added up.
+  const rated = ratingOf(products);
   return (
     <div className="pt-10">
       <section className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
@@ -44,8 +46,8 @@ export default function About() {
                 <T k="pages.about.fig_since" as="dt" className="mt-1 text-sm text-ink-soft" />
               </div>
               <div>
-                <dd className="text-4xl font-bold tabular-nums tracking-tight text-ink">{shop.rating}</dd>
-                <dt className="mt-1 text-sm text-ink-soft"><T k="pages.about.fig_rating" />{" "}<span className="tabular-nums">{shop.review_count}</span></dt>
+                <dd className="text-4xl font-bold tabular-nums tracking-tight text-ink">{rated.rating}</dd>
+                <dt className="mt-1 text-sm text-ink-soft"><T k="pages.about.fig_rating" />{" "}<span className="tabular-nums">{rated.count}</span></dt>
               </div>
             </dl>
           )}
@@ -89,7 +91,7 @@ export default function About() {
         <section id="reviews" className="pb-24">
           <div className="mb-10 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="text-[length:var(--size-h2)] leading-tight text-ink"><Weights k="pages.about.said" /></h2>
-            {shop && <p className="flex items-center gap-3 text-sm text-ink-soft"><Rating value={shop.rating} size={16} /><span className="font-semibold tabular-nums text-ink">{shop.rating}</span><span><span className="tabular-nums">{shop.review_count}</span>{" "}<T k="home.reviews.ratings" /></span></p>}
+            {rated.count > 0 && <p className="flex items-center gap-3 text-sm text-ink-soft"><Rating value={rated.rating} size={16} /><span className="font-semibold tabular-nums text-ink">{rated.rating}</span><span><span className="tabular-nums">{rated.count}</span>{" "}<T k="home.reviews.ratings" /></span></p>}
           </div>
           <Grid max={3} phone={1} count={reviews.length}>
             {reviews.map((r) => <ReviewCard key={r.id} review={r} cake={nameOf(r.cake)} />)}
