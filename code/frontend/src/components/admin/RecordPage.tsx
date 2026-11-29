@@ -28,14 +28,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardLayout, { type NavGroup } from "../DashboardLayout";
-import { Breadcrumb, Button, Confirm, Empty, Notice, PageHeader, Panel, Sections } from "./index";
-import { Form } from "./Form";
-import { fieldsOf, missing, titleOf, type FieldSpec } from "./fields";
-import { deleteRow, saveRow } from "./store";
+import { Breadcrumb, Button, Confirm, Empty, Notice, PageHeader, Panel } from "./index";
+import SectionedForm from "./SectionedForm";
+import { fieldsOf, titleOf, type FieldSpec } from "./fields";
+import { localGateway, UNREACHABLE, type Gateway } from "./gateway";
 import { useRecord, type Row } from "../../data";
 
 export default function RecordPage({
-  collection, id, nav, title, brand, fields, backTo, remove = true, children,
+  collection, id, nav, title, brand, fields, backTo, remove = true, children, gateway,
 }: {
   collection: string;
   /** From useParams(). */
@@ -50,13 +50,19 @@ export default function RecordPage({
   remove?: boolean;
   /** Under the form: related lists, a log, whatever this record has. */
   children?: React.ReactNode;
+  /** Where saves and deletes go. The in-memory store when not given. */
+  gateway?: Gateway;
 }) {
   const navigate = useNavigate();
+  const writes = gateway ?? localGateway(collection);
   const { item } = useRecord(collection, id);
   const specs = fields ?? fieldsOf(collection);
   const [values, setValues] = useState<Record<string, unknown>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  // A refusal or failure that belongs to no one field, and what it says.
+  const [failure, setFailure] = useState("");
   const [confirming, setConfirming] = useState(false);
 
   // The record arrives from the store; it changes when another screen edits
@@ -65,19 +71,35 @@ export default function RecordPage({
     if (item) setValues({ ...item });
   }, [item]);
 
-  function save() {
-    const bad = missing(specs, values);
-    setErrors(bad);
-    if (Object.keys(bad).length > 0) {
-      setSaved(false);
-      return;
+  async function save() {
+    setSaving(true);
+    setSaved(false);
+    setFailure("");
+    try {
+      const out = await writes.save({ ...(item ?? ({ id: id ?? "" } as Row)), ...values } as Row, item, specs);
+      setErrors(out.fields ?? {});
+      if (out.message) setFailure(out.message);
+      else setSaved(!out.fields || Object.keys(out.fields).length === 0);
+    } catch {
+      setFailure(UNREACHABLE);
+    } finally {
+      setSaving(false);
     }
-    saveRow(collection, { ...(item ?? ({ id: id ?? "" } as Row)), ...values } as Row);
-    setSaved(true);
   }
 
-  function destroy() {
-    if (item) deleteRow(collection, item.id);
+  async function destroy() {
+    if (!item) return;
+    setSaved(false);
+    try {
+      const out = await writes.remove(item);
+      if (out.message) {
+        setFailure(out.message);
+        return;
+      }
+    } catch {
+      setFailure(UNREACHABLE);
+      return;
+    }
     // Two calls, not navigate(backTo ?? -1): the router's delta overload
     // takes a number and its address overload a string, never a union.
     if (backTo) navigate(backTo);
@@ -88,27 +110,6 @@ export default function RecordPage({
     setValues((cur) => ({ ...cur, [key]: v }));
     setSaved(false);
   };
-
-  // The sections the fields ask for, in the order they first appear.
-  const areas: string[] = [];
-  for (const f of specs) {
-    const area = f.section ?? "";
-    if (area && !areas.includes(area)) areas.push(area);
-  }
-
-  const form = areas.length > 0
-    ? (
-      <Sections
-        tabs={areas.map((area) => ({
-          label: area,
-          content: (
-            <Form fields={specs.filter((f) => (f.section ?? "") === area)}
-              values={values} errors={errors} onChange={change} />
-          ),
-        }))}
-      />
-    )
-    : <Form fields={specs} values={values} errors={errors} onChange={change} />;
 
   return (
     <DashboardLayout title={title} nav={nav} brand={brand}>
@@ -128,17 +129,20 @@ export default function RecordPage({
               actions={
                 <>
                   {remove && <Button kind="quiet" icon="remove" onClick={() => setConfirming(true)}>Delete</Button>}
-                  <Button kind="primary" icon="check" onClick={save}>Save changes</Button>
+                  <Button kind="primary" icon="check" disabled={saving} onClick={() => void save()}>
+                    {saving ? "Saving…" : "Save changes"}
+                  </Button>
                 </>
               }
             />
             {saved && <Notice tone="done" onClose={() => setSaved(false)}>Saved.</Notice>}
-            <Panel>{form}</Panel>
+            {failure && <Notice tone="alert" onClose={() => setFailure("")}>{failure}</Notice>}
+            <Panel><SectionedForm fields={specs} values={values} errors={errors} onChange={change} /></Panel>
             {children}
             <Confirm
               open={confirming}
               onClose={() => setConfirming(false)}
-              onConfirm={destroy}
+              onConfirm={() => void destroy()}
               title={`Delete ${titleOf(item)}?`}
             />
           </>

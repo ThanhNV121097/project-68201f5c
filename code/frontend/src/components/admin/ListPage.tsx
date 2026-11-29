@@ -39,10 +39,10 @@ import { useState } from "react";
 import DashboardLayout, { type NavGroup } from "../DashboardLayout";
 import DataTable, { type Column } from "../DataTable";
 import TableFilters, { SearchBox, FilterSelect } from "../TableFilters";
-import { Button, Confirm, Empty, FormDialog, RowMenu } from "./index";
-import { Form } from "./Form";
-import { blank, columnsFromFields, fieldsOf, missing, titleOf, type FieldSpec } from "./fields";
-import { deleteRow, saveRow } from "./store";
+import { Button, Confirm, Empty, FormDialog, Notice, RowMenu } from "./index";
+import SectionedForm from "./SectionedForm";
+import { blank, columnsFromFields, fieldsOf, titleOf, type FieldSpec } from "./fields";
+import { localGateway, UNREACHABLE, type Gateway } from "./gateway";
 import { useCollection, type Filter, type Row } from "../../data";
 import { useTableQuery } from "../../lib/table";
 
@@ -52,9 +52,56 @@ export interface ListFilter {
   options: readonly (readonly [string, string])[];
 }
 
+type WriteNotice = { tone: "done" | "alert"; text: string } | null;
+
+/** What the last write said — "Saved.", or why a delete was refused — and the delete itself. */
+function useWriteNotice(writes: Gateway) {
+  const [notice, setNotice] = useState<WriteNotice>(null);
+  async function destroy(row: Row) {
+    try {
+      const out = await writes.remove(row);
+      setNotice(out.message ? { tone: "alert", text: out.message } : null);
+    } catch {
+      setNotice({ tone: "alert", text: UNREACHABLE });
+    }
+  }
+  return [notice, setNotice, destroy] as const;
+}
+
+/** Above the table: why the list could not load, then what the last write said. */
+function Notices({ error, notice, onClose }: { error: Error | null; notice: WriteNotice; onClose: () => void }) {
+  return (
+    <>
+      {error && <Notice tone="alert">The list could not be loaded: {error.message}</Notice>}
+      {notice && <Notice tone={notice.tone} onClose={onClose}>{notice.text}</Notice>}
+    </>
+  );
+}
+
+/** What an empty table says: nothing yet (with Add), or nothing matching (with Clear filters). */
+function NothingHere({ filtering, onClear, add }: { filtering: boolean; onClear: () => void; add: React.ReactNode }) {
+  return (
+    <Empty
+      title={filtering ? "Nothing matches those filters" : "Nothing here yet"}
+      note={filtering ? "Clear a filter to see more." : undefined}
+      action={filtering ? <Button onClick={onClear}>Clear filters</Button> : add}
+    />
+  );
+}
+
+function FilterSelects({ filters, get, set }: {
+  filters: readonly ListFilter[];
+  get: (key: string) => string;
+  set: (key: string, value: string) => void;
+}) {
+  return filters.map((f) => (
+    <FilterSelect key={f.key} label={f.label} value={get(f.key)} onChange={(v) => set(f.key, v)} options={f.options} />
+  ));
+}
+
 export default function ListPage({
   collection, title, nav, brand, columns, fields, filters = [], search = true,
-  searchPlaceholder, rowHref, add = true, remove = true, caption, actions, children,
+  searchPlaceholder, searchFields, rowHref, add = true, remove = true, caption, actions, children, gateway,
 }: {
   /** The collection this screen lists, as src/data/schema.json names it. */
   collection: string;
@@ -68,6 +115,8 @@ export default function ListPage({
   filters?: readonly ListFilter[];
   search?: boolean;
   searchPlaceholder?: string;
+  /** The fields the search box reads, when not every text field. */
+  searchFields?: readonly string[];
   /** Where a row opens. Without it the row does not open anywhere. */
   rowHref?: (row: Row) => string;
   /** False where records are not created here — an orders list. */
@@ -78,14 +127,18 @@ export default function ListPage({
   actions?: React.ReactNode;
   /** Above the table: a row of <Stat>, a notice, anything this list needs. */
   children?: React.ReactNode;
+  /** Where saves and deletes go. The in-memory store when not given. */
+  gateway?: Gateway;
 }) {
   const t = useTableQuery({ size: 20 });
+  const writes = gateway ?? localGateway(collection);
   const specs = fields ?? fieldsOf(collection);
   const where: Record<string, Filter | undefined> = {};
   for (const f of filters) where[f.key] = t.get(f.key);
-  const { items, total, pages, page, loading } = useCollection(collection, {
-    page: t.page, pageSize: t.size, sort: t.sort, q: t.q, where,
+  const { items, total, pages, page, loading, error } = useCollection(collection, {
+    page: t.page, pageSize: t.size, sort: t.sort, q: t.q, where, search: searchFields,
   });
+  const [notice, setNotice, destroy] = useWriteNotice(writes);
 
   // The record in the dialog: a row being edited, or a blank one to add.
   const [editing, setEditing] = useState<Row | null>(null);
@@ -97,18 +150,11 @@ export default function ListPage({
   return (
     <DashboardLayout title={title} nav={nav} brand={brand} actions={<>{actions}{addButton}</>}>
       {children}
+      <Notices error={error} notice={notice} onClose={() => setNotice(null)} />
       {(search || filters.length > 0) && (
         <TableFilters onClear={t.filtering ? t.clear : undefined}>
           {search && <SearchBox value={t.q} onChange={t.setQ} placeholder={searchPlaceholder} />}
-          {filters.map((f) => (
-            <FilterSelect
-              key={f.key}
-              label={f.label}
-              value={t.get(f.key)}
-              onChange={(v) => t.set(f.key, v)}
-              options={f.options}
-            />
-          ))}
+          <FilterSelects filters={filters} get={t.get} set={t.set} />
         </TableFilters>
       )}
 
@@ -135,26 +181,18 @@ export default function ListPage({
             ]}
           />
         )}
-        empty={
-          <Empty
-            title={t.filtering ? "Nothing matches those filters" : "Nothing here yet"}
-            note={t.filtering ? "Clear a filter to see more." : undefined}
-            action={t.filtering
-              ? <Button onClick={t.clear}>Clear filters</Button>
-              : addButton}
-          />
-        }
+        empty={<NothingHere filtering={t.filtering} onClear={t.clear} add={addButton} />}
       />
 
       {/* Keyed on the record, so opening another one starts from ITS values
           and not from what was typed into the last. */}
-      <RecordDialog key={editing?.id ?? "closed"} collection={collection} specs={specs} record={editing}
-        heading={title} onClose={() => setEditing(null)} />
+      <RecordDialog key={editing?.id ?? "closed"} gateway={writes} specs={specs} record={editing}
+        heading={title} onClose={() => setEditing(null)} onSaved={() => setNotice({ tone: "done", text: "Saved." })} />
 
       <Confirm
         open={confirming !== null}
         onClose={() => setConfirming(null)}
-        onConfirm={() => confirming && deleteRow(collection, confirming.id)}
+        onConfirm={() => confirming && void destroy(confirming)}
         title={confirming ? `Delete ${titleOf(confirming)}?` : ""}
       />
     </DashboardLayout>
@@ -166,27 +204,38 @@ export default function ListPage({
  * been typed, what was refused — belongs to ONE record and is thrown away
  * with it.
  */
-function RecordDialog({ collection, specs, record, heading, onClose }: {
-  collection: string;
+function RecordDialog({ gateway, specs, record, heading, onClose, onSaved }: {
+  gateway: Gateway;
   specs: readonly FieldSpec[];
   /** The row being edited, a row with no id to add one, or null when shut. */
   record: Row | null;
   heading: string;
   onClose: () => void;
+  onSaved: () => void;
 }) {
   const adding = !record?.id;
-  const [values, setValues] = useState<Record<string, unknown>>(() => (adding ? blank(specs) : { ...record }));
+  const [values, setValues] = useState<Record<string, unknown>>(() => (adding ? { ...blank(specs), ...gateway.defaults } : { ...record }));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [failure, setFailure] = useState("");
+  const [saving, setSaving] = useState(false);
   const roomy = specs.length > 5;
 
-  function save() {
-    const bad = missing(specs, values);
-    if (Object.keys(bad).length > 0) {
-      setErrors(bad);
-      return;
+  async function save() {
+    setSaving(true);
+    setFailure("");
+    try {
+      const out = await gateway.save({ ...(record ?? {}), ...values } as Row, adding ? undefined : (record ?? undefined), specs);
+      setErrors(out.fields ?? {});
+      if (out.message) setFailure(out.message);
+      else if (!out.fields || Object.keys(out.fields).length === 0) {
+        onSaved();
+        onClose();
+      }
+    } catch {
+      setFailure(UNREACHABLE);
+    } finally {
+      setSaving(false);
     }
-    saveRow(collection, { ...(record ?? {}), ...values } as Row);
-    onClose();
   }
 
   return (
@@ -199,11 +248,14 @@ function RecordDialog({ collection, specs, record, heading, onClose }: {
       footer={
         <>
           <Button onClick={onClose}>Cancel</Button>
-          <Button kind="primary" onClick={save}>{adding ? "Add" : "Save changes"}</Button>
+          <Button kind="primary" disabled={saving} onClick={() => void save()}>
+            {saving ? "Saving…" : adding ? "Add" : "Save changes"}
+          </Button>
         </>
       }
     >
-      <Form fields={specs} values={values} errors={errors} columns={roomy ? 2 : 1}
+      {failure && <div className="mb-4"><Notice tone="alert">{failure}</Notice></div>}
+      <SectionedForm fields={specs} values={values} errors={errors} columns={roomy ? 2 : 1}
         onChange={(key, v) => setValues((cur) => ({ ...cur, [key]: v }))} />
     </FormDialog>
   );
