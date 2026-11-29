@@ -64,7 +64,7 @@ export default function Cake() {
 
       <RelatedRow<Product> collection="products" exclude={item.id} where={{ category: item.category, status: "live" }} max={3}
         title={<h2 className="mb-8 text-[length:var(--size-h2)] leading-tight text-ink"><span className="font-light"><T k="pages.cake.more" /></span>{" "}<span className="font-bold">{kind?.name}</span></h2>}>
-        {(p) => <TintCard product={p} kind={kind} testid="related" />}
+        {(p) => <TintCard product={p} kind={kind} testid="related" evenName />}
       </RelatedRow>
     </div>
   );
