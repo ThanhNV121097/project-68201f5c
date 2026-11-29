@@ -260,7 +260,7 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | A cake with three prices | Its page is opened | Three size chips show, the small is chosen and the large price shows for the small size |
+| AC-1 | A cake with three prices | Its page is opened | Three size chips show, the small is chosen and the large type (the big price figure) shows the small size's price |
 | AC-2 | The same | The medium chip is pressed | The big price changes to the medium price and the line reads the size and whom it serves |
 | AC-3 | A cake with no `price_l` | Its page is opened | Only two chips show |
 | AC-4 | The message box | 31 letters are typed with limit 30 | Only 30 are kept and "0 letters left" shows |
