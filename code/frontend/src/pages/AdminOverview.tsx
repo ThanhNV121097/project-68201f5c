@@ -52,8 +52,10 @@ export default function AdminOverview() {
       title={useContent("pages.admin.overview.title")}
       nav={nav}
       stats={[
-        { label: useContent("pages.admin.overview.tomorrow"), value: orders.filter((o) => o.date === tomorrow).length, icon: "date", to: `/admin/orders?date=${tomorrow}` },
-        { label: useContent("pages.admin.overview.baking"), value: orders.filter((o) => o.status === "baking").length, icon: "fresh", to: "/admin/orders?status=baking" },
+        { label: useContent("pages.admin.overview.tomorrow"), value: orders.filter((o) => o.date === tomorrow).length, icon: "date", to: `/admin/orders?date=${tomorrow}`,
+          note: formatDate(tomorrow, "long") },
+        { label: useContent("pages.admin.overview.baking"), value: orders.filter((o) => o.status === "baking").length, icon: "food", to: "/admin/orders?status=baking",
+          note: useContent("pages.admin.overview.baking_note") },
         { label: useContent("pages.admin.overview.waiting"), value: orders.filter((o) => o.status === "received").length, icon: "notify", to: "/admin/orders?status=received",
           note: useContent("pages.admin.overview.waiting_note") },
         { label: useContent("pages.admin.overview.on_sale"), value: live, icon: "tag", to: "/admin/cakes",
