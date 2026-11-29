@@ -1,7 +1,8 @@
 import { useContent } from "../editable";
 import OverviewPage from "../components/admin/OverviewPage";
 import DataTable, { type Column } from "../components/DataTable";
-import { Badge } from "../components/TableFilters";
+import TableFilters, { Badge, FilterSelect } from "../components/TableFilters";
+import { useTableQuery } from "../lib/table";
 import { useCollection } from "../data";
 import { formatDate, formatPrice } from "../lib/format";
 import { isoDay, type Order, type Product } from "../lib/shop";
@@ -20,7 +21,13 @@ export default function AdminOverview() {
   const tomorrow = isoDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
   const orders = useCollection<Order>("orders", { sort: "date", pageSize: 500 }).items;
   const cakes = useCollection<Product>("products", { pageSize: 500 }).items;
-  const soon = orders.filter((o) => o.date === today || o.date === tomorrow).sort((a, b) => `${a.date}${a.slot}`.localeCompare(`${b.date}${b.slot}`));
+  const t = useTableQuery();
+  const day = t.get("day");
+  const status = t.get("status");
+  const soon = orders
+    .filter((o) => (day ? o.date === day : o.date === today || o.date === tomorrow))
+    .filter((o) => !status || o.status === status)
+    .sort((a, b) => `${a.date}${a.slot}`.localeCompare(`${b.date}${b.slot}`));
   const words: Record<string, string> = {
     received: useContent("track.steps.received"),
     baking: useContent("track.steps.baking"),
@@ -55,9 +62,18 @@ export default function AdminOverview() {
       panels={[{
         title: useContent("pages.admin.overview.soon"),
         content: (
+          <>
+          <TableFilters onClear={t.filtering ? t.clear : undefined}>
+            <FilterSelect label={useContent("pages.admin.overview.day")} value={day} onChange={(v) => t.set("day", v)}
+              options={[[today, useContent("pages.admin.overview.today")], [tomorrow, useContent("pages.admin.overview.tomorrow_short")]]} />
+            <FilterSelect label={useContent("pages.admin.orders.col_status")} value={status} onChange={(v) => t.set("status", v)}
+              anyLabel={useContent("pages.admin.overview.any_status")}
+              options={[["received", words.received], ["baking", words.baking], ["delivering", words.delivering], ["done", words.done]]} />
+          </TableFilters>
           <DataTable<Order> columns={columns} rows={soon} rowKey={(o) => o.id} total={soon.length} page={1} pages={1} size={Math.max(soon.length, 20)}
             onPage={() => undefined} href={(o) => `/admin/orders/${o.id}`} export={false}
             empty={<p className="text-sm text-ink-soft">{useContent("pages.admin.overview.soon_none")}</p>} />
+          </>
         ),
       }]}
     />
