@@ -61,9 +61,9 @@ export default function Track() {
         </form>
       </section>
 
-      <section className="py-24">
+      <section className="pb-24 pt-12">
         <h2 className="text-[length:var(--size-h2)] leading-tight text-ink"><Weights k="pages.track.steps_heading" /></h2>
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STATUSES.map((s, i) => (
             <li key={s} className="flex flex-col gap-3 rounded bg-surface p-6">
               <span className="flex items-center justify-between">
