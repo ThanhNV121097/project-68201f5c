@@ -247,6 +247,7 @@ Behaviour:
 | AC-15 | The order list | The "Add" button is looked for | There is none |
 | AC-16 | An order with status "received" | Its row is read | The badge reads "Received" |
 | AC-17 | "Total" heading pressed | It is read | Rows sort by total; pressed again, reverse |
+| AC-18 | 250 orders over six days | The list is opened and page 13 (the last) is pressed | "241–250 of 250"; ten rows; the "Day" filter lists all six days, not only those on the page |
 
 **Failure, boundary and permission behaviour**
 
