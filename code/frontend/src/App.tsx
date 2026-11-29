@@ -4,7 +4,7 @@ import ContactDock from "./components/ContactDock";
 import { Motion } from "./motion";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
-import { useSession } from "./lib/session";
+import { useSessionState } from "./lib/session";
 import About from "./pages/About";
 import AdminCake from "./pages/AdminCake";
 import AdminCakes from "./pages/AdminCakes";
@@ -50,11 +50,14 @@ function Shell() {
 }
 
 /**
- * The management area's door, through the scaffold's own session
- * (src/lib/session.ts) and nothing else.
+ * The management area's door, through the session the server vouches for
+ * (src/lib/session.ts) and nothing else. While the server is still being
+ * asked who this is, the page stays empty: no dashboard, no redirect yet.
  */
 function SignedIn({ children }: { children: ReactNode }) {
-  return useSession() ? <>{children}</> : <Navigate to="/admin/sign-in" replace />;
+  const { status } = useSessionState();
+  if (status === "checking") return null;
+  return status === "in" ? <>{children}</> : <Navigate to="/admin/sign-in" replace />;
 }
 
 export default function App() {
