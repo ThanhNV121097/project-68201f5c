@@ -1,11 +1,11 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
 import { useCollection, useRecord } from "../data";
 import { clearCart } from "../lib/cart";
 import { formatDate, formatPrice } from "../lib/format";
-import { placeOrder } from "../lib/mock/orders";
+import { OrderRefused, submitOrder } from "../lib/mock/place-a-cash-on-delivery-order-and-track-it";
 import { useShownBag } from "../lib/mock/demo-bag";
 import { digitsOf, earliestDay, readVariant, type Shop, type Zone } from "../lib/shop";
 import { sendEnquiry } from "../site";
@@ -36,7 +36,8 @@ export default function Checkout() {
   const [slot, setSlot] = useState("");
   const [district, setDistrict] = useState("");
   const [problem, setProblem] = useState("");
-  const booked = useCollection("orders", { where: { date }, pageSize: 1 }).total;
+  const [submitting, setSubmitting] = useState(false);
+  const sending = useRef(false);
   const shopAddress = useContent("contact.address");
   const timeLabel = useContent("pages.checkout.time");
   const districtLabel = useContent("pages.checkout.district");
@@ -48,6 +49,7 @@ export default function Checkout() {
     where: useContent("pages.checkout.need_where"),
     day: useContent("pages.checkout.need_day"),
     full: useContent("pages.checkout.full"),
+    failed: useContent("pages.checkout.failed"),
   };
   const zone = zones.find((z) => z.id === district);
   const free = shop?.free_delivery_from ?? 0;
@@ -56,30 +58,48 @@ export default function Checkout() {
   const slots = (shop?.slots ?? []).map((s) => ({ value: s, label: s }));
   const districts = zones.map((z) => ({ value: z.id, label: `${z.name} — ${formatPrice(z.fee)}` }));
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  /** What is wrong with the answers, in the order the form asks them; "" when nothing is. */
+  function mistake(name: string, phone: string, address: string): string {
+    if (!name) return msg.name;
+    if (digitsOf(phone).length < 9) return msg.phone;
+    if (!date || date < earliest) return msg.day;
+    if (mode === "delivery" && (!zone || !address)) return msg.where;
+    return "";
+  }
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return;
     const data = new FormData(e.currentTarget);
     const value = (k: string) => String(data.get(k) ?? "").trim();
     const name = value("name");
     const phone = value("phone");
-    if (!name) return setProblem(msg.name);
-    if (digitsOf(phone).length < 9) return setProblem(msg.phone);
-    if (!date || date < earliest) return setProblem(msg.day);
-    if (shop && booked >= shop.daily_limit) return setProblem(msg.full);
-    if (mode === "delivery" && (!zone || !value("address"))) return setProblem(msg.where);
-    const order = placeOrder({
-      lines, mode, date, slot: slot || shop?.slots[0] || "", customer: name, phone,
-      district: mode === "delivery" ? district : "", address: mode === "delivery" ? value("address") : "",
-      note: value("note"), delivery_fee: fee,
-    });
-    // A copy to the owner's inbox, where the contact form's messages arrive.
-    void sendEnquiry({
-      name, reply_to: phone, website: value("website"),
-      message: [order.code, ...order.items].join("\n"),
-      details: { day: formatDate(order.date, "long"), time: order.slot, how: mode, address: order.address, total: formatPrice(order.total) },
-    }).catch(() => undefined);
-    clearCart();
-    navigate(`/track/${order.code}?phone=${digitsOf(phone)}&new=1`);
+    const wrong = mistake(name, phone, value("address"));
+    setProblem(wrong);
+    if (wrong) return;
+    sending.current = true;
+    setSubmitting(true);
+    try {
+      const order = await submitOrder({
+        lines, mode, date, slot: slot || shop?.slots[0] || "", customer: name, phone,
+        district: mode === "delivery" ? district : "", address: mode === "delivery" ? value("address") : "",
+        note: value("note"), delivery_fee: fee, dayLimit: shop?.daily_limit ?? 0, fullSentence: msg.full,
+      });
+      // A copy to the owner's inbox, where the contact form's messages arrive.
+      // Its failure never touches the order.
+      void sendEnquiry({
+        name, reply_to: phone, website: value("website"),
+        message: [order.code, ...order.items].join("\n"),
+        details: { day: formatDate(order.date, "long"), time: order.slot, how: mode, address: order.address, total: formatPrice(order.total) },
+      }).catch(() => undefined);
+      clearCart();
+      // The phone and the "just placed" flag travel in the navigation, not in the address.
+      navigate(`/track/${order.code}`, { state: { phone: digitsOf(phone), placed: true } });
+    } catch (err) {
+      setProblem(err instanceof OrderRefused ? err.message : msg.failed);
+      sending.current = false;
+      setSubmitting(false);
+    }
   }
 
   if (lines.length === 0) return <EmptyBag heading="pages.bag.empty_heading" />;
@@ -200,8 +220,8 @@ export default function Checkout() {
           </div>
 
           {problem && <p role="alert" className="flex items-start gap-2 text-sm font-medium text-danger"><Icon name="alert" size={16} className="mt-0.5" />{problem}</p>}
-          <button type="submit" data-testid="place-order" data-magnetic=""
-            className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-medium text-accent-ink hover:opacity-90">
+          <button type="submit" data-testid="place-order" data-magnetic="" disabled={submitting} aria-busy={submitting}
+            className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-medium text-accent-ink hover:opacity-90 disabled:opacity-60">
             <T k="pages.checkout.place" /><Icon name="arrow" size={17} />
           </button>
         </aside>
