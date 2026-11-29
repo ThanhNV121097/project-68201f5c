@@ -304,8 +304,8 @@ Behaviour:
 | AC-10 | An order for delivery | The body is read | It has the district's name and the address |
 | AC-11 | An order for pickup | The body is read | It has no address |
 | AC-12 | Eleven lookups within one minute from one address | The eleventh is made | 429 |
-| AC-13 | The owner moves the order to "baking" | The lookup is repeated | `status` is "baking" |
-| AC-14 | A phone sharing the last 8 digits with the order but not equal in full (different prefix) | Lookup | 200 (the rule is the last 8 digits) |
+| AC-13 | The order's status becomes "baking" (changed in the database until ADMIN-008 is merged, by the owner after) | The lookup is repeated | `status` is "baking" |
+| AC-14 | A phone sharing the last 8 digits with the order but not equal in full (different prefix) | Lookup | 200 (the rule is the last 8 digits; an owner-reversible choice, §7) |
 
 **Failure, boundary and permission behaviour**
 
