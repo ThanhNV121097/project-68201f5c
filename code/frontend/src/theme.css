@@ -11,7 +11,7 @@
   --ground: #FFFFFF;
   --surface: #F7F3F1;
   --ink: #2A1B22;
-  --ink-soft: #7A6A70;
+  --ink-soft: #66565C;
   --accent: #2A1B22;
   --accent-ink: #FFFFFF;
   /* WHAT IS ABOUT TO BE LOST, and nothing else. A site's palette is the four
@@ -87,7 +87,7 @@
   /* Words drawn ON that tile — a <Picture> block's caption where a product
      has no photograph yet. The tile is light in both modes, so --ink-soft
      (light on a dark site) was invisible there. */
-  --product-ground-ink: #7A6A70;
+  --product-ground-ink: #66565C;
 
   /* The ground and the ink of a <Picture> block standing where a photograph
      is not there yet. The site's own surface by default; <ProductImage>
