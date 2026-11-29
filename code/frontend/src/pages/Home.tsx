@@ -5,7 +5,7 @@ import { useCollection, useRecord } from "../data";
 import { Picture } from "../picture";
 import { SplitHeading } from "../motion";
 import { formatPrice } from "../lib/format";
-import type { Feature, Kind, Origin, Product, Review, Shop } from "../lib/shop";
+import { ratingOf, type Feature, type Kind, type Origin, type Product, type Review, type Shop } from "../lib/shop";
 import Grid from "../components/Grid";
 import Icon, { type IconName } from "../components/Icon";
 import ProductCard from "../components/ProductCard";
@@ -32,12 +32,15 @@ export default function Home() {
   usePageMeta("pages.home.title", "pages.home.description");
   const kinds = useCollection<Kind>("categories", { pageSize: 12 }).items;
   const lead = useCollection<Product>("products", { where: { status: "live", deal: true }, pageSize: 6 }).items;
-  // Every live cake once: the counter under the fold shows those the cards
-  // above have not, and the proof's rounds are second pictures, so no
-  // photograph appears twice on this page.
+  // The counter under the fold shows the live cakes the cards above and the
+  // cake of the month do not.
   const live = useCollection<Product>("products", { where: { status: "live" }, pageSize: 50 });
   const picks = live.items.filter((p) => !p.deal && !p.month).slice(0, 8);
-  const proof = live.items.filter((p) => p.image_back).slice(0, 3);
+  // The proof's rounds: one cake of each kind the cards do not lead with, each
+  // in its own first photograph, so every round is the cake it is marked as.
+  const proof = kinds.flatMap((k) => live.items.filter((p) => p.category === k.id && !p.deal && p.image).slice(0, 1)).slice(0, 3);
+  // One rating for the shop: its cakes' own counts added up.
+  const rated = ratingOf(useCollection<Product>("products", { pageSize: 100 }).items);
   const month = useCollection<Product>("products", { where: { status: "live", month: true }, pageSize: 1 }).items[0];
   const origins = useCollection<Origin>("origins", { pageSize: 5 }).items;
   const reviews = useCollection<Review>("reviews", { where: { id: ["r01", "r13", "r25"] }, pageSize: 3 }).items;
@@ -49,7 +52,7 @@ export default function Home() {
   const three = [...lead].sort((a, b) => (kindOf(a.category)?.tint ?? 0) - (kindOf(b.category)?.tint ?? 0)).slice(0, 3);
   return (
     <>
-      <section className="flex flex-col gap-10 pb-12 pt-10 lg:flex-row lg:items-center lg:justify-between lg:pt-14">
+      <section className="flex flex-col gap-10 pb-12 pt-10 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <T k="hero.label" as="p" className="mb-5 text-xs uppercase tracking-[0.18em] text-ink-soft" />
           <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
@@ -74,7 +77,7 @@ export default function Home() {
               <span className="flex -space-x-3">
                 {proof.map((p) => (
                   <span key={p.id} data-record={`products:${p.id}`} className="block w-11 overflow-hidden rounded-full ring-2 ring-[var(--ground)]">
-                    <ProductImage src={p.image_back} alt="" aspect="1/1" className="rounded-none" />
+                    <ProductImage src={p.image} alt="" aspect="1/1" className="rounded-none" />
                   </span>
                 ))}
               </span>
@@ -113,11 +116,21 @@ export default function Home() {
 
       {month && (
         <section className="flex flex-col gap-12 py-24 lg:flex-row lg:items-center lg:gap-16">
-          <div className="flex items-end gap-5 lg:w-7/12">
-            <Link to={`/cakes/${month.id}`} data-record={`products:${month.id}`} className={`block w-5/12 overflow-hidden rounded p-0 ${TINTS[2]}`}>
-              <ProductImage src={month.image_detail || month.image} alt={month.name} aspect="4/5" className="rounded-none" />
-            </Link>
-            <Link to={`/cakes/${month.id}`} data-testid="month-cake" data-record={`products:${month.id}`} className={`block w-7/12 overflow-hidden rounded ${TINTS[0]}`}>
+          {/* The cake beside what is inside it, top to bottom, on lilac: the
+              second frame is the cake's own layers, never another photograph. */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5 lg:w-7/12">
+            {month.layers && month.layers.length > 0 && (
+              <div data-record={`products:${month.id}`} className={`order-2 flex flex-col justify-between gap-6 rounded p-5 sm:order-1 sm:aspect-[4/5] sm:w-5/12 lg:p-6 ${TINTS[2]}`}>
+                <T k="home.month.inside" as="p" className="text-xs uppercase tracking-[0.18em] text-ink-soft" />
+                <ol>
+                  {month.layers.map((l) => (
+                    <li key={l} className="border-t border-line py-2.5 text-sm leading-snug text-ink">{l}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            <Link to={`/cakes/${month.id}`} data-testid="month-cake" data-record={`products:${month.id}`}
+              className={`order-1 block overflow-hidden rounded sm:order-2 ${month.layers?.length ? "sm:w-7/12" : "sm:w-8/12"} ${TINTS[0]}`}>
               <ProductImage src={month.image} alt={month.name} aspect="4/5" className="rounded-none" />
             </Link>
           </div>
@@ -177,10 +190,10 @@ export default function Home() {
         <section className="pb-8">
           <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="text-[length:var(--size-h2)] leading-tight text-ink"><Weights k="home.reviews" /></h2>
-            {shop && (
+            {rated.count > 0 && (
               <Link to="/about#reviews" className="inline-flex items-center gap-3 text-sm text-ink-soft hover:text-ink">
-                <Rating value={shop.rating} size={16} />
-                <span><span className="font-semibold tabular-nums text-ink">{shop.rating}</span>{" "}<T k="home.reviews.from" />{" "}<span className="tabular-nums">{shop.review_count}</span>{" "}<T k="home.reviews.ratings" /></span>
+                <Rating value={rated.rating} size={16} />
+                <span><span className="font-semibold tabular-nums text-ink">{rated.rating}</span>{" "}<T k="home.reviews.from" />{" "}<span className="tabular-nums">{rated.count}</span>{" "}<T k="home.reviews.ratings" /></span>
                 <Icon name="arrow" size={16} />
               </Link>
             )}
