@@ -415,8 +415,8 @@ Behaviour:
 | AC-3 | The page | "Status" is "Sold out" | Only sold-out cakes |
 | AC-4 | The page | "Kind" is "Mousse" | Only mousse cakes |
 | AC-5 | The page | "mango" is typed | Cakes with it in name, taste line, description or layers |
-| AC-6 | A cake on sale | "Mark sold out" is pressed | Its badge reads "Sold out"; the public `/cakes` no longer lists it |
-| AC-7 | A sold-out cake | "Put back on sale" is pressed | Its badge reads "On sale"; the public `/cakes` lists it again |
+| AC-6 | A cake on sale | "On the counter" is set to "Sold out — hidden" in its edit dialog and saved | "Saved."; its badge reads "Sold out"; the public `/cakes` no longer lists it |
+| AC-7 | A sold-out cake | "On the counter" is set to "On sale" and saved | "Saved."; its badge reads "On sale"; the public `/cakes` lists it again |
 | AC-8 | A row | "Delete" is pressed | The question "Delete <name>?" shows; "Cancel" keeps the cake |
 | AC-9 | A row | It is pressed | `/admin/cakes/<id>` opens |
 | AC-10 | "Add" | It is pressed | A dialog "Add to cakes" with the form opens |
