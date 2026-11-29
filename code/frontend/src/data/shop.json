@@ -4,8 +4,6 @@
     "name": "Mây Ngọt",
     "founded": 2019,
     "cakes_baked": 9400,
-    "rating": 4.9,
-    "review_count": 312,
     "cutoff": "18:00",
     "daily_limit": 40,
     "message_limit": 30,
