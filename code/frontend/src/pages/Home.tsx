@@ -96,7 +96,7 @@ export default function Home() {
           {origins.map((o) => (
             <Link key={o.id} to={`/cakes?q=${encodeURIComponent(o.search)}`} data-record={`origins:${o.id}`} data-testid={`mark-${o.id}`}
               className="group flex items-center gap-3 text-ink-soft hover:text-ink">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-current"><Icon name="eco" size={18} /></span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-current"><Icon name="fresh" size={18} /></span>
               <span className="leading-none">
                 <span className="block text-base font-semibold tracking-[0.12em]">{o.name}</span>
                 <span className="mt-1.5 block text-[0.625rem] uppercase tracking-[0.32em]">{o.what}</span>
