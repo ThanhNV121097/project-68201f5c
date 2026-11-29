@@ -415,6 +415,7 @@
       "district": "District",
       "earliest": "The earliest day for a new order is",
       "empty": "There is nothing to check out yet.",
+      "failed": "The order could not be placed. Please try again, or call us.",
       "full": "That day is full. Please choose another day or call us.",
       "heading": {
         "bold": "where",
