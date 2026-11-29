@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
-import { orderByCode, phoneMatches } from "../lib/mock/orders";
+import { lookupOrder } from "../lib/mock/track-an-order-by-code-and-phone";
+import { useProblemSentence } from "../lib/lookup-sentences";
 import { digitsOf, STATUSES } from "../lib/shop";
 import { digits } from "../components/ContactDock";
 import Icon, { type IconName } from "../components/Icon";
@@ -19,16 +20,22 @@ export default function Track() {
   usePageMeta("pages.track.title", "pages.track.description");
   const navigate = useNavigate();
   const [problem, setProblem] = useState("");
-  const notFound = useContent("pages.track.not_found");
+  const [busy, setBusy] = useState(false);
+  const sentence = useProblemSentence();
   const phone = useContent("contact.phone");
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     const data = new FormData(e.currentTarget);
     const code = String(data.get("code") ?? "").trim();
     const tel = String(data.get("phone") ?? "").trim();
-    const order = orderByCode(code);
-    if (!order || !phoneMatches(order, tel)) return setProblem(notFound);
-    navigate(`/track/${order.code}?phone=${digitsOf(tel)}`);
+    setProblem("");
+    setBusy(true);
+    const result = await lookupOrder(code, tel);
+    setBusy(false);
+    // The phone travels in the navigation, never in the address.
+    if (result.kind === "found") navigate(`/track/${result.order.code}`, { state: { phone: digitsOf(tel) } });
+    else setProblem(sentence(result.kind));
   }
   const input = "w-full appearance-none rounded-full border border-field bg-ground px-5 py-3.5 text-ink";
   return (
@@ -56,8 +63,8 @@ export default function Track() {
             <input id="track-phone" name="phone" type="tel" required autoComplete="tel" className={input} />
           </label>
           {problem && <p role="alert" className="flex items-start gap-2 text-sm font-medium text-danger"><Icon name="alert" size={16} className="mt-0.5" />{problem}</p>}
-          <button type="submit" data-testid="track-submit" data-magnetic=""
-            className="mt-2 inline-flex items-center justify-center gap-2 self-start rounded-full bg-accent px-8 py-3.5 font-medium text-accent-ink hover:opacity-90">
+          <button type="submit" data-testid="track-submit" data-magnetic="" disabled={busy} aria-busy={busy}
+            className="mt-2 inline-flex items-center justify-center gap-2 self-start rounded-full bg-accent px-8 py-3.5 font-medium text-accent-ink hover:opacity-90 disabled:opacity-60">
             <Icon name="search" size={17} /><T k="pages.track.submit" />
           </button>
           <T k="pages.track.where_code" as="p" className="text-xs text-ink-soft" />
