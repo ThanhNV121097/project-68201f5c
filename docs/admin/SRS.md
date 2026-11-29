@@ -124,6 +124,7 @@ Behaviour:
 
 1. Every endpoint that creates, changes or deletes a record (cakes, kinds, districts, reviews, order status, photo upload) and every private read (orders list and order, the admin order desk, the overview, hidden cakes) answers 401 without a valid session. A shared check applies it, so a new endpoint cannot skip it.
 2. The check accepts the session cookie only; a browser from another site cannot make a change with the owner's cookie (SameSite).
+3. Every write and every private read of this module lives under the path prefix `/v1/admin/` (for example `POST /v1/admin/products`, `PATCH /v1/admin/orders/<code>`, `GET /v1/admin/orders`, `GET /v1/admin/overview`). The public read API of module `data` (`/v1/<collection>`) stays read-only for everybody: it answers 405 to a write at its own paths, signed in or not (DATA-007).
 
 **Acceptance criteria**
 
