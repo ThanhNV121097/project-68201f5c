@@ -17,7 +17,7 @@ import StatusLine from "../components/StatusLine";
 function DeliveryCard({ order, where }: { order: Order; where: string }) {
   const pickup = order.mode === "pickup";
   return (
-    <div className={`rounded p-6 lg:col-span-5 lg:p-8 ${pickup ? "bg-[var(--tint-2)]" : "bg-[var(--tint-3)]"}`}>
+    <div className={`flex flex-col justify-between rounded p-6 lg:col-span-5 lg:p-8 ${pickup ? "bg-[var(--tint-2)]" : "bg-[var(--tint-3)]"}`}>
       <p className="flex items-center gap-2 text-sm font-semibold text-ink"><Icon name={pickup ? "store" : "address"} size={17} /><T k={pickup ? "pages.order.collect_from" : "pages.order.going_to"} /></p>
       <p className="mt-2 text-base text-ink">{where}</p>
       <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-5">
@@ -107,16 +107,17 @@ export default function TrackOrder() {
           <Icon name="check" size={16} /><T k="pages.order.thanks" />
         </p>
       )}
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <h1 data-testid="order-status" className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
+      <div className="grid gap-4 lg:grid-cols-12">
+        {/* The answer on ganache: where the cake is now, and for when. */}
+        <div className="rounded bg-accent p-6 text-accent-ink lg:col-span-7 lg:p-10">
+          <h1 data-testid="order-status" className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink">
             <T k="pages.order.your_cake" className="block font-light" />
             <T k={`track.steps.${word}`} className="block font-bold" />
           </h1>
-          <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-line pt-6 text-sm">
-            <div><T k="pages.order.code" as="dt" className="text-ink-soft" /><dd className="mt-1 font-semibold tabular-nums tracking-wider text-ink">{order.code}</dd></div>
-            <div><T k={pickup ? "pages.order.collect_on" : "pages.order.deliver_on"} as="dt" className="text-ink-soft" /><dd className="mt-1 font-semibold text-ink">{formatDate(order.date, "long")}</dd></div>
-            <div><T k="pages.order.between" as="dt" className="text-ink-soft" /><dd className="mt-1 font-semibold tabular-nums text-ink">{order.slot}</dd></div>
+          <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-accent-ink/20 pt-6 text-sm">
+            <div><T k="pages.order.code" as="dt" className="text-accent-ink/70" /><dd className="mt-1 font-semibold tabular-nums tracking-wider text-accent-ink">{order.code}</dd></div>
+            <div><T k={pickup ? "pages.order.collect_on" : "pages.order.deliver_on"} as="dt" className="text-accent-ink/70" /><dd className="mt-1 font-semibold text-accent-ink">{formatDate(order.date, "long")}</dd></div>
+            <div><T k="pages.order.between" as="dt" className="text-accent-ink/70" /><dd className="mt-1 font-semibold tabular-nums text-accent-ink">{order.slot}</dd></div>
           </dl>
         </div>
         <DeliveryCard order={order} where={pickup ? shopAddress : [order.address, zone?.name].filter(Boolean).join(", ")} />
