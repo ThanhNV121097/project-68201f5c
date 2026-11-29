@@ -49,7 +49,7 @@ Open point for the data story: accent-insensitive search (`đ` = `d`). Preferred
 
 ## 4. Conventions
 
-- Public read API is `/v1/<collection>` and is read-only (405 on writes). Everything private or mutating lives under `/v1/admin/` behind one shared session middleware, so a new route cannot skip it. Orders are placed and looked up through `/v1/orders`-adjacent routes defined in `services.md`.
+- Public read API is `/v1/<collection>` and is read-only (405 on writes). Everything private or mutating lives under `/v1/admin/` behind one shared session middleware, so a new route cannot skip it. Placing and looking up an order use their own paths, defined in `services.md`; `POST /v1/orders` is not one of them, because the data API owns `/v1/orders` and answers 405 to writes there.
 - **No `/api` prefix in the backend.** The deployment proxy mounts the backend at `/api/*` and strips it; the frontend's base is `import.meta.env.VITE_API_URL ?? "/api"`. Service contracts and handlers use `/v1/...`.
 - Errors: one JSON envelope, defined in `services.md` by the first story that needs it, then reused. Internal errors are logged, never returned.
 - Migrations: `YYYYMMDDHHMMSS_<snake_name>.up.sql` + `.down.sql`. Applied in filename order, recorded in `schema_migrations`. A file containing `CONCURRENTLY` runs outside a transaction, statement by statement: only plain `;`-separated statements, no bodies containing `;`. Never edit an applied file; add a new one.
