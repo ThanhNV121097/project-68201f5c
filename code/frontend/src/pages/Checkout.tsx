@@ -37,6 +37,10 @@ export default function Checkout() {
   const [problem, setProblem] = useState("");
   const booked = useCollection("orders", { where: { date }, pageSize: 1 }).total;
   const shopAddress = useContent("contact.address");
+  const timeLabel = useContent("pages.checkout.time");
+  const districtLabel = useContent("pages.checkout.district");
+  const chooseDistrict = useContent("pages.checkout.choose_district");
+  const payLabel = useContent("pages.checkout.pay");
   const msg = {
     name: useContent("pages.checkout.need_name"),
     phone: useContent("pages.checkout.need_phone"),
@@ -112,7 +116,7 @@ export default function Checkout() {
               </label>
               <label className="flex flex-col gap-2 text-sm">
                 <T k="pages.checkout.time" className="text-ink-soft" />
-                <Select id="order-slot" value={slot || shop?.slots[0] || ""} onChange={setSlot} options={slots} aria-label={useContent("pages.checkout.time")} />
+                <Select id="order-slot" value={slot || shop?.slots[0] || ""} onChange={setSlot} options={slots} aria-label={timeLabel} />
               </label>
             </div>
             <p className="mt-3 flex items-center gap-2 text-xs text-ink-soft">
@@ -127,7 +131,7 @@ export default function Checkout() {
                 <label className="flex flex-col gap-2 text-sm">
                   <T k="pages.checkout.district" className="text-ink-soft" />
                   <Select id="order-district" value={district} onChange={setDistrict} options={districts}
-                    placeholder={useContent("pages.checkout.choose_district")} aria-label={useContent("pages.checkout.district")} />
+                    placeholder={chooseDistrict} aria-label={districtLabel} />
                 </label>
                 <label className="flex flex-col gap-2 text-sm">
                   <T k="pages.checkout.address" className="text-ink-soft" />
@@ -188,7 +192,7 @@ export default function Checkout() {
             </div>
           </dl>
 
-          <div role="radiogroup" aria-label={useContent("pages.checkout.pay")}>
+          <div role="radiogroup" aria-label={payLabel}>
             <T k="pages.checkout.pay" as="p" className="mb-2 text-xs uppercase tracking-wider text-ink-soft" />
             <div role="radio" aria-checked="true" className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-ink bg-ground p-4">
               <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-ink"><span className="h-2.5 w-2.5 rounded-full bg-accent" /></span>
