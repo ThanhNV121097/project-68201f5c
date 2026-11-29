@@ -27,6 +27,7 @@ import { useCollection } from "../../data";
 import Choice from "./Choice";
 import { Button, Field, Input, Textarea, Toggle } from "./index";
 import { text, titleOf, type FieldSpec } from "./fields";
+import { pictureProblem } from "./gateway";
 
 type Change = (value: unknown) => void;
 type ControlProps = { spec: FieldSpec; value: unknown; error?: string; onChange: Change };
@@ -61,14 +62,19 @@ function RefControl({ spec, value, error, onChange }: ControlProps) {
 function PictureControl({ spec, value, error, onChange }: ControlProps) {
   const input = useRef<HTMLInputElement>(null);
   const src = text(value);
+  // Why the last file was refused. The picture already chosen stays.
+  const [refusal, setRefusal] = useState("");
   const take = (file: File | undefined) => {
     if (!file) return;
+    const problem = pictureProblem(file);
+    setRefusal(problem ?? "");
+    if (problem) return;
     const reader = new FileReader();
     reader.onload = () => onChange(String(reader.result));
     reader.readAsDataURL(file);
   };
   return (
-    <Field label={spec.label} hint={spec.hint} error={error} group>
+    <Field label={spec.label} hint={spec.hint} error={refusal || error} group>
       <div className="flex items-center gap-4">
         <span className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-ground text-ink-soft">
           {src ? <img src={src} alt="" className="h-full w-full object-contain" /> : <Icon name="image" size={24} />}
@@ -78,12 +84,13 @@ function PictureControl({ spec, value, error, onChange }: ControlProps) {
             <Button type="button" icon="photo" onClick={() => input.current?.click()}>
               {src ? "Replace" : "Choose a picture"}
             </Button>
-            {src && <Button type="button" kind="quiet" onClick={() => onChange("")}>Remove</Button>}
+            {src && <Button type="button" kind="quiet" onClick={() => { setRefusal(""); onChange(""); }}>Remove</Button>}
           </div>
-          <p className="text-xs font-normal text-ink-soft">JPEG, PNG or WebP.</p>
+          <p className="text-xs font-normal text-ink-soft">JPEG, PNG or WebP, at most 5 MB.</p>
         </div>
-        <input ref={input} type="file" accept="image/*" className="sr-only" tabIndex={-1}
-          aria-label={`${spec.label} file`} onChange={(e) => take(e.target.files?.[0])} />
+        <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" tabIndex={-1}
+          aria-label={`${spec.label} file`}
+          onChange={(e) => { take(e.target.files?.[0]); e.target.value = ""; }} />
       </div>
     </Field>
   );
