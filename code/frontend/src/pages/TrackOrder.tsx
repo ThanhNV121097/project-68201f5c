@@ -1,5 +1,20 @@
 import { useState, type FormEvent } from "react";
 
+/** Where the cake is going, or where to collect it, and what is paid on arrival — on its tint. */
+function DeliveryCard({ order, where }: { order: Order; where: string }) {
+  const pickup = order.mode === "pickup";
+  return (
+    <div className={`rounded p-6 lg:col-span-5 lg:p-8 ${pickup ? "bg-[var(--tint-2)]" : "bg-[var(--tint-3)]"}`}>
+      <p className="flex items-center gap-2 text-sm font-semibold text-ink"><Icon name={pickup ? "store" : "address"} size={17} /><T k={pickup ? "pages.order.collect_from" : "pages.order.going_to"} /></p>
+      <p className="mt-2 text-base text-ink">{where}</p>
+      <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-5">
+        <p className="text-sm text-ink"><span className="flex items-center gap-2 font-semibold"><Icon name="cash" size={17} /><T k="pages.checkout.cod" /></span><T k="pages.order.pay_line" as="span" className="mt-1 block" /></p>
+        <p className="shrink-0 text-right text-3xl font-bold tabular-nums tracking-tight text-ink">{formatPrice(order.total)}</p>
+      </div>
+    </div>
+  );
+}
+
 function Missing() {
   return (
     <div className="pt-12">
@@ -70,6 +85,7 @@ export default function TrackOrder() {
   const phone = useContent("contact.phone");
   const zalo = useContent("contact.zalo");
   const shopAddress = useContent("contact.address");
+  const zaloLabel = useContent("contact.dock.zalo");
   const fresh = params.get("new") === "1";
   const tel = params.get("phone") ?? "";
 
@@ -90,19 +106,19 @@ export default function TrackOrder() {
           <Icon name="check" size={16} /><T k="pages.order.thanks" />
         </p>
       )}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <h1 data-testid="order-status" className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
-          <T k="pages.order.your_cake" className="block font-light" />
-          <T k={`track.steps.${word}`} className="block font-bold" />
-        </h1>
-        <dl className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm lg:text-right">
-          <T k="pages.order.code" as="dt" className="text-ink-soft" />
-          <dd className="font-semibold tabular-nums tracking-wider text-ink">{order.code}</dd>
-          <T k={pickup ? "pages.order.collect_on" : "pages.order.deliver_on"} as="dt" className="text-ink-soft" />
-          <dd className="font-semibold text-ink">{formatDate(order.date, "long")}</dd>
-          <T k="pages.order.between" as="dt" className="text-ink-soft" />
-          <dd className="font-semibold tabular-nums text-ink">{order.slot}</dd>
-        </dl>
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <h1 data-testid="order-status" className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
+            <T k="pages.order.your_cake" className="block font-light" />
+            <T k={`track.steps.${word}`} className="block font-bold" />
+          </h1>
+          <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-line pt-6 text-sm">
+            <div><T k="pages.order.code" as="dt" className="text-ink-soft" /><dd className="mt-1 font-semibold tabular-nums tracking-wider text-ink">{order.code}</dd></div>
+            <div><T k={pickup ? "pages.order.collect_on" : "pages.order.deliver_on"} as="dt" className="text-ink-soft" /><dd className="mt-1 font-semibold text-ink">{formatDate(order.date, "long")}</dd></div>
+            <div><T k="pages.order.between" as="dt" className="text-ink-soft" /><dd className="mt-1 font-semibold tabular-nums text-ink">{order.slot}</dd></div>
+          </dl>
+        </div>
+        <DeliveryCard order={order} where={pickup ? shopAddress : [order.address, zone?.name].filter(Boolean).join(", ")} />
       </div>
 
       <div className="mt-10 rounded bg-surface p-6 lg:p-8">
@@ -114,7 +130,7 @@ export default function TrackOrder() {
           <T k="pages.order.cakes" as="h2" className="text-lg font-semibold text-ink" />
           <ul className="mt-5 divide-y divide-line border-y border-line">
             {cakes.map((c) => (
-              <li key={`${c.id}-${c.size}-${c.message}`} className="flex gap-5 py-5">
+              <li key={`${c.id}-${c.size}-${c.message}`} data-record={`products:${c.id}`} className="flex gap-5 py-5">
                 <Link to={`/cakes/${c.id}`} className="w-24 shrink-0"><ProductImage src={c.cake?.image} alt={c.cake?.name ?? c.id} aspect="1/1" className="rounded-[var(--radius-sm)]" /></Link>
                 <div className="min-w-0 flex-1 text-sm">
                   <p className="font-semibold text-ink">{c.cake?.name ?? c.id}</p>
@@ -132,18 +148,12 @@ export default function TrackOrder() {
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <div className={`rounded p-6 ${pickup ? "bg-[var(--tint-2)]" : "bg-[var(--tint-3)]"}`}>
-            <p className="flex items-center gap-2 text-sm font-semibold text-ink"><Icon name={pickup ? "store" : "address"} size={17} /><T k={pickup ? "pages.order.collect_from" : "pages.order.going_to"} /></p>
-            <p className="mt-2 text-sm text-ink">{pickup ? shopAddress : [order.address, zone?.name].filter(Boolean).join(", ")}</p>
-            <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-ink"><Icon name="cash" size={17} /><T k="pages.checkout.cod" /></p>
-            <p className="mt-1 text-sm text-ink"><T k="pages.order.pay_line" /></p>
-          </div>
           <div className="rounded border border-line p-6">
             <T k="pages.order.ask" as="p" className="text-sm font-semibold text-ink" />
             <T k="pages.order.ask_line" as="p" className="mt-1 text-sm text-ink-soft" />
             <div className="mt-4 flex flex-wrap gap-2">
               {phone && <a href={`tel:${digits(phone)}`} className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink"><Icon name="phone" size={16} /><T k="contact.dock.call" /></a>}
-              {zalo && <a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm font-medium text-ink"><SocialIcon network="zalo" size={16} /><T k="pages.order.zalo" /></a>}
+              {zalo && <a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" aria-label={zaloLabel} className="grid h-11 w-11 place-items-center rounded-full border border-ink text-ink"><SocialIcon network="zalo" size={20} /></a>}
             </div>
           </div>
         </div>
