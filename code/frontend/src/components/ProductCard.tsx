@@ -11,12 +11,12 @@ import type { Product } from "../lib/shop";
  * left and the price from at the right on one line, what it tastes of under
  * them, and an outlined pill that opens it to choose a size.
  */
-export default function ProductCard({ product, testid = "card" }: { product: Product; testid?: string }) {
+export default function ProductCard({ product, testid = "card", second = true }: { product: Product; testid?: string; second?: boolean }) {
   return (
     <article data-record={`products:${product.id}`} className="relative flex h-full flex-col">
       <Link to={`/cakes/${product.id}`} data-testid={`${testid}-${product.id}`} className="group block flex-1">
         <span className="relative block">
-          <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" className="rounded-[var(--radius-sm)]" />
+          <ProductImage src={product.image} hover={second ? product.image_back : undefined} alt={product.name} aspect="1/1" className="rounded-[var(--radius-sm)]" />
           {product.rating ? (
             <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-ground px-2 py-0.5 text-xs font-medium tabular-nums text-ink">
               <Icon name="star" size={12} />{product.rating}
