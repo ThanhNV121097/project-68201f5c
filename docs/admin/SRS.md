@@ -224,6 +224,7 @@ Behaviour:
 3. The default order is by receive day then time slot; 20 rows a page, with "<from>–<to> of <total>" and page numbers.
 4. The search finds an order by part of the code or the customer's name, or by at least 3 digits of the phone. Every filter, the search, the sort and the page live in the address, so `/admin/orders?date=2026-12-05&status=baking` is a link. Opening a row goes to `/admin/orders/<code>`.
 5. With no match the panel "Nothing matches those filters" with "Clear a filter to see more." and "Clear filters"; with no orders at all "Nothing here yet"; while loading, the table's loading state; when the server fails, a notice with the failure and the way to try again.
+6. The server does the filtering, searching, sorting and paging (`GET /v1/admin/orders?date=&status=&mode=&q=&sort=&page=&limit=`, at most 100 rows a request, `total` counting every match). The page never loads all orders to filter them in the browser, so the list is right with any number of orders. The values of the "Day" filter come from the server as the distinct receive days that have orders, not from the rows of one page.
 
 **Acceptance criteria**
 
