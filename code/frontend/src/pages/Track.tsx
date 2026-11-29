@@ -11,8 +11,8 @@ import Weights from "../components/Weights";
 const ICONS: IconName[] = ["done", "food", "shipping", "gift"];
 
 /**
- * WHERE IS MY CAKE: one pink band with the question as its heading and the two
- * things that find an order — its code and the phone it was placed with — and
+ * WHERE IS MY CAKE: the question as its heading on ganache, and beside it on
+ * pink the two things that find an order — its code and the phone it was placed with — and
  * under it the four steps every order passes through, each with its mark.
  */
 export default function Track() {
@@ -33,17 +33,18 @@ export default function Track() {
   const input = "w-full appearance-none rounded-full border border-field bg-ground px-5 py-3.5 text-ink";
   return (
     <div className="pt-10">
-      <section className="grid gap-10 rounded bg-[var(--accent-soft)] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
-        <div className="lg:col-span-6">
-          <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink"><Weights k="pages.track.heading" /></h1>
-          <T k="pages.track.lead" as="p" className="mt-5 max-w-[46ch] text-sm leading-relaxed text-ink" />
+      <section className="grid gap-4 lg:grid-cols-12">
+        {/* The question on ganache, the form on the pink panel beside it. */}
+        <div className="rounded bg-accent p-6 text-accent-ink sm:p-10 lg:col-span-6 lg:p-14">
+          <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink"><Weights k="pages.track.heading" /></h1>
+          <T k="pages.track.lead" as="p" className="mt-5 max-w-[46ch] text-sm leading-relaxed text-accent-ink/75" />
           {phone && (
-            <a href={`tel:${digits(phone)}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4">
+            <a href={`tel:${digits(phone)}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-ink underline underline-offset-4">
               <Icon name="phone" size={16} /><T k="pages.track.call" />{" "}{phone}
             </a>
           )}
         </div>
-        <form onSubmit={submit} className="flex flex-col gap-4 lg:col-span-6">
+        <form onSubmit={submit} className="flex flex-col gap-4 rounded bg-[var(--accent-soft)] p-6 sm:p-10 lg:col-span-6 lg:p-14">
           <label className="flex flex-col gap-2 text-sm">
             <T k="pages.track.code" className="text-ink" />
             <input id="track-code" name="code" required autoComplete="off" placeholder={useContent("pages.track.code_example")} className={`${input} uppercase tracking-wider`} />
