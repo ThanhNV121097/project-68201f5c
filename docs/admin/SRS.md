@@ -58,7 +58,7 @@ Behaviour:
 |---|---|---|---|
 | AC-1 | An empty accounts table and both secrets set | The service starts | One account with that email, role `owner`, and a password that is not the plain text |
 | AC-2 | One account exists | The service restarts with a different `ADMIN_PASSWORD` | The account count is 1 and the old password still signs in |
-| AC-3 | A visitor | Calls any path that would create an account | 404 or 405; no account is created |
+| AC-3 | A visitor | Calls any path that would create an account (for example `POST /v1/accounts` or `/v1/register`) | 404; no account is created, because no such endpoint exists |
 | AC-4 | The accounts table | It is read | No column holds the plain password |
 
 **Failure, boundary and permission behaviour**
