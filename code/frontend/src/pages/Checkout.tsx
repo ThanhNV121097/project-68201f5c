@@ -101,10 +101,8 @@ export default function Checkout() {
         <div className="flex min-w-0 flex-1 flex-col gap-10">
           <Step n={1} k="pages.checkout.step_how">
             <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
-              <ModeCard on={mode === "delivery"} onClick={() => setMode("delivery")} testid="mode-delivery" icon="shipping"
-                title="pages.checkout.delivery" line="pages.checkout.delivery_line" />
-              <ModeCard on={mode === "pickup"} onClick={() => setMode("pickup")} testid="mode-pickup" icon="store"
-                title="pages.checkout.pickup" line="pages.checkout.pickup_line" extra={shopAddress} />
+              <ModeCard on={mode === "delivery"} onClick={() => setMode("delivery")} testid="mode-delivery" icon="shipping" words="delivery" />
+              <ModeCard on={mode === "pickup"} onClick={() => setMode("pickup")} testid="mode-pickup" icon="store" words="pickup" extra={shopAddress} />
             </div>
           </Step>
 
@@ -231,16 +229,18 @@ function Step({ n, k, children }: { n: number; k: string; children: ReactNode })
   );
 }
 
-function ModeCard({ on, onClick, testid, icon, title, line, extra }: {
-  on: boolean; onClick: () => void; testid: string; icon: "shipping" | "store"; title: string; line: string; extra?: string;
+function ModeCard({ on, onClick, testid, icon, words, extra }: {
+  on: boolean; onClick: () => void; testid: string; icon: "shipping" | "store";
+  /** Which pair of words in pages.checkout: delivery / delivery_line, or pickup / pickup_line. */
+  words: "delivery" | "pickup"; extra?: string;
 }) {
   return (
     <button type="button" role="radio" aria-checked={on} onClick={onClick} data-testid={testid}
       className={`flex items-start gap-4 rounded p-5 text-left transition-colors ${on ? "border-2 border-ink bg-[var(--tint-1)]" : "border-2 border-line bg-ground hover:border-ink"}`}>
       <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${on ? "bg-accent text-accent-ink" : "bg-surface text-ink"}`}><Icon name={icon} size={20} /></span>
       <span>
-        <T k={title} className="block font-semibold text-ink" />
-        <T k={line} className="mt-1 block text-sm leading-snug text-ink-soft" />
+        <T k={`pages.checkout.${words}`} className="block font-semibold text-ink" />
+        <T k={`pages.checkout.${words}_line`} className="mt-1 block text-sm leading-snug text-ink-soft" />
         {extra && <span className="mt-1 block text-sm text-ink">{extra}</span>}
       </span>
     </button>
