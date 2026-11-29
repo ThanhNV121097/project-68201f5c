@@ -134,12 +134,14 @@ function BuyPanel({ item, kind, shop, sizes }: { item: Product; kind?: Kind; sho
   };
   const word = !live ? "pages.cake.sold_out" : added ? "pages.cake.added" : "pages.cake.add";
   return (
-    <div data-record={`products:${item.id}`} className={`flex flex-col gap-5 rounded p-6 lg:w-6/12 lg:p-8 ${tintOf(kind)}`}>
+    <div className={`flex flex-col gap-5 rounded p-6 lg:w-6/12 lg:p-8 ${tintOf(kind)}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         {kind && <span className="rounded-full bg-ground px-3 py-1 text-xs text-ink">{kind.name}</span>}
         <RatingLine rating={item.rating} count={item.review_count} />
       </div>
-      <div>
+      {/* The record itself: its name and what it is made of. The rest of the
+          card is the choosing — size, message, how many — not the cake's words. */}
+      <div data-record={`products:${item.id}`}>
         <h1 data-testid="product-name" className="text-[length:var(--size-h2)] font-bold leading-[1.1] text-ink">{item.name}</h1>
         {item.fact && <p className="mt-2 text-sm text-ink-soft">{item.fact}</p>}
       </div>
