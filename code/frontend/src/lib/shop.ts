@@ -70,8 +70,6 @@ export interface Shop {
   name: string;
   founded: number;
   cakes_baked: number;
-  rating: number;
-  review_count: number;
   cutoff: string;
   daily_limit: number;
   message_limit: number;
@@ -129,6 +127,25 @@ export interface NavItem {
 export interface Feature {
   light: string;
   bold: string;
+}
+
+/**
+ * The shop's rating, made of its cakes' own: the count is every cake's count
+ * added up and the stars are their average weighted by those counts, so the
+ * figure on the home page and Our story is always the sum of what each cake's
+ * page says.
+ */
+export function ratingOf(cakes: readonly Product[]): { rating: number; count: number } {
+  let count = 0;
+  let stars = 0;
+  for (const c of cakes) {
+    const n = c.review_count ?? 0;
+    if (n > 0 && c.rating) {
+      count += n;
+      stars += c.rating * n;
+    }
+  }
+  return { rating: count ? Math.round((stars / count) * 10) / 10 : 0, count };
 }
 
 /** Every picture a cake has, the main one first. */
