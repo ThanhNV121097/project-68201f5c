@@ -293,10 +293,11 @@ Behaviour:
 
 Behaviour:
 
-1. The order page has a status control. The order moves one step forward at a time: received → being made → on its way (shown as "Ready to collect" for pickup) → done. The time of every change is stored.
-2. Moving back is an explicit separate action, "Move back one step", behind a confirmation, and goes one step only. Jumping forward more than one step, or backward without that action, is refused with 409 and the reason.
-3. A saved change shows the notice "Saved." and the status line updates; a refused or failed change shows a notice with the reason and leaves the status as it was.
-4. The customer's lookup (module `orders`) shows the new status on its next load.
+1. The order page offers the status as a field of its form ("Status"), as the other record pages do. The four values are: received, baking (shown "Being made"), delivering (shown "On its way", or "Ready to collect" for a pickup order) and done.
+2. The server accepts a change of an order's status to **any** of the four valid values, forward or back, in one request, with no step order and no separate "move back" action: `PUT`/`PATCH` of the order with `status` set to the new value. The owner may correct a slip (for example "done" pressed by mistake) in the same way. The change is stored with the time it was made. A value that is not one of the four is refused with 422 and the order is unchanged. Setting the status it already has is accepted and changes nothing (the change time is not moved).
+3. Concurrency: last write wins. When two admins change the same order at nearly the same moment, both requests are accepted, the stored status is the one written last, and each admin sees the stored status on the next load of the page.
+4. A saved change shows the notice "Saved." and the status line updates; a refused or failed change shows a notice with the reason and leaves the status as it was.
+5. The customer's lookup (module `orders`) shows the new status on its next load.
 
 **Acceptance criteria**
 
