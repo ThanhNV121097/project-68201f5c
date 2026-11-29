@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
 import { useCollection, useRecord } from "../data";
@@ -9,6 +9,7 @@ import { placeOrder } from "../lib/mock/orders";
 import { useShownBag } from "../lib/mock/demo-bag";
 import { digitsOf, earliestDay, readVariant, type Shop, type Zone } from "../lib/shop";
 import { sendEnquiry } from "../site";
+import EmptyBag from "../components/EmptyBag";
 import Icon from "../components/Icon";
 import ProductImage from "../components/ProductImage";
 import Select from "../components/Select";
@@ -81,15 +82,7 @@ export default function Checkout() {
     navigate(`/track/${order.code}?phone=${digitsOf(phone)}&new=1`);
   }
 
-  if (lines.length === 0) {
-    return (
-      <div className="pt-12">
-        <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink"><Weights k="pages.checkout.heading" /></h1>
-        <T k="pages.checkout.empty" as="p" className="mt-4 text-sm text-ink-soft" />
-        <Link to="/cakes" className="mt-6 inline-flex rounded-full bg-accent px-8 py-3.5 text-sm font-medium text-accent-ink"><T k="pages.bag.browse" /></Link>
-      </div>
-    );
-  }
+  if (lines.length === 0) return <EmptyBag heading="pages.bag.empty_heading" />;
 
   const input = "w-full appearance-none rounded-[var(--radius-sm)] border border-field bg-ground px-4 py-3 text-ink";
   return (
