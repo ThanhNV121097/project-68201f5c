@@ -78,6 +78,17 @@ function Notices({ error, notice, onClose }: { error: Error | null; notice: Writ
   );
 }
 
+/** What an empty table says: nothing yet (with Add), or nothing matching (with Clear filters). */
+function NothingHere({ filtering, onClear, add }: { filtering: boolean; onClear: () => void; add: React.ReactNode }) {
+  return (
+    <Empty
+      title={filtering ? "Nothing matches those filters" : "Nothing here yet"}
+      note={filtering ? "Clear a filter to see more." : undefined}
+      action={filtering ? <Button onClick={onClear}>Clear filters</Button> : add}
+    />
+  );
+}
+
 function FilterSelects({ filters, get, set }: {
   filters: readonly ListFilter[];
   get: (key: string) => string;
@@ -170,15 +181,7 @@ export default function ListPage({
             ]}
           />
         )}
-        empty={
-          <Empty
-            title={t.filtering ? "Nothing matches those filters" : "Nothing here yet"}
-            note={t.filtering ? "Clear a filter to see more." : undefined}
-            action={t.filtering
-              ? <Button onClick={t.clear}>Clear filters</Button>
-              : addButton}
-          />
-        }
+        empty={<NothingHere filtering={t.filtering} onClear={t.clear} add={addButton} />}
       />
 
       {/* Keyed on the record, so opening another one starts from ITS values
