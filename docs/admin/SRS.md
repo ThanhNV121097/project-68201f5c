@@ -367,6 +367,7 @@ Behaviour:
 | AC-11 | 23:30 UTC on 5 June (06:30 on 6 June in Hà Nội) | "Today" is read | It is 6 June |
 | AC-12 | A row | It is pressed | `/admin/orders/<code>` opens |
 | AC-13 | The server fails | `/admin` is read | A notice with the failure |
+| AC-14 | 130 "received" orders, 120 of them wanted tomorrow, and 105 live cakes | `/admin` is opened | "Waiting to confirm" shows 130, "Wanted tomorrow" shows 120 and "Cakes on sale" shows 105 (none is capped at 100); the panel lists tomorrow's orders over several pages of at most 100 |
 
 **Failure, boundary and permission behaviour**
 
