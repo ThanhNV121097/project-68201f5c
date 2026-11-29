@@ -54,14 +54,17 @@ and no colour in the type.
 1. **Tinted product card** — one per cake. Birthday cakes on pink, mousse on
    lilac, choux on custard butter: the tint says the kind before the pill
    does. The kind pill at the top left, the name large on the tint, the
-   photograph standing in the card's lower right to its right and bottom
-   edges (a 4:5 frame, the tint round its other two sides), and the glass bar
+   photograph filling the card under the name, its whole width and down to its
+   foot (a 4:5 frame, the tint curling round its top corners; changed after
+   review, when the walk measured the old lower-right frame at 4% of the
+   first screen), and the glass bar
    with the "from" price and the dark round button (it opens the cake to
    choose its size: a cake cannot be bought without one).
 2. **Mixed-weight heading** — the hero ("Birthday cakes / **Baked. To order** /
    for your day") and every section head ("Cake of / **the month**").
 3. **Inline pill** — "Choose a cake", on the hero's last line.
-4. **Proof block** — three cakes as overlapping rounds, the count of cakes
+4. **Proof block** — three cakes as overlapping rounds (one of each kind the
+   cards do not lead with, each in its own first photograph), the count of cakes
    baked (a field of `shop.json`, invented and marked) and two lines on the
    order-by-18:00 rule.
 5. **Partner mark row** — a bakery has suppliers, not brand partners, and no
@@ -77,9 +80,15 @@ and no colour in the type.
 - **Photographs on a matching tint.** Free stock has no cake shot on flat
   pink, butter or lilac (fetch_photos measured every candidate's border).
   So the tint is built on the page: the card is the colour, the name and
-  pill sit on the tint, and the photograph stands in the card's lower right
-  in a portrait frame, run to the card's right and bottom edges. Every cake photograph is a stand-in for the owner's own
+  pill sit on the tint, and the photograph fills the card under them in a
+  portrait frame, full width to the card's foot. Every cake photograph is a stand-in for the owner's own
   (`"_picture": "stand-in"`), and the cakes were named for what stock had.
+  Stock has one photograph of each of these cakes, never a second of the
+  same one, so every cake has one picture until the owner adds theirs: a
+  second picture of another cake would sell three desserts as one.
+- **One rating, not two.** The shop's stars and count are its cakes' own
+  added up (`ratingOf` in `src/lib/shop.ts`), so the figure on `/` and
+  `/about` is always the sum of what each `/cakes/:id` says.
 - **Partner logos** → ingredient origins as wordmarks (above).
 - **"15K++ Positive Reviews"** → the shop's own count of cakes baked, an
   invented figure in `shop.json` for the owner to confirm.
@@ -138,7 +147,7 @@ and no colour in the type.
 
 - The home page opens on no photograph: a three-line heading at the left whose middle line "Baked. To order" is bold between two light lines, with the dark pill "Choose a cake" sitting on the third line beside its words.
 - At the heading's right, behind a short rule, three overlapping round cake photographs, a bold count of cakes baked and two lines about ordering by 18:00.
-- Under the heading three tall rounded cards side by side — strawberry pink, custard butter, mousse lilac — each with a white kind pill, the cake's name large on the tint, its photograph standing in the lower right and run to the card's right and bottom edges, and a glass bar across the foot with the price left and a dark round button right.
+- Under the heading three tall rounded cards side by side — strawberry pink, custard butter, mousse lilac — each with a white kind pill and the cake's name large on the tint, its photograph filling the card under the name, full width to the card's foot, and a glass bar across the photograph's foot with the price left and a dark round button right.
 - Five ingredient origins (ĐÀ LẠT, CAO LÃNH, SƠN LA, BẾN TRE, THÁI NGUYÊN) stand as grey letterspaced wordmarks in one row between two hairlines.
 - A peach rounded band holds three reassurances side by side — cash on delivery, order by 18:00, the message piped free — each a round mark, a bold label and a line.
 - On a cake's page the size is three chips that each say how many it serves, the large price changes with the chip, and the message field counts down from 30 characters.
