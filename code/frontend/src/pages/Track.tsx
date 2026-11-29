@@ -35,11 +35,13 @@ export default function Track() {
     <div className="pt-10">
       <section className="grid gap-4 lg:grid-cols-12">
         {/* The question on ganache, the form on the pink panel beside it. */}
-        <div className="rounded bg-accent p-6 text-accent-ink sm:p-10 lg:col-span-6 lg:p-14">
-          <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink"><Weights k="pages.track.heading" /></h1>
-          <T k="pages.track.lead" as="p" className="mt-5 max-w-[46ch] text-sm leading-relaxed text-accent-ink/75" />
+        <div className="flex flex-col items-start justify-between gap-8 rounded bg-accent p-6 text-accent-ink sm:p-10 lg:col-span-6 lg:p-14">
+          <div>
+            <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink"><Weights k="pages.track.heading" /></h1>
+            <T k="pages.track.lead" as="p" className="mt-5 max-w-[46ch] text-sm leading-relaxed text-accent-ink/75" />
+          </div>
           {phone && (
-            <a href={`tel:${digits(phone)}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-ink underline underline-offset-4">
+            <a href={`tel:${digits(phone)}`} className="inline-flex items-center gap-2 text-sm font-medium text-accent-ink underline underline-offset-4">
               <Icon name="phone" size={16} /><T k="pages.track.call" />{" "}{phone}
             </a>
           )}
