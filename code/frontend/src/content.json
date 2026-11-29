@@ -101,6 +101,7 @@
     "month": {
       "bold": "the month",
       "cta": "See this cake",
+      "inside": "Inside, top to bottom",
       "light": "Cake of",
       "tail": ""
     },
@@ -258,6 +259,7 @@
         "baking_note": "finish and box today",
         "day": "Day",
         "on_sale": "Cakes on sale",
+        "search": "Order code, name or phone",
         "sold_out": "sold out, hidden",
         "soon": "Today and tomorrow",
         "soon_none": "No orders for today or tomorrow yet.",
