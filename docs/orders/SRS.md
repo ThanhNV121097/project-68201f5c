@@ -54,7 +54,7 @@ Behaviour:
 |---|---|---|---|
 | AC-1 | A bag line "Strawberry red velvet", 20 cm, wish "Happy birthday Lan", quantity 1 | `/checkout` is opened | The summary line shows the name, "20 cm · “Happy birthday Lan”", "1 × <price>" and the line total |
 | AC-2 | A line with no wish | `/checkout` is opened | The line shows the size only, with no quotes |
-| AC-3 | An order with wish "Chúc mừng sinh nhật Lan" | It is placed, then read as an admin | The line carries exactly that wish |
+| AC-3 | An order with wish "Chúc mừng sinh nhật Lan" | It is placed, then the stored order is read | The line carries exactly that wish. *Until ADMIN-002 and ADMIN-007 are merged, Test reads the stored order line in the database or through the lookup of ORDERS-007, which returns the wish; once they are, it is read as an admin too.* |
 | AC-4 | A wish of exactly 30 characters | The order is placed | Accepted |
 | AC-5 | A wish of 31 characters sent directly to the API | The order is placed | Refused with a message that names the limit 30; no order is stored |
 | AC-6 | A wish of 30 Vietnamese characters with diacritics | The order is placed | Accepted |
