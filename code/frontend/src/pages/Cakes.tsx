@@ -42,6 +42,7 @@ export default function Cakes() {
   const kindOf = (id: string) => kinds.find((k) => k.id === id);
   const clear = () => { setText(""); t.clear(); };
   const homeLabel = useContent("pages.cakes.home");
+  const searchLabel = useContent("pages.cakes.search");
   const orders = [
     { value: "", label: useContent("pages.cakes.order_ours") },
     { value: "price", label: useContent("pages.cakes.order_low") },
@@ -62,7 +63,7 @@ export default function Cakes() {
           <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
             {one ? <span className="font-bold">{one.name}</span> : <Weights k="pages.cakes.heading" />}
           </h1>
-          <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
             <p data-testid="shop-count" className="flex shrink-0 items-baseline gap-2 text-sm text-ink-soft">
               <span className="text-2xl font-bold tabular-nums text-ink">{total}</span><T k="pages.cakes.count" />
             </p>
@@ -72,9 +73,8 @@ export default function Cakes() {
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
           <label className="relative block sm:w-64">
-            <span className="sr-only"><T k="pages.cakes.search" /></span>
             <Icon name="search" size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-            <input id="search" type="search" value={text} placeholder={useContent("pages.cakes.search")}
+            <input id="search" type="search" value={text} placeholder={searchLabel} aria-label={searchLabel}
               onChange={(e) => { setText(e.target.value); t.setQ(e.target.value); }}
               className="w-full appearance-none rounded-full border border-field bg-ground py-2.5 pl-10 pr-4 text-sm text-ink" />
           </label>
