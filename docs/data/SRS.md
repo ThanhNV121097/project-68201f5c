@@ -226,7 +226,7 @@ Behaviour:
 2. For an admin (a valid session from module `admin`), `products` answers every cake, whatever its status.
 3. The `orders` collection (list and detail) answers 401 to a visitor, and nothing of any order is in the body. For an admin it is served as any collection. While no admin session exists in the system, it answers 401 to everyone.
 4. A field that `schema.json` marks `private` (orders: `customer`, `phone`, `address`, `note`) is never in a response to a visitor, in any collection.
-5. This module offers no way to create, change or delete a record; `POST`, `PUT`, `PATCH` and `DELETE` on `/v1/<collection>` answer 405.
+5. This module offers no way to create, change or delete a record; `POST`, `PUT`, `PATCH` and `DELETE` on the public read paths `/v1/<collection>` answer 405 to every caller, signed in or not. Writes by the owner belong to module `admin` and live under a different prefix, `/v1/admin/` (ADMIN-003), so this rule stays true after that module is merged.
 
 **Acceptance criteria**
 
