@@ -221,6 +221,7 @@
         "title": "Cakes"
       },
       "kinds": {
+        "search": "Search kinds",
         "title": "Kinds"
       },
       "nav": {
