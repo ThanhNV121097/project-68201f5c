@@ -66,7 +66,7 @@ function mentions(cakeId: string): boolean {
 
 export const cakesGateway: Gateway = {
   defaults: { status: "live", deal: false, month: false },
-  async save(values) {
+  async save(values): Promise<Outcome> {
     const bad = checkCake(values);
     if (Object.keys(bad).length > 0) return { fields: bad };
     const row = cleanCake(values);
