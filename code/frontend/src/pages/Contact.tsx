@@ -25,6 +25,7 @@ export default function Contact() {
   const hours = useContent("contact.hours");
   const zones = useCollection<Zone>("zones", { sort: "fee", pageSize: 50 }).items;
   const shop = useRecord<Shop>("shop", "mayngot").item;
+  const tableLabel = useContent("pages.contact.delivery_caption");
   const rows: { icon: IconName | "zalo"; label: string; value: string; href?: string; testid: string }[] = [
     { icon: "phone", label: "pages.contact.phone", value: phone, href: phone ? `tel:${digits(phone)}` : undefined, testid: "contact-phone" },
     { icon: "zalo", label: "pages.contact.zalo", value: zalo, href: zalo ? `https://zalo.me/${digits(zalo)}` : undefined, testid: "contact-zalo" },
@@ -82,8 +83,7 @@ export default function Contact() {
             <T k="pages.contact.delivery_line" />{" "}
             {shop && <span className="font-semibold tabular-nums text-ink">{formatPrice(shop.free_delivery_from)}</span>}
           </p>
-          <table className="mt-6 w-full text-sm">
-            <caption className="sr-only"><T k="pages.contact.delivery_caption" /></caption>
+          <table className="mt-6 w-full text-sm" aria-label={tableLabel}>
             <tbody>
               {zones.map((z) => (
                 <tr key={z.id} data-record={`zones:${z.id}`} className="border-b border-line">
