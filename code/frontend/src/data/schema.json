@@ -1,133 +1,121 @@
 {
   "collections": {
     "products": {
-      "label": "Products",
+      "label": "Cakes",
       "fields": [
-        {
-          "key": "image",
-          "label": "Photograph",
-          "type": "image",
-          "section": "Basics",
-          "hint": "A photograph of the thing on a plain pale backdrop. It fills the picture of a tinted card."
-        },
-        {
-          "key": "name",
-          "label": "Name",
-          "type": "text",
-          "required": true,
-          "section": "Basics"
-        },
-        {
-          "key": "category",
-          "label": "Department",
-          "type": "ref:categories",
-          "section": "Basics"
-        },
-        {
-          "key": "price",
-          "label": "Price",
-          "type": "price",
-          "currency": "VND",
-          "section": "Basics"
-        },
-        {
-          "key": "was",
-          "label": "Price before",
-          "type": "price",
-          "currency": "VND",
-          "section": "Basics",
-          "hint": "Shown struck through beside the price. Leave empty when nothing was reduced."
-        },
-        {
-          "key": "fact",
-          "label": "One fact under the name",
-          "type": "text",
-          "section": "Basics",
-          "hint": "A size, a capacity, how long it lasts — what a buyer compares by."
-        },
-        {
-          "key": "stock",
-          "label": "In stock",
-          "type": "number",
-          "section": "Basics"
-        },
-        {
-          "key": "status",
-          "label": "Status",
-          "type": "text",
-          "options": [
-            [
-              "draft",
-              "Draft"
-            ],
-            [
-              "live",
-              "Live"
-            ]
-          ],
-          "section": "Basics"
-        },
-        {
-          "key": "deal",
-          "label": "Lead with it",
-          "type": "bool",
-          "section": "Basics",
-          "hint": "Shown on a tinted card on the home page. The first five are used."
-        },
-        {
-          "key": "description",
-          "label": "Description",
-          "type": "longtext",
-          "section": "Basics"
-        },
-        {
-          "key": "options",
-          "label": "Options",
-          "type": "list",
-          "section": "Details",
-          "hint": "Colours or sizes a buyer chooses between."
-        },
-        {
-          "key": "material",
-          "label": "Made of",
-          "type": "text",
-          "section": "Details"
-        },
-        {
-          "key": "care",
-          "label": "Care",
-          "type": "longtext",
-          "section": "Details"
-        },
-        {
-          "key": "image_back",
-          "label": "A second picture",
-          "type": "image",
-          "section": "More pictures"
-        },
-        {
-          "key": "image_detail",
-          "label": "A detail",
-          "type": "image",
-          "section": "More pictures"
-        }
+        { "key": "image", "label": "Photograph", "type": "image", "section": "Basics", "hint": "The whole cake, upright. It fills the lower part of its tinted card." },
+        { "key": "name", "label": "Name", "type": "text", "required": true, "section": "Basics" },
+        { "key": "category", "label": "Kind", "type": "ref:categories", "required": true, "section": "Basics" },
+        { "key": "status", "label": "On the counter", "type": "text", "options": [["live", "On sale"], ["sold-out", "Sold out — hidden"], ["draft", "Draft"]], "section": "Basics", "hint": "Sold out and Draft are hidden from the site." },
+        { "key": "price", "label": "Price — small (16 cm, or box of 6)", "type": "price", "currency": "VND", "required": true, "section": "Prices by size" },
+        { "key": "price_m", "label": "Price — medium (20 cm, or box of 12)", "type": "price", "currency": "VND", "section": "Prices by size", "hint": "Leave empty when this cake is not made in this size." },
+        { "key": "price_l", "label": "Price — large (24 cm, or box of 20)", "type": "price", "currency": "VND", "section": "Prices by size", "hint": "Leave empty when this cake is not made in this size." },
+        { "key": "fact", "label": "One line under the name", "type": "text", "section": "Basics", "hint": "What it tastes of, in a few words." },
+        { "key": "deal", "label": "Lead with it", "type": "bool", "section": "Basics", "hint": "Shown on a tall tinted card at the top of the home page." },
+        { "key": "month", "label": "Cake of the month", "type": "bool", "section": "Basics" },
+        { "key": "description", "label": "Description", "type": "longtext", "section": "Basics" },
+        { "key": "layers", "label": "What is inside, top to bottom", "type": "list", "section": "Details" },
+        { "key": "allergens", "label": "Contains", "type": "text", "section": "Details" },
+        { "key": "keeps", "label": "How to keep it", "type": "text", "section": "Details" },
+        { "key": "rating", "label": "Rating", "type": "number", "section": "Details" },
+        { "key": "review_count", "label": "Number of ratings", "type": "number", "section": "Details" },
+        { "key": "image_back", "label": "A second picture", "type": "image", "section": "More pictures" },
+        { "key": "image_detail", "label": "A detail", "type": "image", "section": "More pictures" },
+        { "key": "_invented", "label": "Invented fields", "type": "list", "hidden": true },
+        { "key": "_picture", "label": "Picture note", "type": "text", "hidden": true }
       ]
     },
     "categories": {
-      "label": "Departments",
+      "label": "Kinds",
       "fields": [
-        {
-          "key": "image",
-          "label": "Picture for the circle",
-          "type": "image",
-          "hint": "A photograph of one thing from the department, on a plain pale backdrop. It fills a disc."
-        },
-        {
-          "key": "name",
-          "label": "Name",
-          "type": "text",
-          "required": true
-        }
+        { "key": "image", "label": "Picture", "type": "image" },
+        { "key": "name", "label": "Name", "type": "text", "required": true },
+        { "key": "line", "label": "One line about it", "type": "text" },
+        { "key": "sizes", "label": "Sizes, small to large", "type": "list" },
+        { "key": "serves", "label": "How many each size serves", "type": "list" },
+        { "key": "tint", "label": "Card tint", "type": "number", "hidden": true }
+      ]
+    },
+    "orders": {
+      "label": "Orders",
+      "fields": [
+        { "key": "code", "label": "Order", "type": "text", "required": true },
+        { "key": "date", "label": "Day wanted", "type": "text", "hint": "YYYY-MM-DD" },
+        { "key": "slot", "label": "Time", "type": "text", "options": ["09:00–11:00", "11:00–13:00", "14:00–16:00", "16:00–18:00", "18:00–20:00"] },
+        { "key": "status", "label": "Status", "type": "text", "options": [["received", "Received"], ["baking", "Being made"], ["delivering", "On its way"], ["done", "Done"]] },
+        { "key": "mode", "label": "How", "type": "text", "options": [["delivery", "Delivery"], ["pickup", "Pickup at the shop"]] },
+        { "key": "customer", "label": "Customer", "type": "text", "private": true },
+        { "key": "phone", "label": "Phone", "type": "text", "private": true },
+        { "key": "items", "label": "Cakes", "type": "list" },
+        { "key": "total", "label": "Total", "type": "price", "currency": "VND" },
+        { "key": "district", "label": "District", "type": "ref:zones", "section": "Delivery" },
+        { "key": "address", "label": "Address", "type": "text", "private": true, "section": "Delivery" },
+        { "key": "subtotal", "label": "Cakes", "type": "price", "currency": "VND", "section": "Money" },
+        { "key": "delivery_fee", "label": "Delivery", "type": "price", "currency": "VND", "section": "Money" },
+        { "key": "payment", "label": "Payment", "type": "text", "options": [["cod", "Cash on delivery"]], "section": "Money" },
+        { "key": "placed", "label": "Placed", "type": "text", "section": "Money" },
+        { "key": "note", "label": "Note from the customer", "type": "longtext", "private": true, "section": "Delivery" },
+        { "key": "lines", "label": "Lines", "type": "list", "hidden": true }
+      ]
+    },
+    "zones": {
+      "label": "Delivery districts",
+      "fields": [
+        { "key": "name", "label": "District", "type": "text", "required": true },
+        { "key": "fee", "label": "Delivery fee", "type": "price", "currency": "VND" },
+        { "key": "time", "label": "Time on the road", "type": "text" }
+      ]
+    },
+    "reviews": {
+      "label": "Reviews",
+      "fields": [
+        { "key": "name", "label": "First name", "type": "text", "required": true },
+        { "key": "rating", "label": "Stars", "type": "number" },
+        { "key": "date", "label": "Date", "type": "text", "hint": "YYYY-MM-DD" },
+        { "key": "cake", "label": "Cake", "type": "ref:products" },
+        { "key": "size", "label": "Size bought", "type": "text" },
+        { "key": "text", "label": "What they said", "type": "longtext" }
+      ]
+    },
+    "origins": {
+      "label": "Where the fruit comes from",
+      "fields": [
+        { "key": "name", "label": "Place", "type": "text", "required": true },
+        { "key": "what", "label": "What comes from there", "type": "text" },
+        { "key": "search", "label": "Search word", "type": "text", "hint": "The word the cakes page searches for." }
+      ]
+    },
+    "shop": {
+      "label": "The shop's rules and figures",
+      "fields": [
+        { "key": "name", "label": "Name", "type": "text" },
+        { "key": "founded", "label": "Opened in", "type": "number" },
+        { "key": "cakes_baked", "label": "Cakes baked so far", "type": "number" },
+        { "key": "rating", "label": "Average rating", "type": "number" },
+        { "key": "review_count", "label": "Number of ratings", "type": "number" },
+        { "key": "cutoff", "label": "Order by, for the next day", "type": "text" },
+        { "key": "daily_limit", "label": "Cakes taken per day", "type": "number" },
+        { "key": "message_limit", "label": "Letters on a cake", "type": "number" },
+        { "key": "free_delivery_from", "label": "Free delivery from", "type": "price", "currency": "VND" },
+        { "key": "slots", "label": "Delivery and pickup times", "type": "list" },
+        { "key": "extras", "label": "Free with every cake", "type": "text" },
+        { "key": "change_rule", "label": "Changing or cancelling", "type": "longtext" },
+        { "key": "no_show_rule", "label": "When nobody comes", "type": "longtext" }
+      ]
+    },
+    "faqs": {
+      "label": "Questions",
+      "fields": [
+        { "key": "q", "label": "Question", "type": "text", "required": true },
+        { "key": "a", "label": "Answer", "type": "longtext" }
+      ]
+    },
+    "team": {
+      "label": "The team",
+      "fields": [
+        { "key": "name", "label": "Name", "type": "text", "required": true },
+        { "key": "role", "label": "What they do", "type": "text" },
+        { "key": "line", "label": "One line", "type": "text" }
       ]
     }
   }

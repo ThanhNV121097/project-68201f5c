@@ -1,0 +1,11 @@
+[
+  { "id": "how-early", "q": "How early do I have to order?", "a": "At least one day ahead. Order by 18:00 and the cake can be ready from 9:00 the next morning.", "_source": "assumed" },
+  { "id": "same-day", "q": "Can I order a cake for today?", "a": "Not on the site. Call or message us: when a cake from the morning's bake is left, we will tell you.", "_source": "assumed" },
+  { "id": "message", "q": "How long can the message be?", "a": "Up to 30 letters, piped in chocolate on the top. It is free.", "_source": "assumed" },
+  { "id": "size", "q": "Which size do I need?", "a": "16 cm serves four to six, 20 cm eight to ten and 24 cm twelve to sixteen. A box of 12 choux is enough for five or six.", "_source": "assumed" },
+  { "id": "where", "q": "Where do you deliver?", "a": "To the twelve inner districts of Hà Nội, from 15.000 ₫ in Hai Bà Trưng to 50.000 ₫ in Hà Đông. Free from 700.000 ₫.", "_source": "assumed" },
+  { "id": "pay", "q": "How do I pay?", "a": "In cash when the cake reaches you, or at the counter when you collect it.", "_source": "assumed" },
+  { "id": "change", "q": "Can I change or cancel?", "a": "Until 12:00 the day before, by phone or Zalo. After that the cake is being made.", "_source": "assumed" },
+  { "id": "keep", "q": "How do I keep the cake?", "a": "In the fridge at 2–6 °C, and eat it within two days. Take a mousse out ten minutes before cutting.", "_source": "assumed" },
+  { "id": "candles", "q": "Do you include candles?", "a": "Yes. Candles, a cake knife and five paper plates come free with every cake.", "_source": "assumed" }
+]
