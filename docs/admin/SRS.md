@@ -428,7 +428,7 @@ Behaviour:
 | Case | Condition | Expected behaviour |
 |---|---|---|
 | Not permitted | No session | 401 and redirect |
-| Upstream failure | A status change fails | A notice with the reason; the badge unchanged |
+| Upstream failure | Saving the "On the counter" field fails | A notice with the reason; the badge unchanged |
 | Conflict | Two admins change the same cake | The last save wins; each sees the other's change after reloading |
 
 **Requirement ADMIN-012 — Add and edit a cake**
