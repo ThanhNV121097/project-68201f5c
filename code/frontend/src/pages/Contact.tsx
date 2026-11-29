@@ -37,8 +37,11 @@ export default function Contact() {
     <div className="pt-10">
       <section className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <h1 data-testid="contact-heading" className="text-[length:var(--size-h1)] leading-[1.12] text-ink"><Weights k="pages.contact.heading" /></h1>
-          <T k="pages.contact.lead" as="p" className="mt-5 max-w-[50ch] text-sm leading-relaxed text-ink-soft" />
+          {/* The heading on ganache, as on the tracking page; the ways to reach the shop under it. */}
+          <div className="rounded bg-accent p-6 text-accent-ink sm:p-8 lg:p-10">
+            <h1 data-testid="contact-heading" className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink"><Weights k="pages.contact.heading" /></h1>
+            <T k="pages.contact.lead" as="p" className="mt-5 max-w-[50ch] text-sm leading-relaxed text-accent-ink/75" />
+          </div>
           <ul className="mt-8 border-t border-line">
             {rows.filter((r) => r.value).map((r) => {
               const inner = (
