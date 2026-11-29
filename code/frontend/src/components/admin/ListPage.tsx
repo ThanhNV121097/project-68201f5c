@@ -52,6 +52,42 @@ export interface ListFilter {
   options: readonly (readonly [string, string])[];
 }
 
+type WriteNotice = { tone: "done" | "alert"; text: string } | null;
+
+/** What the last write said — "Saved.", or why a delete was refused — and the delete itself. */
+function useWriteNotice(writes: Gateway) {
+  const [notice, setNotice] = useState<WriteNotice>(null);
+  async function destroy(row: Row) {
+    try {
+      const out = await writes.remove(row);
+      setNotice(out.message ? { tone: "alert", text: out.message } : null);
+    } catch {
+      setNotice({ tone: "alert", text: UNREACHABLE });
+    }
+  }
+  return [notice, setNotice, destroy] as const;
+}
+
+/** Above the table: why the list could not load, then what the last write said. */
+function Notices({ error, notice, onClose }: { error: Error | null; notice: WriteNotice; onClose: () => void }) {
+  return (
+    <>
+      {error && <Notice tone="alert">The list could not be loaded: {error.message}</Notice>}
+      {notice && <Notice tone={notice.tone} onClose={onClose}>{notice.text}</Notice>}
+    </>
+  );
+}
+
+function FilterSelects({ filters, get, set }: {
+  filters: readonly ListFilter[];
+  get: (key: string) => string;
+  set: (key: string, value: string) => void;
+}) {
+  return filters.map((f) => (
+    <FilterSelect key={f.key} label={f.label} value={get(f.key)} onChange={(v) => set(f.key, v)} options={f.options} />
+  ));
+}
+
 export default function ListPage({
   collection, title, nav, brand, columns, fields, filters = [], search = true,
   searchPlaceholder, searchFields, rowHref, add = true, remove = true, caption, actions, children, gateway,
@@ -91,17 +127,7 @@ export default function ListPage({
   const { items, total, pages, page, loading, error } = useCollection(collection, {
     page: t.page, pageSize: t.size, sort: t.sort, q: t.q, where, search: searchFields,
   });
-  // What the last write said: "Saved.", or why a delete was refused.
-  const [notice, setNotice] = useState<{ tone: "done" | "alert"; text: string } | null>(null);
-
-  async function destroy(row: Row) {
-    try {
-      const out = await writes.remove(row);
-      setNotice(out.message ? { tone: "alert", text: out.message } : null);
-    } catch {
-      setNotice({ tone: "alert", text: UNREACHABLE });
-    }
-  }
+  const [notice, setNotice, destroy] = useWriteNotice(writes);
 
   // The record in the dialog: a row being edited, or a blank one to add.
   const [editing, setEditing] = useState<Row | null>(null);
@@ -113,20 +139,11 @@ export default function ListPage({
   return (
     <DashboardLayout title={title} nav={nav} brand={brand} actions={<>{actions}{addButton}</>}>
       {children}
-      {error && <Notice tone="alert">The list could not be loaded: {error.message}</Notice>}
-      {notice && <Notice tone={notice.tone} onClose={() => setNotice(null)}>{notice.text}</Notice>}
+      <Notices error={error} notice={notice} onClose={() => setNotice(null)} />
       {(search || filters.length > 0) && (
         <TableFilters onClear={t.filtering ? t.clear : undefined}>
           {search && <SearchBox value={t.q} onChange={t.setQ} placeholder={searchPlaceholder} />}
-          {filters.map((f) => (
-            <FilterSelect
-              key={f.key}
-              label={f.label}
-              value={t.get(f.key)}
-              onChange={(v) => t.set(f.key, v)}
-              options={f.options}
-            />
-          ))}
+          <FilterSelects filters={filters} get={t.get} set={t.set} />
         </TableFilters>
       )}
 
