@@ -18,10 +18,11 @@ import Weights from "../components/Weights";
 const FEATURE_ICONS: IconName[] = ["cash", "hours", "gift"];
 
 /**
- * THE HOME PAGE, as the owner's picture has it. No photograph opens it: a
- * heading over three lines whose words change weight, the dark pill ON its
- * last line, and the proof at its right — then three tall tinted cards, one
- * for each kind of cake. The colour on this page is in the cards.
+ * THE HOME PAGE. It opens on ganache: one dark panel with the heading over
+ * three lines whose words change weight, the pill ON its last line, the rule
+ * every order keeps and the proof at its foot — and a cake with its candles
+ * lit filling the right half. Then three tall tinted cards, one for each kind
+ * of cake: below the hero, the colour on this page is in the cards.
  *
  * Then where the fruit comes from as grey wordmarks between two hairlines,
  * the cake of the month, a quiet grey band of things to know before ordering,
@@ -46,50 +47,57 @@ export default function Home() {
   const reviews = useCollection<Review>("reviews", { where: { id: ["r01", "r13", "r25"] }, pageSize: 3 }).items;
   const shop = useRecord<Shop>("shop", "mayngot").item;
   const features = useList<Feature>("home.features");
+  const heroImage = useContent("hero.image");
+  const heroAlt = useContent("hero.image_alt");
   const kindOf = (id: string) => kinds.find((k) => k.id === id);
   const nameOf = (id: string) => live.items.find((p) => p.id === id)?.name;
   // The three cards stand in the template's order: pink, butter, lilac.
   const three = [...lead].sort((a, b) => (kindOf(a.category)?.tint ?? 0) - (kindOf(b.category)?.tint ?? 0)).slice(0, 3);
   return (
     <>
-      <section className="flex flex-col gap-10 pb-12 pt-10 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <T k="hero.label" as="p" className="mb-5 text-xs uppercase tracking-[0.18em] text-ink-soft" />
-          <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
-            <SplitHeading k="hero.headline.light" as="span" className="block font-light" />
-            <SplitHeading k="hero.headline.bold" as="span" className="block font-bold" />
-            {/* THE PILL SITS ON THE LAST LINE, beside its words. */}
-            <span className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <SplitHeading k="hero.headline.tail" as="span" className="font-light" />
-              <Link to="/cakes" data-testid="hero-cta" data-magnetic=""
-                className="inline-flex whitespace-nowrap rounded-full bg-accent px-10 py-3.5 font-body text-sm font-medium tracking-normal text-accent-ink hover:opacity-90">
-                <T k="hero.cta.label" />
-              </Link>
-            </span>
-          </h1>
-        </div>
-        {/* THE PROOF: three of the shop's cakes as overlapping rounds, how
-            many it has baked, and the rule every order keeps. */}
-        <div className="flex items-start gap-5 lg:w-[24rem]">
-          <span className="mt-12 hidden h-px w-16 shrink-0 bg-ink lg:block" />
+      {/* THE HERO, ON GANACHE: the page's one dark surface, as tall as a
+          laptop's first screen allows. Words at the left, the photograph
+          filling the right half edge to edge. */}
+      <section className="mb-12 mt-6 flex flex-col overflow-hidden rounded bg-accent text-accent-ink lg:h-[min(40rem,calc(100svh_-_var(--header-h)_-_4.5rem))] lg:flex-row">
+        <div className="flex flex-col justify-between gap-10 p-6 sm:p-10 lg:w-1/2 lg:p-12">
+          <T k="hero.label" as="p" className="text-xs uppercase tracking-[0.18em] text-accent-ink/70" />
           <div>
-            <div className="flex items-center gap-3">
-              <span className="flex -space-x-3">
-                {proof.map((p) => (
-                  <span key={p.id} data-record={`products:${p.id}`} className="block w-11 overflow-hidden rounded-full ring-2 ring-[var(--ground)]">
-                    <ProductImage src={p.image} alt="" aspect="1/1" className="rounded-none" />
-                  </span>
-                ))}
+            <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink">
+              <SplitHeading k="hero.headline.light" as="span" className="block font-light" />
+              <SplitHeading k="hero.headline.bold" as="span" className="block font-bold" />
+              {/* THE PILL SITS ON THE LAST LINE, beside its words. */}
+              <span className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                <SplitHeading k="hero.headline.tail" as="span" className="font-light" />
+                <Link to="/cakes" data-testid="hero-cta" data-magnetic=""
+                  className="inline-flex whitespace-nowrap rounded-full bg-ground px-10 py-3.5 font-body text-sm font-medium tracking-normal text-ink hover:opacity-90">
+                  <T k="hero.cta.label" />
+                </Link>
               </span>
-              {shop && (
-                <span className="text-sm font-bold leading-tight text-ink">
-                  <span className="tabular-nums" data-count="">{shop.cakes_baked}</span>+<br /><T k="hero.proof.count" />
+            </h1>
+            <T k="hero.proof.line" as="p" className="mt-6 max-w-[36ch] text-base leading-relaxed text-accent-ink/75" />
+          </div>
+          {/* THE PROOF: three of the shop's cakes as overlapping rounds and how many it has baked. */}
+          <div className="flex items-center gap-4 border-t border-accent-ink/20 pt-6">
+            <span className="flex -space-x-3">
+              {proof.map((p) => (
+                <span key={p.id} data-record={`products:${p.id}`} className="block w-11 overflow-hidden rounded-full ring-2 ring-accent">
+                  <ProductImage src={p.image} alt="" aspect="1/1" className="rounded-none" />
                 </span>
-              )}
-            </div>
-            <T k="hero.proof.line" as="p" className="mt-3 max-w-[32ch] text-sm leading-snug text-ink" />
+              ))}
+            </span>
+            {shop && (
+              <span className="text-sm leading-tight text-accent-ink/75">
+                <span className="block text-lg font-bold text-accent-ink"><span className="tabular-nums" data-count="">{shop.cakes_baked}</span>+</span>
+                <T k="hero.proof.count" />
+              </span>
+            )}
           </div>
         </div>
+        {heroImage && (
+          <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:w-1/2">
+            <Picture src={heroImage} alt={heroAlt} loading="eager" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+        )}
       </section>
 
       {three.length > 0 && (
