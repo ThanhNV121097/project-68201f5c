@@ -41,6 +41,7 @@ export default function Cakes() {
   const one = kinds.find((k) => k.id === kind);
   const kindOf = (id: string) => kinds.find((k) => k.id === id);
   const clear = () => { setText(""); t.clear(); };
+  const homeLabel = useContent("pages.cakes.home");
   const orders = [
     { value: "", label: useContent("pages.cakes.order_ours") },
     { value: "price", label: useContent("pages.cakes.order_low") },
@@ -50,7 +51,7 @@ export default function Cakes() {
   return (
     <div className="pt-8">
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm text-ink-soft">
-        <Link to="/" className="grid h-10 w-10 place-items-center rounded-full hover:bg-surface hover:text-ink"><Icon name="home" size={16} label="Home" /></Link>
+        <Link to="/" className="grid h-10 w-10 place-items-center rounded-full hover:bg-surface hover:text-ink"><Icon name="home" size={16} label={homeLabel} /></Link>
         <Icon name="next" size={14} />
         <Link to="/cakes" onClick={clear} className="hover:text-ink"><T k="pages.cakes.crumb" /></Link>
         {one && (<><Icon name="next" size={14} /><span className="text-ink">{one.name}</span></>)}
