@@ -1,53 +1,55 @@
 import { Link } from "react-router-dom";
+import { T } from "../editable";
 import Icon from "./Icon";
 import ProductImage from "./ProductImage";
-import { addToCart } from "../lib/cart";
 import { formatPrice } from "../lib/format";
-import type { Product } from "../lib/shop";
+import type { Kind, Product } from "../lib/shop";
 
 // Written out whole so Tailwind finds every class in the source.
 export const TINTS = ["bg-[var(--tint-1)]", "bg-[var(--tint-2)]", "bg-[var(--tint-3)]", "bg-[var(--tint-4)]"] as const;
 
+/** The tint a kind's cards stand on: pink for birthday cakes, lilac for mousse, custard for choux. */
+export function tintOf(kind?: Kind): string {
+  return TINTS[(kind?.tint ?? 0) % TINTS.length];
+}
+
 /**
- * THE TINTED CARD: a tall rounded card filled with ONE pale tint, a photograph
- * of the thing on it, a small white pill at its top left saying what it
- * is, its name large beside that — and across its foot a bar of glass with
- * the price at the left and a round dark button at the right that puts it in
- * the bag.
+ * THE TINTED CARD: a tall rounded card filled with its kind's pale tint, the
+ * kind in a small white pill at the top left and the cake's name large on the
+ * tint; the photograph fills the lower part of the card edge to edge; and
+ * across its foot a bar of glass with the price at the left and a round dark
+ * button at the right.
  *
- * Pictures keep their backgrounds (nothing is cut out, 2026-11-16), so the
- * photograph FILLS its place on the card and the tint is the card round it.
- * Choose a photograph of the thing on a plain pale backdrop, so the picture
- * and the tint read as one card rather than a busy room set on a colour.
+ * The whole card is one link to the cake, because a cake cannot go in the bag
+ * before its size is chosen — the round button says "go on", not "add".
  */
-export default function TintCard({ product, tint, label, compact = false }: {
+export default function TintCard({ product, kind, testid = "tint", eager = false }: {
   product: Product;
-  /** Which of the four tints: the card's place in its row. */
-  tint: number;
-  /** The small pill at the top left — the department's name. */
-  label?: string;
-  compact?: boolean;
+  kind?: Kind;
+  /** The prefix of the link's data-testid: tint- on the home page, card- in the catalogue. */
+  testid?: string;
+  eager?: boolean;
 }) {
   return (
     <article data-record={`products:${product.id}`} data-tilt=""
-      className={`relative overflow-hidden rounded ${TINTS[tint % TINTS.length]} [--product-ground:transparent] ${compact ? "aspect-[4/5]" : "aspect-[5/6]"}`}>
-      <Link to={`/shop/${product.id}`} data-testid={`tint-${product.id}`} className="absolute inset-0 block">
-        <span className="absolute bottom-0 right-0 block w-[78%]">
-          <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" className="rounded-none" />
+      className={`group relative aspect-[4/5] overflow-hidden rounded ${tintOf(kind)}`}>
+      <Link to={`/cakes/${product.id}`} data-testid={`${testid}-${product.id}`} className="absolute inset-0 block">
+        <span className="absolute inset-x-0 bottom-0 block">
+          <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="4/3" eager={eager} className="rounded-none" />
         </span>
         <span className="relative flex flex-col items-start gap-3 p-5 lg:p-6">
-          {label && <span className="rounded-full bg-ground px-3 py-1 text-xs text-ink">{label}</span>}
-          {!compact && <span className="max-w-[9ch] text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>}
+          {kind && <span className="rounded-full bg-ground px-3 py-1 text-xs text-ink">{kind.name}</span>}
+          <span className="max-w-[13ch] text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>
+        </span>
+        <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full bg-[var(--glass)] py-1.5 pl-5 pr-1.5 backdrop-blur-md">
+          <span className="text-sm text-ink">
+            <T k="cards.from" />{" "}<span className="font-semibold tabular-nums">{formatPrice(product.price)}</span>
+          </span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5">
+            <Icon name="arrow" size={17} />
+          </span>
         </span>
       </Link>
-      <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-full bg-[var(--glass)] py-1.5 pl-5 pr-1.5 backdrop-blur-md">
-        <span className="text-sm font-semibold tabular-nums text-ink">{formatPrice(product.price)}</span>
-        <button type="button" aria-label={`Add ${product.name} to the bag`} data-testid={`add-${product.id}`}
-          onClick={() => addToCart({ id: product.id, name: product.name, price: product.price, image: product.image })}
-          className="grid h-10 w-10 place-items-center rounded-full bg-accent text-accent-ink hover:opacity-90">
-          <Icon name="bag" size={17} />
-        </button>
-      </div>
     </article>
   );
 }
