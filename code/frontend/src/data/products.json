@@ -152,8 +152,8 @@
     "rating": 4.9,
     "review_count": 53,
     "image": "/images/cakes-lychee-rose-mousse.jpg",
-    "image_back": "/images/cakes-mango-coconut-mousse.jpg",
-    "image_detail": "/images/scene-piping.jpg",
+    "image_back": "",
+    "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
   },
@@ -197,7 +197,7 @@
     "rating": 4.7,
     "review_count": 38,
     "image": "/images/cakes-oolong-mousse.jpg",
-    "image_back": "/images/cakes-fresh-fruit.jpg",
+    "image_back": "",
     "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
@@ -220,7 +220,7 @@
     "rating": 4.9,
     "review_count": 152,
     "image": "/images/cakes-strawberry-choux.jpg",
-    "image_back": "/images/cakes-choux-ring.jpg",
+    "image_back": "",
     "image_detail": "",
     "_source": "assumed",
     "_picture": "stand-in"
