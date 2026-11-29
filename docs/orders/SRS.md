@@ -370,7 +370,7 @@ Behaviour:
 | Case | Condition | Expected behaviour |
 |---|---|---|
 | Not found | No order matches | Alert line, same for either wrong value (AC-7, AC-8) |
-| Rate limit | Lookup answers 429 | The "could not reach" sentence's place shows "Too many tries. Please wait a minute, or call us." |
+| Rate limit | Lookup answers 429 | The alert line shows "Too many tries. Please wait a minute, or call us." |
 | Upstream failure / offline | Network or server down | AC-9 |
 
 **Requirement ORDERS-010 — Order page: status and what was ordered**
