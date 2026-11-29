@@ -1,83 +1,53 @@
 [
   {
-    "name": "From the heading's pill to the shop",
+    "name": "From the heading's pill to the cakes",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='hero-cta']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='shop-count']"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='hero-cta']" },
+      { "action": "expect", "selector": "[data-testid='shop-count']" }
     ]
   },
   {
-    "name": "Open a thing from its tinted card",
+    "name": "Open a cake from its tinted card",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='tint-stoneware-teapot']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='product-name']",
-        "text": "Stoneware Teapot"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='tint-strawberry-red-velvet']" },
+      { "action": "expect", "selector": "[data-testid='product-name']", "text": "Strawberry red velvet" }
     ]
   },
   {
-    "name": "Put a thing in the bag and check out",
+    "name": "Choose a size, write the message, order it for cash on delivery",
     "steps": [
-      {
-        "action": "open",
-        "path": "/shop/stoneware-teapot"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='product-add']"
-      },
-      {
-        "action": "open",
-        "path": "/bag"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='bag-line-stoneware-teapot']"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='bag-checkout']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='place-order']"
-      }
+      { "action": "open", "path": "/cakes/strawberry-red-velvet" },
+      { "action": "click", "selector": "[data-testid='size-m']" },
+      { "action": "type", "selector": "#cake-message", "value": "Happy birthday Lan" },
+      { "action": "click", "selector": "[data-testid='product-add']" },
+      { "action": "open", "path": "/bag" },
+      { "action": "expect", "selector": "[data-testid='bag-line-strawberry-red-velvet']", "text": "Happy birthday Lan" },
+      { "action": "click", "selector": "[data-testid='bag-checkout']" },
+      { "action": "click", "selector": "[data-testid='mode-pickup']" },
+      { "action": "type", "selector": "#order-name", "value": "Minh Anh" },
+      { "action": "type", "selector": "#order-phone", "value": "0912345678" },
+      { "action": "click", "selector": "[data-testid='place-order']" },
+      { "action": "expect", "selector": "[data-testid='order-status']", "text": "Received" }
     ]
   },
   {
-    "name": "Open a department from its wordmark",
+    "name": "Track an order by its code and phone",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='mark-audio']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='card-over-ear']"
-      }
+      { "action": "open", "path": "/track" },
+      { "action": "type", "selector": "#track-code", "value": "MN-2811-0412" },
+      { "action": "type", "selector": "#track-phone", "value": "0987654321" },
+      { "action": "click", "selector": "[data-testid='track-submit']" },
+      { "action": "expect", "selector": "[data-testid='order-status']", "text": "Being made" }
+    ]
+  },
+  {
+    "name": "Find the cakes made with Đà Lạt strawberries",
+    "steps": [
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='mark-da-lat']" },
+      { "action": "expect", "selector": "[data-testid='card-strawberry-red-velvet']" }
     ]
   }
 ]
