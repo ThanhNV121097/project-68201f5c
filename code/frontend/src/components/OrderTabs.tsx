@@ -28,8 +28,10 @@ export default function OrderTabs({ order }: { order: Order }) {
   const district = zones.find((z) => z.id === order.district)?.name ?? order.district;
   const note = [useT("note"), order.note] as const;
   const pickupNote = useT("pickup_note");
+  const districtLabel = useT("district");
+  const addressLabel = useT("address");
   const delivery = order.mode === "delivery"
-    ? <Facts rows={[[useT("district"), district], [useT("address"), order.address], note]} />
+    ? <Facts rows={[[districtLabel, district], [addressLabel, order.address], note]} />
     : (
       <div className="flex flex-col gap-4">
         <p className="text-sm text-ink-soft">{pickupNote}</p>
