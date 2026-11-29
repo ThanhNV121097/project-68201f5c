@@ -239,8 +239,8 @@ Behaviour:
 | AC-5 | Orders exist | A visitor calls `GET /v1/orders` | 401, and the body contains no code, name, phone or address |
 | AC-6 | Orders exist | A visitor calls `GET /v1/orders/<code>` | 401 |
 | AC-7 | Orders exist | A visitor calls `GET /v1/orders?phone=0987654321` | 401 (the filter does not let a phone be tested) |
-| AC-8 | An admin session | `GET /v1/orders` | Orders are returned with `customer`, `phone`, `address`, `note` |
-| AC-9 | Any caller | `POST /v1/products` | 405 |
+| AC-8 | An admin session | `GET /v1/orders` | Orders are returned with `customer`, `phone`, `address`, `note`. *Verifiable once ADMIN-002 (sign-in) is merged. Until then Test checks AC-5 to AC-7 for everyone (401 with no admin session in the system, behaviour 3) and that the stored order rows carry the private fields.* |
+| AC-9 | A visitor, or (once ADMIN-002 is merged) a signed-in admin | `POST /v1/products` | 405 in both cases; the cake is created only through `POST /v1/admin/products` (ADMIN-012) |
 
 **Failure, boundary and permission behaviour**
 
