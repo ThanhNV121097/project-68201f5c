@@ -323,7 +323,7 @@ Behaviour:
 | Case | Condition | Expected behaviour |
 |---|---|---|
 | Invalid input | Unknown status | 422 (AC-13) |
-| Conflict | Two admins at once | The second is refused 409 and shown the current status (AC-14) |
+| Conflict | Two admins at once | Last write wins; no 409 (AC-14) |
 | Not permitted | No session | 401 (AC-11) |
 | Upstream failure | Server down | A notice; the status unchanged |
 
