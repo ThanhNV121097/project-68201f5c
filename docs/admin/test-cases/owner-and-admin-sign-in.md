@@ -194,7 +194,7 @@ Check: fetch_url
 
 **Scenario**: Public paths stay read-only
 **Given**: Once signed in, once not.
-**When**: POST, PUT, DELETE on `/v1/products` and `/v1/orders` — and POST `/v1/admin/sign-in` with no session.
+**When**: POST, PUT, DELETE on `/v1/products`; PUT and DELETE on `/v1/orders` (public order placement by POST belongs to the orders story) — and POST `/v1/admin/sign-in` with no session.
 **Then**: Products and orders writes answer 405 in both states; `sign-in` is reachable without a session (401 for bad credentials, not blocked by the middleware).
 Traces: SC-27 (ADMIN-003 behaviour 3)
 Check: fetch_url
