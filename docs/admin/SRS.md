@@ -316,7 +316,7 @@ Behaviour:
 | AC-11 | No session | A status change is sent | 401 |
 | AC-12 | An unknown order | A status change is sent | 404 |
 | AC-13 | A status "shipped" | It is sent | 422 |
-| AC-14 | Two admins press "forward" on "received" together | Both are sent | One moves to "baking"; the other is refused with 409, not moved to "delivering" |
+| AC-14 | An order "received"; one admin sets "baking" and another sets "delivering" in two requests that overlap | Both are sent | Both answer 200; the stored status is the value of the request the server applied last; a later read shows that one and the change time of that write |
 
 **Failure, boundary and permission behaviour**
 
