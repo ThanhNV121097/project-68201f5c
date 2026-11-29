@@ -235,7 +235,7 @@ Behaviour:
 | AC-1 | A sold-out and a draft cake exist | A visitor calls `GET /v1/products` | Neither is in `items`, and `total` counts live cakes only |
 | AC-2 | The same | A visitor calls `GET /v1/products?status=sold-out` | `items` is empty |
 | AC-3 | The same | A visitor calls `GET /v1/products/<sold-out id>` | 404 |
-| AC-4 | The same | An admin calls `GET /v1/products` | Live, sold-out and draft cakes are all returned |
+| AC-4 | The same | An admin calls `GET /v1/products` | Live, sold-out and draft cakes are all returned. *Verifiable once ADMIN-002 (sign-in) is merged; until then Test checks that hidden cakes are never served to a visitor (AC-1 to AC-3) and that the hidden rows exist in the database.* |
 | AC-5 | Orders exist | A visitor calls `GET /v1/orders` | 401, and the body contains no code, name, phone or address |
 | AC-6 | Orders exist | A visitor calls `GET /v1/orders/<code>` | 401 |
 | AC-7 | Orders exist | A visitor calls `GET /v1/orders?phone=0987654321` | 401 (the filter does not let a phone be tested) |
