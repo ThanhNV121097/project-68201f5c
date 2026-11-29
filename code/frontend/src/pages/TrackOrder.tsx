@@ -1,4 +1,17 @@
 import { useState, type FormEvent } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { T, useContent } from "../editable";
+import { usePageMeta } from "../seo";
+import { useCollection, useRecord } from "../data";
+import { useDemo } from "../lib/demo";
+import { formatDate, formatPrice } from "../lib/format";
+import { orderByCode, phoneMatches } from "../lib/mock/orders";
+import { digitsOf, type Order, type Product, type Zone } from "../lib/shop";
+import { digits } from "../components/ContactDock";
+import Icon from "../components/Icon";
+import ProductImage from "../components/ProductImage";
+import SocialIcon from "../components/SocialIcon";
+import StatusLine from "../components/StatusLine";
 
 /** Where the cake is going, or where to collect it, and what is paid on arrival — on its tint. */
 function DeliveryCard({ order, where }: { order: Order; where: string }) {
@@ -28,6 +41,7 @@ function Missing() {
 /** An order opened by its code alone asks for its phone number first. */
 function Verify({ order, onPhone }: { order: Order; onPhone: (digits: string) => void }) {
   const wrongPhone = useContent("pages.order.wrong_phone");
+  const phoneLabel = useContent("pages.track.phone");
   const [problem, setProblem] = useState("");
   const verify = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,7 +55,7 @@ function Verify({ order, onPhone }: { order: Order; onPhone: (digits: string) =>
         <p className="text-sm tabular-nums tracking-wider text-ink-soft">{order.code}</p>
         <T k="pages.order.verify" as="h1" className="mt-3 text-[length:var(--size-h2)] font-bold leading-tight text-ink" />
         <form onSubmit={verify} className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <input id="verify-phone" name="phone" type="tel" required aria-label={wrongPhone}
+          <input id="verify-phone" name="phone" type="tel" required aria-label={phoneLabel}
             className="min-w-0 flex-1 appearance-none rounded-full border border-field bg-ground px-5 py-3 text-ink" />
           <button type="submit" className="rounded-full bg-accent px-7 py-3 font-medium text-accent-ink"><T k="pages.order.show" /></button>
         </form>
@@ -50,19 +64,6 @@ function Verify({ order, onPhone }: { order: Order; onPhone: (digits: string) =>
     </div>
   );
 }
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { T, useContent } from "../editable";
-import { usePageMeta } from "../seo";
-import { useCollection, useRecord } from "../data";
-import { useDemo } from "../lib/demo";
-import { formatDate, formatPrice } from "../lib/format";
-import { orderByCode, phoneMatches } from "../lib/mock/orders";
-import { digitsOf, type Order, type Product, type Zone } from "../lib/shop";
-import { digits } from "../components/ContactDock";
-import Icon from "../components/Icon";
-import ProductImage from "../components/ProductImage";
-import SocialIcon from "../components/SocialIcon";
-import StatusLine from "../components/StatusLine";
 
 /**
  * ONE ORDER, AFTER IT IS PLACED. The answer first and largest — where the cake
