@@ -59,7 +59,7 @@ Behaviour:
 | AC-5 | The mobile menu is open | "Contact" is pressed | The page is `/contact` and the menu is closed |
 | AC-6 | Any page | The search icon is pressed | The address is `/cakes#search` |
 | AC-7 | The bag is empty | The header is read | No count bubble |
-| AC-8 | Two cakes (quantity 1 and 2) in the bag | The header is read | The bubble shows the cakes' count in the bag |
+| AC-8 | Two lines in the bag with quantity 1 and 2 | The header is read | The bubble shows 3 |
 | AC-9 | Any page | "Sign in" is pressed | The address is `/admin` |
 
 **Failure, boundary and permission behaviour**
