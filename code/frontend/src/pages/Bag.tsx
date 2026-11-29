@@ -6,12 +6,11 @@ import { useCollection, useRecord } from "../data";
 import { addToCart, lineKey, removeFromCart, setQuantity, type CartLine } from "../lib/cart";
 import { formatPrice } from "../lib/format";
 import { useShownBag } from "../lib/mock/demo-bag";
-import { readVariant, variantOf, type Kind, type Product, type Shop, type Zone } from "../lib/shop";
-import Grid from "../components/Grid";
+import { readVariant, variantOf, type Shop, type Zone } from "../lib/shop";
+import EmptyBag from "../components/EmptyBag";
 import Icon from "../components/Icon";
 import ProductImage from "../components/ProductImage";
 import QuantityStepper from "../components/QuantityStepper";
-import TintCard from "../components/TintCard";
 import Weights from "../components/Weights";
 
 /**
@@ -26,28 +25,11 @@ export default function Bag() {
   const { lines, subtotal, example } = useShownBag();
   const shop = useRecord<Shop>("shop", "mayngot").item;
   const zones = useCollection<Zone>("zones", { sort: "fee", pageSize: 1 }).items;
-  const lead = useCollection<Product>("products", { where: { status: "live", deal: true }, pageSize: 3 }).items;
-  const kinds = useCollection<Kind>("categories", { pageSize: 12 }).items;
   const free = shop?.free_delivery_from ?? 0;
   const short = Math.max(0, free - subtotal);
   const cheapest = zones[0]?.fee;
 
-  if (lines.length === 0) {
-    return (
-      <div className="pt-12">
-        <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink"><Weights k="pages.bag.empty_heading" /></h1>
-        <T k="pages.bag.empty" as="p" className="mt-4 max-w-[48ch] text-sm leading-relaxed text-ink-soft" />
-        <Link to="/cakes" className="mt-6 inline-flex rounded-full bg-accent px-8 py-3.5 text-sm font-medium text-accent-ink"><T k="pages.bag.browse" /></Link>
-        {lead.length > 0 && (
-          <div className="mt-14">
-            <Grid max={3} phone={1} count={lead.length}>
-              {lead.map((p) => <TintCard key={p.id} product={p} kind={kinds.find((k) => k.id === p.category)} testid="empty" />)}
-            </Grid>
-          </div>
-        )}
-      </div>
-    );
-  }
+  if (lines.length === 0) return <EmptyBag heading="pages.bag.empty_heading" />;
 
   return (
     <div className="pt-12">
