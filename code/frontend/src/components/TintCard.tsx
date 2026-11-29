@@ -28,7 +28,7 @@ export function tintOf(kind?: Kind): string {
  * The whole card is one link to the cake, because a cake cannot go in the bag
  * before its size is chosen: the round button says "go on", not "add".
  */
-export default function TintCard({ product, kind, testid = "tint", eager = false, second = true }: {
+export default function TintCard({ product, kind, testid = "tint", eager = false, second = true, evenName = false }: {
   product: Product;
   kind?: Kind;
   /** The prefix of the link's data-testid: tint- on the home page, card- in the catalogue. */
@@ -36,6 +36,9 @@ export default function TintCard({ product, kind, testid = "tint", eager = false
   eager?: boolean;
   /** Whether the cake's second picture takes the first's place under the pointer. */
   second?: boolean;
+  /** Hold two lines for the name whatever its length: for a row that does not
+   *  stretch its cards to one height (RelatedRow wraps each card on its own). */
+  evenName?: boolean;
 }) {
   return (
     <article data-record={`products:${product.id}`} data-tilt=""
@@ -43,7 +46,7 @@ export default function TintCard({ product, kind, testid = "tint", eager = false
       <Link to={`/cakes/${product.id}`} data-testid={`${testid}-${product.id}`} className="flex h-full flex-col">
         <span className="flex flex-col items-start gap-3 px-5 pb-4 pt-5 lg:px-6">
           {kind && <span className="rounded-full bg-ground px-3 py-1 text-xs text-ink">{kind.name}</span>}
-          <span className="line-clamp-2 text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>
+          <span className={`line-clamp-2 text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem] ${evenName ? "min-h-[2.2em]" : ""}`}>{product.name}</span>
         </span>
         <span className="relative mt-auto block overflow-hidden rounded-t-[var(--radius)]">
           <ProductImage src={product.image} hover={second ? product.image_back : undefined} alt={product.name} aspect="4/5" eager={eager} className="rounded-none" />
