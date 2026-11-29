@@ -51,7 +51,8 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | The seed has been applied | The row count of each of the nine collections is read as an admin | Each equals the number of records in its JSON file before the seed |
+| AC-1 | The seed has been applied with the demo profile on | The row count of each of the nine collections is read directly in the database (an admin session is not needed) | Each equals the number of records in its JSON file before the seed |
+| AC-1a | The seed has been applied with the demo profile off (as live) | The row count of each collection is read directly in the database | `orders` is 0; each of the other eight equals the number of records in its JSON file |
 | AC-2 | The seed has been applied | The product `strawberry-red-velvet` is read | Its `price`, `price_m`, `price_l`, `name`, `category`, `status` equal the JSON values |
 | AC-3 | The seed has been applied | The zone `ha-dong` is read | Its `fee` is 50000 and its `time` is "About 55 minutes" |
 | AC-4 | The seed has been applied | The category `birthday` is read | `sizes` is `["16 cm","20 cm","24 cm"]` in that order and `serves` is `["4–6 people","8–10 people","12–16 people"]` |
