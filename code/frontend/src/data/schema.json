@@ -3,7 +3,7 @@
     "products": {
       "label": "Cakes",
       "fields": [
-        { "key": "image", "label": "Photograph", "type": "image", "section": "Basics", "hint": "The whole cake, upright. It fills the lower part of its tinted card." },
+        { "key": "image", "label": "Photograph", "type": "image", "section": "Basics", "hint": "The whole cake, upright. It fills its tinted card under the name." },
         { "key": "name", "label": "Name", "type": "text", "required": true, "section": "Basics" },
         { "key": "category", "label": "Kind", "type": "ref:categories", "required": true, "section": "Basics" },
         { "key": "status", "label": "On the counter", "type": "text", "options": [["live", "On sale"], ["sold-out", "Sold out — hidden"], ["draft", "Draft"]], "section": "Basics", "hint": "Sold out and Draft are hidden from the site." },
@@ -17,10 +17,10 @@
         { "key": "layers", "label": "What is inside, top to bottom", "type": "list", "section": "Details" },
         { "key": "allergens", "label": "Contains", "type": "text", "section": "Details" },
         { "key": "keeps", "label": "How to keep it", "type": "text", "section": "Details" },
-        { "key": "rating", "label": "Rating", "type": "number", "section": "Details" },
-        { "key": "review_count", "label": "Number of ratings", "type": "number", "section": "Details" },
-        { "key": "image_back", "label": "A second picture", "type": "image", "section": "More pictures" },
-        { "key": "image_detail", "label": "A detail", "type": "image", "section": "More pictures" },
+        { "key": "rating", "label": "Rating", "type": "number", "section": "Details", "hint": "The shop's rating on the home page and Our story is every cake's rating together." },
+        { "key": "review_count", "label": "Number of ratings", "type": "number", "section": "Details", "hint": "The shop's count is these numbers added up." },
+        { "key": "image_back", "label": "A second picture", "type": "image", "section": "More pictures", "hint": "Another photograph of this same cake, never another cake." },
+        { "key": "image_detail", "label": "A detail", "type": "image", "section": "More pictures", "hint": "A close look at this same cake." },
         { "key": "_invented", "label": "Invented fields", "type": "list", "hidden": true },
         { "key": "_picture", "label": "Picture note", "type": "text", "hidden": true }
       ]
@@ -91,8 +91,6 @@
         { "key": "name", "label": "Name", "type": "text" },
         { "key": "founded", "label": "Opened in", "type": "number" },
         { "key": "cakes_baked", "label": "Cakes baked so far", "type": "number" },
-        { "key": "rating", "label": "Average rating", "type": "number" },
-        { "key": "review_count", "label": "Number of ratings", "type": "number" },
         { "key": "cutoff", "label": "Order by, for the next day", "type": "text" },
         { "key": "daily_limit", "label": "Cakes taken per day", "type": "number" },
         { "key": "message_limit", "label": "Letters on a cake", "type": "number" },
