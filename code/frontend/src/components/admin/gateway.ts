@@ -5,7 +5,8 @@
  * in-memory store or on a server: they ask a gateway, wait for it, and draw
  * what it answers — a sentence under a field, a notice with a reason, or
  * nothing, which means it worked. A collection with no gateway of its own
- * gets `localGateway`, the in-memory behaviour every screen had before.
+ * gets `localGateway(collection)`, the in-memory behaviour every screen had
+ * before.
  *
  * A gateway that throws is a server that could not be reached: the screens
  * say so, and what was typed stays where it was typed.
