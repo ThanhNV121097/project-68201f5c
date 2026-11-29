@@ -54,7 +54,7 @@ export interface ListFilter {
 
 export default function ListPage({
   collection, title, nav, brand, columns, fields, filters = [], search = true,
-  searchPlaceholder, rowHref, add = true, remove = true, caption, actions, children, gateway,
+  searchPlaceholder, searchFields, rowHref, add = true, remove = true, caption, actions, children, gateway,
 }: {
   /** The collection this screen lists, as src/data/schema.json names it. */
   collection: string;
@@ -68,6 +68,8 @@ export default function ListPage({
   filters?: readonly ListFilter[];
   search?: boolean;
   searchPlaceholder?: string;
+  /** The fields the search box reads, when not every text field. */
+  searchFields?: readonly string[];
   /** Where a row opens. Without it the row does not open anywhere. */
   rowHref?: (row: Row) => string;
   /** False where records are not created here — an orders list. */
@@ -87,7 +89,7 @@ export default function ListPage({
   const where: Record<string, Filter | undefined> = {};
   for (const f of filters) where[f.key] = t.get(f.key);
   const { items, total, pages, page, loading, error } = useCollection(collection, {
-    page: t.page, pageSize: t.size, sort: t.sort, q: t.q, where,
+    page: t.page, pageSize: t.size, sort: t.sort, q: t.q, where, search: searchFields,
   });
   // What the last write said: "Saved.", or why a delete was refused.
   const [notice, setNotice] = useState<{ tone: "done" | "alert"; text: string } | null>(null);
