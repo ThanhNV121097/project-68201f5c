@@ -106,7 +106,7 @@ Behaviour:
 Behaviour:
 
 1. The panel opens from the right edge over a dark overlay with the title "Your bag" and a close button (label "Close"); Esc, the overlay and the close button close it; focus stays inside while open.
-2. Each line shows the photo, the name, the size and the wish ("Piped…" text as chosen), the line price, a quantity stepper (1–10) and a remove button (label "Remove <name>").
+2. Each line shows the photo, the name, the size and the wish in quotes after the size when one was written, the line price, a quantity stepper (1–10) and a remove button (label "Remove <name>").
 3. With lines, the foot shows "Cakes" with the subtotal and a "Check out" link to `/checkout` that closes the panel.
 4. With no lines it shows "Nothing in your bag yet. Choose a cake, its size and its message, and it waits here." and no foot.
 
