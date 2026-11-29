@@ -21,8 +21,9 @@ export function tintOf(kind?: Kind): string {
  * the photograph's foot a bar of glass with the price at the left and a round
  * dark button at the right.
  *
- * The name always holds two lines, so every card in a row ends level and
- * every photograph in it is the same size.
+ * The photograph keeps one frame and sits at the card's foot; the row
+ * stretches every card to its tallest, so a name that takes two lines only
+ * widens that card's band of tint and every card in a row ends level.
  *
  * The whole card is one link to the cake, because a cake cannot go in the bag
  * before its size is chosen: the round button says "go on", not "add".
