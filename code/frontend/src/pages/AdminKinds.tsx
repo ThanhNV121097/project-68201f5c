@@ -16,7 +16,7 @@ export default function AdminKinds() {
   const columns: Column<Row>[] = [
     { key: "image", label: "", render: (r) => <span className="block w-10"><ProductImage src={kind(r).image} alt="" aspect="1/1" className="rounded-sm" /></span> },
     { key: "name", label: "Name", sortable: true },
-    { key: "line", label: "One line", render: (r) => <span className="block max-w-[40ch] truncate">{kind(r).line ?? "—"}</span> },
+    { key: "line", label: "One line", render: (r) => <span className="block max-w-xs truncate">{kind(r).line ?? "—"}</span> },
     { key: "sizes", label: "Sizes", render: (r) => list(kind(r).sizes) },
     { key: "serves", label: "Serves", secondary: true, render: (r) => list(kind(r).serves) },
   ];
