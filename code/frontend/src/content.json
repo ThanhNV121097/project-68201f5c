@@ -255,6 +255,7 @@
       "overview": {
         "any_status": "Any status",
         "baking": "Being made",
+        "baking_note": "finish and box today",
         "day": "Day",
         "on_sale": "Cakes on sale",
         "sold_out": "sold out, hidden",
