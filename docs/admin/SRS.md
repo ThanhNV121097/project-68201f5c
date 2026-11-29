@@ -331,7 +331,7 @@ Behaviour:
 
 | Field | Type | Required | Rule |
 |---|---|---|---|
-| status | received / baking / delivering / done | yes | One step at a time |
+| status | received / baking / delivering / done | yes | Any of the four may be set at any time; anything else is 422 |
 | status changed at | timestamp | yes | Set at every change |
 
 **Requirement ADMIN-009 — Overview: the first screen**
