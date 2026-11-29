@@ -1,240 +1,263 @@
 {
-  "site": {
-    "name": "Sample & Co.",
-    "logo": "",
-    "description": "A small shop of things for the kitchen, the house and the desk.",
-    "locale": "vi-VN"
+  "cards": {
+    "choose": "Choose a size",
+    "from": "from"
   },
-  "nav": {
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Shop",
-        "href": "/shop"
-      },
-      {
-        "label": "Kitchen",
-        "href": "/shop?category=kitchen"
-      },
-      {
-        "label": "Bags",
-        "href": "/shop?category=bags"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
-      }
-    ],
-    "cta": {
-      "label": "Shop",
-      "href": "/shop"
-    },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "header": {
-    "search": "Search the shop",
-    "account": "Sign in",
-    "bag": "Bag"
-  },
-  "hero": {
-    "headline": {
-      "light": "Everyday things,",
-      "bold": "Chosen. Carefully",
-      "tail": "For you"
-    },
-    "cta": {
-      "label": "Explore products",
-      "href": "/shop"
-    },
-    "proof": {
-      "count": "things in the shop",
-      "line": "Each one in stock, and sent the next working day."
-    }
-  },
-  "home": {
-    "month": {
-      "light": "What we lead with",
-      "bold": "this month",
-      "tail": "",
-      "line": "Two things from the shelf we would put in anybody's hands first."
-    },
-    "start": {
-      "light": "Not sure where to",
-      "bold": "start?",
-      "tail": "",
-      "line": "Three parts of the house, and what we keep for each of them.",
-      "row": "See everything in this department",
-      "image": ""
-    },
-    "features": [
-      {
-        "bold": "Pay your way",
-        "light": "Card, transfer or cash when it arrives."
-      },
-      {
-        "bold": "Thirty-day returns",
-        "light": "Send it back within thirty days."
-      },
-      {
-        "bold": "A person answers",
-        "light": "Write to us and somebody replies the same day."
-      }
-    ],
-    "picks": {
-      "light": "Everything else,",
-      "bold": "in one place",
-      "tail": "",
-      "line": "The whole shelf, four to a row.",
-      "all": "All products"
-    },
-    "add": "Add to cart"
-  },
-  "footer": {
-    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
-    "departments": "Departments",
-    "help": "Help",
-    "contact": "Contact us",
-    "bag": "Your bag",
-    "admin": "Shop sign-in"
+  "contact": {
+    "address": "12 Ngõ Huế, Hai Bà Trưng, Hà Nội",
+    "email": "hello@mayngot.vn",
+    "heading": "Call, message or visit",
+    "hours": "8:00–20:00 mỗi ngày",
+    "phone": "0901234567",
+    "zalo": "0901234567"
   },
   "credits": {
     "label": "Photos"
   },
-  "contact": {
-    "heading": "Ask us anything",
-    "phone": "",
-    "zalo": "",
-    "email": "",
-    "address": "",
-    "hours": "",
-    "dock": {
-      "call": "Call us",
-      "zalo": "Message us on Zalo"
+  "footer": {
+    "about": "Our story",
+    "admin": "Shop sign-in",
+    "cakes": "Cakes",
+    "contact": "Contact",
+    "help": "Help",
+    "line": "Mây Ngọt bakes birthday cakes, mousse and choux to order in a small kitchen in Ngõ Huế, Hà Nội.",
+    "track": "Track an order",
+    "visit": "Visit or call"
+  },
+  "header": {
+    "account": "Sign in",
+    "bag": "Your bag",
+    "search": "Search the cakes"
+  },
+  "hero": {
+    "cta": {
+      "href": "/cakes",
+      "label": "Choose a cake"
     },
-    "form": {
-      "name": "Your name",
-      "reply_to": "Phone or email",
-      "message": "Your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
-      "offline": "This form is not connected yet — call or message us instead.",
-      "fields": {
-        "address": "Where to deliver"
+    "headline": {
+      "bold": "Baked. To order",
+      "light": "Birthday cakes",
+      "tail": "For your day"
+    },
+    "label": "Cake shop · Ngõ Huế, Hà Nội",
+    "proof": {
+      "count": "cakes baked in Ngõ Huế",
+      "line": "Order by 18:00 and your cake is ready from 9:00 tomorrow."
+    }
+  },
+  "home": {
+    "before": {
+      "bold": "order",
+      "image": "/images/cakes-salted-caramel-coffee.jpg",
+      "light": "Before you",
+      "line": "Three things people ask us most, each one click away.",
+      "rows": [
+        {
+          "href": "/track",
+          "line": "Your order code and phone number show where the cake is.",
+          "title": "Track your order"
+        },
+        {
+          "href": "/contact",
+          "line": "Twelve districts from 15.000 ₫, free from 700.000 ₫.",
+          "title": "Delivery and pickup"
+        },
+        {
+          "href": "/about",
+          "line": "Four of us, one kitchen in Ngõ Huế, since 2019.",
+          "title": "Who bakes your cake"
+        }
+      ],
+      "tail": ""
+    },
+    "features": [
+      {
+        "bold": "Cash when it arrives",
+        "light": "Pay the driver, or at the counter when you collect."
+      },
+      {
+        "bold": "Order by 18:00",
+        "light": "Every cake is made for its day; tomorrow is the earliest."
+      },
+      {
+        "bold": "Your message, free",
+        "light": "Up to 30 letters piped on top, with candles and a knife."
       }
+    ],
+    "month": {
+      "bold": "the month",
+      "cta": "See this cake",
+      "light": "Cake of",
+      "tail": ""
+    },
+    "picks": {
+      "all": "All cakes",
+      "bold": "counter",
+      "light": "Today's",
+      "line": "Every cake we are taking orders for, with its price for the smallest size.",
+      "more": "See every cake",
+      "tail": ""
+    },
+    "reviews": {
+      "bold": "say",
+      "from": "from",
+      "light": "What people",
+      "ratings": "ratings",
+      "tail": ""
+    }
+  },
+  "nav": {
+    "cta": {
+      "href": "/cakes",
+      "label": "Choose a cake"
+    },
+    "links": [
+      {
+        "href": "/",
+        "label": "Home"
+      },
+      {
+        "href": "/cakes",
+        "label": "Cakes"
+      },
+      {
+        "href": "/about",
+        "label": "Our story"
+      },
+      {
+        "href": "/track",
+        "label": "Track an order"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
     }
   },
   "pages": {
-    "home": {
-      "title": "Sample & Co.",
-      "description": "A small shop of things for the kitchen, the house and the desk."
-    },
-    "shop": {
-      "title": "Shop",
-      "description": "Everything in the shop, by department.",
-      "heading": "All departments",
-      "crumb": "Shop",
-      "count": "products",
-      "filter_department": "Department",
-      "clear": "Show everything",
-      "empty": "Nothing in the shop matches that.",
-      "searching": "Results for",
-      "previous": "Previous",
-      "next": "Next"
-    },
-    "product": {
-      "missing": "That is not in the shop any more.",
-      "back": "Back to the shop",
-      "option": "Choose",
-      "quantity": "Quantity",
-      "add": "Add to bag",
-      "added": "In your bag",
-      "in_stock": "In stock",
-      "low": "Only a few left",
-      "out": "Out of stock",
-      "saved": "You save",
-      "delivery": "Sent the next working day",
-      "returns": "Fourteen days to send it back",
-      "tab_about": "About it",
-      "tab_details": "Details",
-      "tab_care": "Care",
-      "spec_department": "Department",
-      "spec_material": "Made of",
-      "spec_options": "Comes in",
-      "related": "More from this department"
-    },
-    "bag": {
-      "title": "Your bag",
-      "description": "What you have chosen.",
-      "heading": "Your bag",
-      "empty": "Nothing in your bag yet.",
-      "browse": "See the shop",
-      "total": "Total",
-      "checkout": "Check out",
-      "remove": "Remove",
-      "drawer_pay": "Check out"
-    },
-    "checkout": {
-      "title": "Check out",
-      "description": "Tell us where to send it.",
-      "heading": "Check out",
-      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
-      "summary": "Your order",
-      "total": "Total",
-      "empty": "Your bag is empty."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach the shop.",
-      "lead": "Message us about an order, a product or a return. We answer the same day.",
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Find us",
-      "hours": "Open"
-    },
     "admin": {
-      "nav": {
-        "overview": "Overview",
-        "catalogue": "Catalogue",
-        "products": "Products",
-        "kinds": "Departments"
-      },
-      "overview": {
-        "title": "Overview",
-        "products": "Products",
-        "drafts": "still in draft",
-        "kinds": "Departments",
-        "low": "Running low",
-        "low_note": "under ten left",
-        "worth": "Stock on the shelf",
-        "worth_note": "at the prices shown",
-        "low_title": "Running low",
-        "low_none": "Nothing is running low.",
-        "col_product": "Product",
-        "col_kind": "Department",
-        "col_stock": "In stock"
-      },
-      "products": {
-        "title": "Products",
-        "search": "Search by name",
-        "status": "Status",
-        "live": "Live",
-        "draft": "Draft"
-      },
       "kinds": {
         "title": "Departments"
       },
+      "nav": {
+        "catalogue": "Catalogue",
+        "kinds": "Departments",
+        "overview": "Overview",
+        "products": "Products"
+      },
+      "overview": {
+        "col_kind": "Department",
+        "col_product": "Product",
+        "col_stock": "In stock",
+        "drafts": "still in draft",
+        "kinds": "Departments",
+        "low": "Running low",
+        "low_none": "Nothing is running low.",
+        "low_note": "under ten left",
+        "low_title": "Running low",
+        "products": "Products",
+        "title": "Overview",
+        "worth": "Stock on the shelf",
+        "worth_note": "at the prices shown"
+      },
+      "products": {
+        "draft": "Draft",
+        "live": "Live",
+        "search": "Search by name",
+        "status": "Status",
+        "title": "Products"
+      },
       "signin": {
-        "title": "Welcome back",
         "description": "Sign in to run the shop.",
-        "note": "Ask the shop's owner for an account."
+        "note": "Ask the shop's owner for an account.",
+        "title": "Welcome back"
       }
+    },
+    "bag": {
+      "browse": "See the shop",
+      "checkout": "Check out",
+      "description": "What you have chosen.",
+      "drawer_pay": "Check out",
+      "empty": "Nothing in your bag yet.",
+      "heading": "Your bag",
+      "remove": "Remove",
+      "title": "Your bag",
+      "total": "Total"
+    },
+    "checkout": {
+      "description": "Tell us where to send it.",
+      "empty": "Your bag is empty.",
+      "heading": "Check out",
+      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
+      "summary": "Your order",
+      "title": "Check out",
+      "total": "Total"
+    },
+    "contact": {
+      "address": "Find us",
+      "description": "How to reach the shop.",
+      "email": "Email",
+      "hours": "Open",
+      "lead": "Message us about an order, a product or a return. We answer the same day.",
+      "phone": "Phone",
+      "title": "Contact"
+    },
+    "home": {
+      "description": "Birthday cakes, mousse and choux baked to order in Ngõ Huế, Hà Nội. Order by 18:00 for tomorrow; cash on delivery.",
+      "title": "Mây Ngọt — birthday cakes, mousse and choux in Hà Nội"
+    },
+    "product": {
+      "add": "Add to bag",
+      "added": "In your bag",
+      "back": "Back to the shop",
+      "delivery": "Sent the next working day",
+      "in_stock": "In stock",
+      "low": "Only a few left",
+      "missing": "That is not in the shop any more.",
+      "option": "Choose",
+      "out": "Out of stock",
+      "quantity": "Quantity",
+      "related": "More from this department",
+      "returns": "Fourteen days to send it back",
+      "saved": "You save",
+      "spec_department": "Department",
+      "spec_material": "Made of",
+      "spec_options": "Comes in",
+      "tab_about": "About it",
+      "tab_care": "Care",
+      "tab_details": "Details"
+    },
+    "shop": {
+      "clear": "Show everything",
+      "count": "products",
+      "crumb": "Shop",
+      "description": "Everything in the shop, by department.",
+      "empty": "Nothing in the shop matches that.",
+      "filter_department": "Department",
+      "heading": "All departments",
+      "next": "Next",
+      "previous": "Previous",
+      "searching": "Results for",
+      "title": "Shop"
+    }
+  },
+  "site": {
+    "description": "Mây Ngọt is a cake shop in Ngõ Huế, Hà Nội: birthday cakes, mousse and choux baked to order, delivered in the city or collected at the counter.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "Mây Ngọt"
+  },
+  "track": {
+    "steps": {
+      "baking": "Being made",
+      "delivering": "On its way",
+      "done": "Done",
+      "ready": "Ready to collect",
+      "received": "Received"
     }
   }
 }
