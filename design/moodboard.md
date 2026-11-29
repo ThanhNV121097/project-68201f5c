@@ -54,7 +54,8 @@ and no colour in the type.
 1. **Tinted product card** — one per cake. Birthday cakes on pink, mousse on
    lilac, choux on custard butter: the tint says the kind before the pill
    does. The kind pill at the top left, the name large on the tint, the
-   photograph filling the card's lower part edge to edge, and the glass bar
+   photograph standing in the card's lower right to its right and bottom
+   edges (a 4:5 frame, the tint round its other two sides), and the glass bar
    with the "from" price and the dark round button (it opens the cake to
    choose its size: a cake cannot be bought without one).
 2. **Mixed-weight heading** — the hero ("Birthday cakes / **Baked. To order** /
@@ -76,8 +77,8 @@ and no colour in the type.
 - **Photographs on a matching tint.** Free stock has no cake shot on flat
   pink, butter or lilac (fetch_photos measured every candidate's border).
   So the tint is built on the page: the card is the colour, the name and
-  pill sit on the tint, and the photograph fills the card's lower part edge
-  to edge. Every cake photograph is a stand-in for the owner's own
+  pill sit on the tint, and the photograph stands in the card's lower right
+  in a portrait frame, run to the card's right and bottom edges. Every cake photograph is a stand-in for the owner's own
   (`"_picture": "stand-in"`), and the cakes were named for what stock had.
 - **Partner logos** → ingredient origins as wordmarks (above).
 - **"15K++ Positive Reviews"** → the shop's own count of cakes baked, an
@@ -137,7 +138,7 @@ and no colour in the type.
 
 - The home page opens on no photograph: a three-line heading at the left whose middle line "Baked. To order" is bold between two light lines, with the dark pill "Choose a cake" sitting on the third line beside its words.
 - At the heading's right, behind a short rule, three overlapping round cake photographs, a bold count of cakes baked and two lines about ordering by 18:00.
-- Under the heading three tall rounded cards side by side — strawberry pink, mousse lilac, custard butter — each with a white kind pill, the cake's name large on the tint, its photograph filling the lower part edge to edge and a glass bar across the foot with the price left and a dark round button right.
+- Under the heading three tall rounded cards side by side — strawberry pink, custard butter, mousse lilac — each with a white kind pill, the cake's name large on the tint, its photograph standing in the lower right and run to the card's right and bottom edges, and a glass bar across the foot with the price left and a dark round button right.
 - Five ingredient origins (ĐÀ LẠT, CAO LÃNH, SƠN LA, BẾN TRE, THÁI NGUYÊN) stand as grey letterspaced wordmarks in one row between two hairlines.
 - A peach rounded band holds three reassurances side by side — cash on delivery, order by 18:00, the message piped free — each a round mark, a bold label and a line.
 - On a cake's page the size is three chips that each say how many it serves, the large price changes with the chip, and the message field counts down from 30 characters.
