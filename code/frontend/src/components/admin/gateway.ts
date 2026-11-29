@@ -29,18 +29,20 @@ export interface Gateway {
   defaults?: Record<string, unknown>;
 }
 
-export const localGateway: Gateway = {
-  async save(values, _existing, specs) {
-    const bad = missing(specs, values);
-    if (Object.keys(bad).length > 0) return { fields: bad };
-    saveRow("local", values);
-    return {};
-  },
-  async remove(row) {
-    deleteRow("local", row.id);
-    return {};
-  },
-};
+export function localGateway(collection: string): Gateway {
+  return {
+    async save(values, _existing, specs) {
+      const bad = missing(specs, values);
+      if (Object.keys(bad).length > 0) return { fields: bad };
+      saveRow(collection, values);
+      return {};
+    },
+    async remove(row) {
+      deleteRow(collection, row.id);
+      return {};
+    },
+  };
+}
 
 /** What a person sees when the server cannot be reached. */
 export const UNREACHABLE = "The shop's server could not be reached. Nothing was saved. Try again in a moment.";
