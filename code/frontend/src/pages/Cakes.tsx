@@ -62,15 +62,27 @@ export default function Cakes() {
           <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
             {one ? <span className="font-bold">{one.name}</span> : <Weights k="pages.cakes.heading" />}
           </h1>
-          {one?.line ? <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-ink-soft">{one.line}</p>
-            : <T k="pages.cakes.line" as="p" className="mt-3 max-w-[52ch] text-sm leading-relaxed text-ink-soft" />}
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            <p data-testid="shop-count" className="flex shrink-0 items-baseline gap-2 text-sm text-ink-soft">
+              <span className="text-2xl font-bold tabular-nums text-ink">{total}</span><T k="pages.cakes.count" />
+            </p>
+            {one?.line ? <p className="max-w-[52ch] text-sm leading-relaxed text-ink-soft">{one.line}</p>
+              : <T k="pages.cakes.line" as="p" className="max-w-[52ch] text-sm leading-relaxed text-ink-soft" />}
+          </div>
         </div>
-        <p data-testid="shop-count" className="flex shrink-0 items-baseline gap-2 text-sm text-ink-soft">
-          <span className="text-4xl font-bold tabular-nums text-ink">{total}</span><T k="pages.cakes.count" />
-        </p>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
+          <label className="relative block sm:w-64">
+            <span className="sr-only"><T k="pages.cakes.search" /></span>
+            <Icon name="search" size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
+            <input id="search" type="search" value={text} placeholder={useContent("pages.cakes.search")}
+              onChange={(e) => { setText(e.target.value); t.setQ(e.target.value); }}
+              className="w-full appearance-none rounded-full border border-field bg-ground py-2.5 pl-10 pr-4 text-sm text-ink" />
+          </label>
+          <Select value={order} onChange={(v) => t.set("order", v)} options={orders} aria-label={useContent("pages.cakes.order")} className="sm:w-52" />
+        </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 border-y border-line py-5 xl:flex-row xl:items-center xl:justify-between">
+      <div className="mt-8 border-y border-line py-5">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Narrow the cakes">
           <Chip on={!kind} onClick={() => t.set("category", "")} testid="kind-all"><T k="pages.cakes.all" /></Chip>
           {kinds.map((k) => (
@@ -81,16 +93,6 @@ export default function Cakes() {
             <Chip key={b} on={price === b} onClick={() => t.set("price", price === b ? "" : b)} testid={`price-${b}`}><T k={`pages.cakes.price_${b}`} /></Chip>
           ))}
           <Chip on={large} onClick={() => t.set("large", large ? "" : "1")} testid="size-large"><Icon name="people" size={14} /><T k="pages.cakes.large" /></Chip>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="relative block sm:w-64">
-            <span className="sr-only"><T k="pages.cakes.search" /></span>
-            <Icon name="search" size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-            <input id="search" type="search" value={text} placeholder={useContent("pages.cakes.search")}
-              onChange={(e) => { setText(e.target.value); t.setQ(e.target.value); }}
-              className="w-full appearance-none rounded-full border border-field bg-ground py-2.5 pl-10 pr-4 text-sm text-ink" />
-          </label>
-          <Select value={order} onChange={(v) => t.set("order", v)} options={orders} aria-label={useContent("pages.cakes.order")} className="sm:w-52" />
         </div>
       </div>
 
