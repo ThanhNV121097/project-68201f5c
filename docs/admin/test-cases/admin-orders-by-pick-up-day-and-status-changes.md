@@ -43,8 +43,8 @@ Check: interact_page
 
 **Scenario**: Search by name, case and accent insensitive
 **Given**: An order for customer "Minh Anh".
-**When**: Type "minh" in search; then type "MINH ANH"; then "Minh Ánh" is not required — type "minh" only after clearing.
-**Then**: The list contains the order of "Minh Anh" for "minh" and "MINH ANH"; no unrelated customer is shown.
+**When**: Type "minh" in search; then replace it with "MINH ANH".
+**Then**: Both searches list the order of "Minh Anh"; no unrelated customer is shown.
 Traces: SC-6 (ADMIN-006 AC-6)
 Check: interact_page
 
