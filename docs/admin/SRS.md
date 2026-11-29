@@ -383,7 +383,7 @@ Behaviour:
 
 Behaviour:
 
-1. The count of orders with status "received" shows as a badge beside "Orders" on every admin page, and no badge when it is 0. It is read from the server each time an admin page opens or an order's status is saved.
+1. The count of orders with status "received" shows as a badge beside "Orders" on every admin page, and no badge when it is 0. It is the server's count (the `received` figure of `GET /v1/admin/overview`), read each time an admin page opens or an order's status is saved, and is exact above 100 orders.
 
 **Acceptance criteria**
 
