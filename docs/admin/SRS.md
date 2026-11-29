@@ -403,7 +403,7 @@ Behaviour:
 
 1. `/admin/cakes` has the title "Cakes", an "Add" button, a search box ("Search cakes", searching name, taste line, description and layers), the filters "Status" ("On sale", "Sold out", "Draft") and "Kind" (each kind), and "Clear filters" when set.
 2. The table has a small photo column and "Cake", "Kind", "Small", "Medium", "Large" (a dash when the size is not made), "Status" (badge: "On sale" good, "Sold out" bad, "Draft" neutral); "Cake", "Kind", "Small" and "Status" sort; 20 a page with "<from>–<to> of <total>".
-3. Each row opens `/admin/cakes/<id>`. Its row menu offers "Edit" (a dialog with the form), "Delete" (behind the question "Delete <name>?"), and the quick action "Mark sold out" (for a cake on sale) or "Put back on sale" (for a sold-out cake), which changes the status at once and shows "Saved.".
+3. Each row opens `/admin/cakes/<id>`. Its row menu offers "Edit" (a dialog with the form), and "Delete" (behind the question "Delete <name>?"). The list has no quick "Mark sold out" action: the owner hides a cake, or puts it back, by setting the "On the counter" field in the edit dialog or on the cake's page (ADMIN-012) and saving, which shows "Saved.".
 4. All three statuses are listed here, including the ones hidden from the public. The empty states are those of ADMIN-006 behaviour 5 ("Nothing here yet" with "Add").
 
 **Acceptance criteria**
