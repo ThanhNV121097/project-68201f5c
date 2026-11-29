@@ -29,7 +29,7 @@ Every line of the owner's form, quoted as the brief writes it, and the requireme
 |---|---|
 | a phone call — a button that dials the number, always within reach on a phone | SITE-004 (dock, `tel:0901234567`), SITE-010, SITE-002, ORDERS-009 ("Or call"), ORDERS-010 ("Call us") |
 | a Zalo message — a button that opens a chat with the business's Zalo | SITE-004 (dock, `https://zalo.me/0901234567`), SITE-010, SITE-002, ORDERS-010 |
-| a message form on the site — name, phone or email, message; the owner reads what is sent in Agent Team | SITE-011 (form on `/contact` sending to Agent Team); ORDERS-005 (copy of each order to the same inbox) |
+| a message form on the site — name, phone or email, message; the owner reads what is sent in Agent Team | SITE-011 (form on `/contact` sending to Agent Team); ORDERS-005 (copy of each order to the same inbox — an addition beyond the brief, noted in the orders SRS §7) |
 
 ## THE OWNER'S OWN DETAILS
 
