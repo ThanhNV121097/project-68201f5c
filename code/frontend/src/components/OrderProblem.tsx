@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { T, useContent } from "../editable";
 import { digitsOf } from "../lib/shop";
@@ -29,12 +29,10 @@ export function Verify({ code, problem, busy, onPhone }: {
   onPhone: (digits: string) => void;
 }) {
   const phoneLabel = useContent("pages.track.phone");
-  const [empty, setEmpty] = useState(false);
   const verify = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (busy) return;
     const given = digitsOf(String(new FormData(e.currentTarget).get("phone") ?? ""));
-    setEmpty(!given);
     if (given) onPhone(given);
   };
   return (
@@ -48,7 +46,7 @@ export function Verify({ code, problem, busy, onPhone }: {
           <button type="submit" disabled={busy} aria-busy={busy}
             className="rounded-full bg-accent px-7 py-3 font-medium text-accent-ink hover:opacity-90 disabled:opacity-60"><T k="pages.order.show" /></button>
         </form>
-        {(problem || empty) && <p role="alert" className="mt-3 text-sm font-medium text-danger">{problem}</p>}
+        {problem && <p role="alert" className="mt-3 text-sm font-medium text-danger">{problem}</p>}
       </section>
     </div>
   );
