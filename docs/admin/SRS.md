@@ -348,6 +348,7 @@ Behaviour:
 1. `/admin` has the title "Overview" and four figures, each opening its list: "Wanted tomorrow" (orders whose day is tomorrow, with tomorrow's date as its note) → `/admin/orders?date=<tomorrow>`; "Being made" (status baking, "finish and box today") → `/admin/orders?status=baking`; "Waiting to confirm" (status received, "call each customer") → `/admin/orders?status=received`; "Cakes on sale" (live cakes, with "<n> sold out, hidden") → `/admin/cakes`.
 2. Under them the panel "Today and tomorrow" lists the orders of today and tomorrow (same columns as the list except "Cakes"), ordered by day then time, with a search ("Order code, name or phone"), a "Day" filter ("Today", "Tomorrow") and a "Status" filter ("Any status", then the four statuses), and "Clear" when a filter is set. With none: "No orders for today or tomorrow yet." Opening a row goes to the order.
 3. "Today" and "tomorrow" are the days in Hà Nội's time zone (UTC+7), not the browser's.
+4. The three order figures and the panel's rows are computed by the server (`GET /v1/admin/overview` for the figures; `GET /v1/admin/orders?date=&status=` for the panel's rows, at most 100 a request), never by loading all orders into the browser and counting there. The figure for "Cakes on sale" and its "sold out, hidden" note are likewise server counts of the cakes by status. The figures stay right with more than 100 orders or more than 100 cakes.
 
 **Acceptance criteria**
 
