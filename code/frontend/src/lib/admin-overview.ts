@@ -14,7 +14,9 @@ function useLoad<T>(load: () => Promise<T>, key: string, initial?: T): [Load<T>,
   const [attempt, setAttempt] = useState(0);
   const skip = useRef(Boolean(initial));
   const run = useRef(load);
-  run.current = load;
+  useEffect(() => {
+    run.current = load;
+  });
   useEffect(() => {
     if (skip.current) {
       skip.current = false;
