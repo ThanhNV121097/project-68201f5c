@@ -336,6 +336,8 @@ This module has no screen of its own. It changes where the existing screens' rec
 ## 7. Dependencies and assumptions
 
 - **Depends on:** `admin` (sign-in) for the admin session DATA-007 reads; until then `orders` is refused to everyone and hidden cakes are never served.
+- **Assumption (accepted for the owner):** the invented sample orders of the design (`orders.json`, `_source: assumed`) are not put in the live database; they are seeded only in the demo profile. The criteria of other modules that need orders create them themselves (by placing them, or by the test fixture) and do not rely on the seed.
+- **Assumption:** criteria that need an admin session (DATA-007 AC-4 and AC-8) cannot run when this item is verified, because sign-in is a later plan item; they are marked "verifiable once ADMIN-002 is merged" and are run at the verification of the first admin item.
 - **Assumption:** the admin and order stories that follow replace the pages' use of `orders` (checkout's "booked" count, admin lists) with their own endpoints. Between those merges the admin orders pages show no orders.
 - **Assumption:** Home's shop rating is computed from the cakes the API serves (live cakes), so it excludes hidden cakes.
 - **Assumption:** a filter value cannot itself contain a comma (a comma means "any of").
