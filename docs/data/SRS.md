@@ -44,7 +44,7 @@ Behaviour:
 1. Nine collections are stored: categories, faqs, orders, origins, products, reviews, shop, team, zones.
 2. Each collection holds one column per field of `schema.json`: `price` fields as numbers in VND, `image` and `url` as text, `list` fields as ordered lists of text, `bool` fields as booleans. A record's `id` is its unique key. A `_source` value is kept as `source`.
 3. A `ref:<collection>` field (product `category`, review `cake`, order `district`) must point to an existing record of that collection; a record pointing nowhere is refused.
-4. A seed inserts every record of every `src/data/<name>.json` exactly as written. No record is lost, renamed or re-priced; list order is kept.
+4. A seed inserts every record of every `src/data/<name>.json` exactly as written, **except `orders`**: `orders.json` holds invented customers, phones and addresses (`_source: assumed`), so it is seeded only when the demo profile is switched on (`SEED_DEMO_ORDERS=true`, set for the test deployment and never for the live one). In the live database the `orders` table exists and starts empty, so no invented order shows in the owner's list, counts toward the day's limit or raises the "Waiting to confirm" badge. No other record is lost, renamed or re-priced; list order is kept.
 5. Applying the migrations again does not duplicate records.
 
 **Acceptance criteria**
