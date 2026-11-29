@@ -53,6 +53,8 @@
       "light": "Birthday cakes",
       "tail": "For your day"
     },
+    "image": "/images/hero-birthday-cake.jpg",
+    "image_alt": "A chocolate birthday cake with its candles lit",
     "label": "Cake shop · Ngõ Huế, Hà Nội",
     "proof": {
       "count": "cakes baked in Ngõ Huế",
