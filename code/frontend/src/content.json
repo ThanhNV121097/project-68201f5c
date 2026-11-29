@@ -517,6 +517,7 @@
       "lead": "Type the order code from your confirmation and the phone number you ordered with.",
       "not_found": "We could not find an order with that code and phone number. Check both, or call us.",
       "phone": "Phone number",
+      "rate_limited": "Too many tries. Please wait a minute, or call us.",
       "steps_heading": {
         "bold": "four steps",
         "light": "Every order,",
@@ -524,6 +525,7 @@
       },
       "submit": "Find my order",
       "title": "Track an order",
+      "unreachable": "We could not reach the shop just now. Please try again, or call us.",
       "where_code": "The code starts with MN and is on the page you saw after ordering."
     }
   },
