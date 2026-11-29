@@ -14,14 +14,18 @@ export function tintOf(kind?: Kind): string {
 }
 
 /**
- * THE TINTED CARD: a tall rounded card filled with its kind's pale tint, the
- * kind in a small white pill at the top left and the cake's name large on the
- * tint; the photograph stands in the card's lower right, to its edges; and
- * across its foot a bar of glass with the price at the left and a round dark
- * button at the right.
+ * THE TINTED CARD: a tall rounded card in its kind's pale tint. At its top,
+ * on the tint, the kind in a small white pill and the cake's name large; under
+ * them the cake's photograph fills the card, the whole width and down to its
+ * foot, in a portrait frame whose top corners the tint curls round; and across
+ * the photograph's foot a bar of glass with the price at the left and a round
+ * dark button at the right.
+ *
+ * The name always holds two lines, so every card in a row ends level and
+ * every photograph in it is the same size.
  *
  * The whole card is one link to the cake, because a cake cannot go in the bag
- * before its size is chosen — the round button says "go on", not "add".
+ * before its size is chosen: the round button says "go on", not "add".
  */
 export default function TintCard({ product, kind, testid = "tint", eager = false, second = true }: {
   product: Product;
@@ -34,21 +38,21 @@ export default function TintCard({ product, kind, testid = "tint", eager = false
 }) {
   return (
     <article data-record={`products:${product.id}`} data-tilt=""
-      className={`group relative aspect-[4/5] overflow-hidden rounded ${tintOf(kind)}`}>
-      <Link to={`/cakes/${product.id}`} data-testid={`${testid}-${product.id}`} className="absolute inset-0 block">
-        <span className="absolute bottom-0 right-0 block w-[64%] overflow-hidden rounded-tl-[var(--radius)]">
-          <ProductImage src={product.image} hover={second ? product.image_back : undefined} alt={product.name} aspect="4/5" eager={eager} className="rounded-none" />
-        </span>
-        <span className="relative flex flex-col items-start gap-3 p-5 lg:p-6">
+      className={`group relative h-full overflow-hidden rounded ${tintOf(kind)}`}>
+      <Link to={`/cakes/${product.id}`} data-testid={`${testid}-${product.id}`} className="flex h-full flex-col">
+        <span className="flex flex-col items-start gap-3 px-5 pb-4 pt-5 lg:px-6">
           {kind && <span className="rounded-full bg-ground px-3 py-1 text-xs text-ink">{kind.name}</span>}
-          <span className="max-w-[13ch] text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>
+          <span className="line-clamp-2 min-h-[2.2em] text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>
         </span>
-        <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full bg-[var(--glass)] py-1.5 pl-5 pr-1.5 backdrop-blur-md">
-          <span className="text-sm text-ink">
-            <T k="cards.from" />{" "}<span className="font-semibold tabular-nums">{formatPrice(product.price)}</span>
-          </span>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5">
-            <Icon name="arrow" size={17} />
+        <span className="relative mt-auto block overflow-hidden rounded-t-[var(--radius)]">
+          <ProductImage src={product.image} hover={second ? product.image_back : undefined} alt={product.name} aspect="4/5" eager={eager} className="rounded-none" />
+          <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full bg-[var(--glass)] py-1.5 pl-5 pr-1.5 backdrop-blur-md">
+            <span className="text-sm text-ink">
+              <T k="cards.from" />{" "}<span className="font-semibold tabular-nums">{formatPrice(product.price)}</span>
+            </span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5">
+              <Icon name="arrow" size={17} />
+            </span>
           </span>
         </span>
       </Link>
