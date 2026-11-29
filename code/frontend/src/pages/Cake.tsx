@@ -8,7 +8,8 @@ import { formatDate, formatPrice } from "../lib/format";
 import { earliestDay, picturesOf, sizesOf, variantOf, type Kind, type Product, type Review, type Shop, type SizeKey, type SizeOption } from "../lib/shop";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
-import ProductGallery from "../components/ProductGallery";
+import ProductImage from "../components/ProductImage";
+import { Picture } from "../picture";
 import ProductTabs from "../components/ProductTabs";
 import QuantityStepper from "../components/QuantityStepper";
 import Rating from "../components/Rating";
@@ -42,10 +43,8 @@ export default function Cake() {
         {kind && (<><Icon name="next" size={14} /><Link to={`/cakes?category=${kind.id}`} className="hover:text-ink">{kind.name}</Link></>)}
       </nav>
 
-      <section className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
-        <div className="lg:w-6/12">
-          <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" />
-        </div>
+      <section className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8">
+        <CakePhoto item={item} kind={kind} />
         <BuyPanel item={item} kind={kind} shop={shop} sizes={sizes} />
       </section>
 
@@ -67,6 +66,34 @@ export default function Cake() {
         title={<h2 className="mb-8 text-[length:var(--size-h2)] leading-tight text-ink"><span className="font-light"><T k="pages.cake.more" /></span>{" "}<span className="font-bold">{kind?.name}</span></h2>}>
         {(p) => <TintCard product={p} kind={kind} testid="related" />}
       </RelatedRow>
+    </div>
+  );
+}
+
+/**
+ * The cake's photograph, as tall as the card beside it: on a phone a 4:5
+ * frame, from 1024px the whole column, with the cake's other pictures as
+ * small squares at its foot to switch between.
+ */
+function CakePhoto({ item, kind }: { item: Product; kind?: Kind }) {
+  const pictures = picturesOf(item);
+  const [at, setAt] = useState(0);
+  const label = useContent("pages.cake.picture");
+  const shown = pictures[at] ?? pictures[0];
+  return (
+    <div data-record={`products:${item.id}`} className={`relative overflow-hidden rounded lg:w-6/12 ${tintOf(kind)}`}>
+      <div className="lg:hidden"><ProductImage src={shown} alt={item.name} aspect="4/5" eager className="rounded-none" /></div>
+      <Picture src={shown ?? ""} alt={item.name} loading="eager" className="absolute inset-0 hidden h-full w-full object-cover lg:block" />
+      {pictures.length > 1 && (
+        <div className="absolute bottom-4 left-4 flex gap-2">
+          {pictures.map((p, i) => (
+            <button key={p} type="button" onClick={() => setAt(i)} aria-label={`${label} ${i + 1}`} aria-pressed={i === at}
+              className={`block w-14 overflow-hidden rounded-[var(--radius-sm)] ring-2 ${i === at ? "ring-[var(--ink)]" : "ring-[var(--ground)]"}`}>
+              <ProductImage src={p} alt="" aspect="1/1" className="rounded-none" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
