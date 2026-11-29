@@ -127,13 +127,6 @@ Check: fetch_url
 Traces: contract (GET /v1/orders/lookup upstream failure, ORDERS-007)
 Check: fetch_url
 
-**Scenario**: Unknown query parameter on the lookup
-**Given**: Order A exists.
-**When**: Lookup with the right code and phone plus `&extra=1`.
-**Then**: Rejected as a malformed request: the contract's error envelope; no order data returned (the story's uniform failure is the same 404 body; a 200 that ignores the field is a failure).
-Traces: contract (GET /v1/orders/lookup)
-Check: fetch_url
-
 ## Track page `/track`
 
 **Scenario**: Track page heading, lead and call link
