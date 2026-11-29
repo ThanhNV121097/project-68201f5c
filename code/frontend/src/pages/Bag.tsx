@@ -37,7 +37,7 @@ export default function Bag() {
         <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink"><Weights k="pages.bag.full_heading" /></h1>
         <Link to="/cakes" className="inline-flex items-center gap-2 text-sm font-medium text-ink underline-offset-4 hover:underline"><Icon name="back" size={16} /><T k="pages.bag.more" /></Link>
       </div>
-      {example && <T k="pages.bag.example_note" as="p" className="mt-3 text-xs text-ink-soft" />}
+      {example && <T k="pages.bag.example_note" as="p" className="mt-3 text-sm text-ink-soft" />}
 
       <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
         <ul className="min-w-0 flex-1 divide-y divide-line border-y border-line">
@@ -63,7 +63,7 @@ export default function Bag() {
               <span className="block h-1.5 overflow-hidden rounded-full bg-line">
                 <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (subtotal / free) * 100)}%` }} />
               </span>
-              <p className="mt-3 text-xs leading-relaxed text-ink">
+              <p className="mt-3 text-sm leading-relaxed text-ink">
                 {short > 0 ? (<><T k="pages.bag.short_a" />{" "}<span className="font-semibold tabular-nums">{formatPrice(short)}</span>{" "}<T k="pages.bag.short_b" /></>) : <T k="pages.bag.reached" />}
               </p>
             </div>
@@ -76,7 +76,7 @@ export default function Bag() {
             className="mt-6 flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-medium text-accent-ink hover:opacity-90">
             <T k="pages.bag.checkout" /><Icon name="arrow" size={17} />
           </Link>
-          <ul className="mt-6 flex flex-col gap-2.5 text-xs text-ink-soft">
+          <ul className="mt-6 flex flex-col gap-2.5 text-sm text-ink-soft">
             <li className="flex items-center gap-2.5"><Icon name="cash" size={16} className="text-ink" /><T k="pages.bag.cod" /></li>
             <li className="flex items-center gap-2.5"><Icon name="hours" size={16} className="text-ink" /><T k="pages.bag.cutoff" /></li>
             <li className="flex items-center gap-2.5"><Icon name="gift" size={16} className="text-ink" /><T k="pages.bag.extras" /></li>
@@ -103,7 +103,7 @@ function Line({ line, limit }: { line: CartLine; limit: number }) {
     setEditing(false);
   };
   return (
-    <li data-testid={`bag-line-${line.id}`} className="flex gap-5 py-5">
+    <li data-testid={`bag-line-${line.id}`} data-record={`products:${line.id}`} className="flex gap-5 py-5">
       <Link to={`/cakes/${line.id}`} className="w-24 shrink-0 sm:w-28"><ProductImage src={line.image} alt={line.name} aspect="1/1" className="rounded-[var(--radius-sm)]" /></Link>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div className="flex items-start justify-between gap-4">
@@ -123,13 +123,13 @@ function Line({ line, limit }: { line: CartLine; limit: number }) {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <Icon name="quote" size={15} className="text-ink-soft" />
             {message ? <span className="text-ink">“{message}”</span> : <T k="pages.bag.no_message" className="text-ink-soft" />}
-            <button type="button" onClick={() => setEditing(true)} className="text-xs font-medium text-ink underline underline-offset-4"><T k={message ? "pages.bag.change_message" : "pages.bag.add_message"} /></button>
+            <button type="button" onClick={() => setEditing(true)} className="text-sm font-medium text-ink underline underline-offset-4"><T k={message ? "pages.bag.change_message" : "pages.bag.add_message"} /></button>
           </p>
         )}
         <div className="flex items-center justify-between gap-4">
           <QuantityStepper value={line.qty} onChange={(q) => setQuantity(key, q)} max={10} />
           <button type="button" onClick={() => removeFromCart(key)} aria-label={`${remove} ${line.name}`}
-            className="inline-flex items-center gap-1.5 text-xs text-ink-soft hover:text-ink"><Icon name="remove" size={15} /><T k="pages.bag.remove" /></button>
+            className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><Icon name="remove" size={15} /><T k="pages.bag.remove" /></button>
         </div>
       </div>
     </li>
