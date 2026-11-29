@@ -5,6 +5,7 @@ import ProductImage from "../components/ProductImage";
 import { Badge } from "../components/TableFilters";
 import { useCollection, type Row } from "../data";
 import { formatPrice } from "../lib/format";
+import { cakesGateway } from "../lib/mock/admin-manage-cakes-prices-by-size-and-kinds";
 import type { Kind, Product } from "../lib/shop";
 import { useAdminNav } from "./admin-nav";
 
@@ -41,6 +42,8 @@ export default function AdminCakes() {
       columns={columns}
       rowHref={(r) => `/admin/cakes/${r.id}`}
       searchPlaceholder={useContent("pages.admin.cakes.search")}
+      searchFields={["name", "fact", "description", "layers"]}
+      gateway={cakesGateway}
       filters={[
         { key: "status", label: useContent("pages.admin.cakes.col_status"), options: [["live", status.live], ["sold-out", status["sold-out"]], ["draft", status.draft]] },
         { key: "category", label: useContent("pages.admin.cakes.col_kind"), options: kinds.map((k) => [k.id, k.name] as const) },
