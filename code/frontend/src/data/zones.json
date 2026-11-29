@@ -1,0 +1,14 @@
+[
+  { "id": "hai-ba-trung", "name": "Hai Bà Trưng", "fee": 15000, "time": "About 20 minutes", "_source": "assumed" },
+  { "id": "hoan-kiem", "name": "Hoàn Kiếm", "fee": 20000, "time": "About 25 minutes", "_source": "assumed" },
+  { "id": "dong-da", "name": "Đống Đa", "fee": 25000, "time": "About 30 minutes", "_source": "assumed" },
+  { "id": "ba-dinh", "name": "Ba Đình", "fee": 25000, "time": "About 30 minutes", "_source": "assumed" },
+  { "id": "hoang-mai", "name": "Hoàng Mai", "fee": 25000, "time": "About 30 minutes", "_source": "assumed" },
+  { "id": "thanh-xuan", "name": "Thanh Xuân", "fee": 30000, "time": "About 35 minutes", "_source": "assumed" },
+  { "id": "cau-giay", "name": "Cầu Giấy", "fee": 35000, "time": "About 40 minutes", "_source": "assumed" },
+  { "id": "tay-ho", "name": "Tây Hồ", "fee": 35000, "time": "About 40 minutes", "_source": "assumed" },
+  { "id": "long-bien", "name": "Long Biên", "fee": 40000, "time": "About 45 minutes", "_source": "assumed" },
+  { "id": "nam-tu-liem", "name": "Nam Từ Liêm", "fee": 45000, "time": "About 50 minutes", "_source": "assumed" },
+  { "id": "bac-tu-liem", "name": "Bắc Từ Liêm", "fee": 50000, "time": "About 55 minutes", "_source": "assumed" },
+  { "id": "ha-dong", "name": "Hà Đông", "fee": 50000, "time": "About 55 minutes", "_source": "assumed" }
+]

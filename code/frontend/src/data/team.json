@@ -1,0 +1,6 @@
+[
+  { "id": "ngoc-mai", "name": "Ngọc Mai", "role": "Founder, head baker", "line": "Started Mây Ngọt in her mother's kitchen and still makes every sponge.", "_source": "assumed" },
+  { "id": "thu-ha", "name": "Thu Hà", "role": "Mousse and glazes", "line": "Sets the mousse overnight and pours the mirror glaze at six.", "_source": "assumed" },
+  { "id": "duc-anh", "name": "Đức Anh", "role": "Choux and the oven", "line": "Bakes the choux at dawn and fills them the morning they leave.", "_source": "assumed" },
+  { "id": "lan-chi", "name": "Lan Chi", "role": "Orders and messages", "line": "Answers the phone and Zalo, and pipes most of the messages.", "_source": "assumed" }
+]

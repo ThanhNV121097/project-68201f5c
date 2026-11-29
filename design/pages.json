@@ -1,13 +1,20 @@
 [
   { "path": "/", "name": "Home" },
-  { "path": "/shop", "name": "Shop" },
-  { "path": "/shop/:id", "name": "Product", "example": "/shop/stoneware-teapot" },
+  { "path": "/cakes", "name": "Cakes" },
+  { "path": "/cakes/:id", "name": "Cake", "example": "/cakes/strawberry-red-velvet" },
   { "path": "/bag", "name": "Bag" },
   { "path": "/checkout", "name": "Check out" },
+  { "path": "/track", "name": "Track an order" },
+  { "path": "/track/:code", "name": "Order status", "example": "/track/MN-2811-0412" },
+  { "path": "/about", "name": "Our story" },
   { "path": "/contact", "name": "Contact" },
   { "path": "/admin/sign-in", "name": "Sign in" },
   { "path": "/admin", "name": "Overview", "auth": true, "dashboard": true },
-  { "path": "/admin/products", "name": "Products", "auth": true, "dashboard": true },
-  { "path": "/admin/products/:id", "name": "Product", "example": "/admin/products/stoneware-teapot", "auth": true, "dashboard": true },
-  { "path": "/admin/kinds", "name": "Departments", "auth": true, "dashboard": true }
+  { "path": "/admin/orders", "name": "Orders", "auth": true, "dashboard": true },
+  { "path": "/admin/orders/:id", "name": "Order", "example": "/admin/orders/MN-2811-0412", "auth": true, "dashboard": true },
+  { "path": "/admin/cakes", "name": "Cakes", "auth": true, "dashboard": true },
+  { "path": "/admin/cakes/:id", "name": "Cake", "example": "/admin/cakes/strawberry-red-velvet", "auth": true, "dashboard": true },
+  { "path": "/admin/kinds", "name": "Kinds", "auth": true, "dashboard": true },
+  { "path": "/admin/zones", "name": "Delivery districts", "auth": true, "dashboard": true },
+  { "path": "/admin/reviews", "name": "Reviews", "auth": true, "dashboard": true }
 ]

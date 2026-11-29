@@ -1,0 +1,7 @@
+[
+  { "id": "da-lat", "name": "ĐÀ LẠT", "what": "Strawberries", "search": "strawberr", "_source": "assumed" },
+  { "id": "cao-lanh", "name": "CAO LÃNH", "what": "Mangoes", "search": "mango", "_source": "assumed" },
+  { "id": "son-la", "name": "SƠN LA", "what": "Passion fruit", "search": "passion", "_source": "assumed" },
+  { "id": "ben-tre", "name": "BẾN TRE", "what": "Coconut", "search": "coconut", "_source": "assumed" },
+  { "id": "thai-nguyen", "name": "THÁI NGUYÊN", "what": "Green tea", "search": "matcha", "_source": "assumed" }
+]

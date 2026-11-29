@@ -1,0 +1,17 @@
+[
+  {
+    "id": "mayngot",
+    "name": "Mây Ngọt",
+    "founded": 2019,
+    "cakes_baked": 9400,
+    "cutoff": "18:00",
+    "daily_limit": 40,
+    "message_limit": 30,
+    "free_delivery_from": 700000,
+    "slots": ["09:00–11:00", "11:00–13:00", "14:00–16:00", "16:00–18:00", "18:00–20:00"],
+    "extras": "Candles, a cake knife and five paper plates come free with every cake.",
+    "change_rule": "Change the size, the message or the day until 12:00 the day before. After that the cake is already being made, so we can still change the time but not the cake.",
+    "no_show_rule": "If nobody is home we call twice and keep the cake cold at the shop until 20:00. A second missed order asks for a deposit by transfer next time.",
+    "_source": "assumed"
+  }
+]

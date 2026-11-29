@@ -1,51 +1,32 @@
 [
   {
-    "id": "kitchen",
-    "name": "Kitchen",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
+    "id": "birthday",
+    "name": "Birthday cakes",
+    "line": "Sponge and fresh cream, piped with your message.",
+    "image": "/images/cakes-birthday-sprinkle.jpg",
+    "sizes": ["16 cm", "20 cm", "24 cm"],
+    "serves": ["4–6 people", "8–10 people", "12–16 people"],
+    "tint": 0,
+    "_source": "assumed"
   },
   {
-    "id": "home",
-    "name": "Home",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
+    "id": "mousse",
+    "name": "Mousse",
+    "line": "Cold, light and set overnight in the fridge.",
+    "image": "/images/cakes-passion-fruit-mousse.jpg",
+    "sizes": ["16 cm", "20 cm", "24 cm"],
+    "serves": ["4–6 people", "8–10 people", "12–16 people"],
+    "tint": 2,
+    "_source": "assumed"
   },
   {
-    "id": "audio",
-    "name": "Audio",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "bags",
-    "name": "Bags",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "desk",
-    "name": "Desk",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "garden",
-    "name": "Garden",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "wellness",
-    "name": "Wellness",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
+    "id": "choux",
+    "name": "Choux",
+    "line": "Bánh su kem, filled the morning they leave.",
+    "image": "/images/cakes-strawberry-choux.jpg",
+    "sizes": ["Box of 6", "Box of 12", "Box of 20"],
+    "serves": ["2–3 people", "5–6 people", "8–10 people"],
+    "tint": 1,
+    "_source": "assumed"
   }
 ]

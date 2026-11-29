@@ -1,240 +1,545 @@
 {
-  "site": {
-    "name": "Sample & Co.",
-    "logo": "",
-    "description": "A small shop of things for the kitchen, the house and the desk.",
-    "locale": "vi-VN"
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Shop",
-        "href": "/shop"
-      },
-      {
-        "label": "Kitchen",
-        "href": "/shop?category=kitchen"
-      },
-      {
-        "label": "Bags",
-        "href": "/shop?category=bags"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
-      }
-    ],
-    "cta": {
-      "label": "Shop",
-      "href": "/shop"
-    },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "header": {
-    "search": "Search the shop",
-    "account": "Sign in",
-    "bag": "Bag"
-  },
-  "hero": {
-    "headline": {
-      "light": "Everyday things,",
-      "bold": "Chosen. Carefully",
-      "tail": "For you"
-    },
-    "cta": {
-      "label": "Explore products",
-      "href": "/shop"
-    },
-    "proof": {
-      "count": "things in the shop",
-      "line": "Each one in stock, and sent the next working day."
-    }
-  },
-  "home": {
-    "month": {
-      "light": "What we lead with",
-      "bold": "this month",
-      "tail": "",
-      "line": "Two things from the shelf we would put in anybody's hands first."
-    },
-    "start": {
-      "light": "Not sure where to",
-      "bold": "start?",
-      "tail": "",
-      "line": "Three parts of the house, and what we keep for each of them.",
-      "row": "See everything in this department",
-      "image": ""
-    },
-    "features": [
-      {
-        "bold": "Pay your way",
-        "light": "Card, transfer or cash when it arrives."
-      },
-      {
-        "bold": "Thirty-day returns",
-        "light": "Send it back within thirty days."
-      },
-      {
-        "bold": "A person answers",
-        "light": "Write to us and somebody replies the same day."
-      }
-    ],
-    "picks": {
-      "light": "Everything else,",
-      "bold": "in one place",
-      "tail": "",
-      "line": "The whole shelf, four to a row.",
-      "all": "All products"
-    },
-    "add": "Add to cart"
-  },
-  "footer": {
-    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
-    "departments": "Departments",
-    "help": "Help",
-    "contact": "Contact us",
-    "bag": "Your bag",
-    "admin": "Shop sign-in"
-  },
-  "credits": {
-    "label": "Photos"
+  "cards": {
+    "choose": "Choose a size",
+    "from": "from"
   },
   "contact": {
-    "heading": "Ask us anything",
-    "phone": "",
-    "zalo": "",
-    "email": "",
-    "address": "",
-    "hours": "",
+    "address": "12 Ngõ Huế, Hai Bà Trưng, Hà Nội",
     "dock": {
       "call": "Call us",
       "zalo": "Message us on Zalo"
     },
+    "email": "hello@mayngot.vn",
     "form": {
+      "fields": {},
+      "message": "Your question",
       "name": "Your name",
+      "offline": "This form is not connected yet — please call or message us on Zalo instead.",
       "reply_to": "Phone or email",
-      "message": "Your message",
-      "send": "Send",
+      "send": "Send message",
       "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
-      "offline": "This form is not connected yet — call or message us instead.",
-      "fields": {
-        "address": "Where to deliver"
+      "sent": "Thank you — we have your message and will reply today."
+    },
+    "heading": "Call, message or visit",
+    "hours": "8:00–20:00 mỗi ngày",
+    "phone": "0901234567",
+    "zalo": "0901234567"
+  },
+  "credits": {
+    "label": "Photos"
+  },
+  "footer": {
+    "about": "Our story",
+    "admin": "Shop sign-in",
+    "cakes": "Cakes",
+    "contact": "Contact",
+    "help": "Help",
+    "line": "Mây Ngọt bakes birthday cakes, mousse and choux to order in a small kitchen in Ngõ Huế, Hà Nội.",
+    "track": "Track an order",
+    "visit": "Visit or call"
+  },
+  "header": {
+    "account": "Sign in",
+    "bag": "Your bag",
+    "search": "Search the cakes"
+  },
+  "hero": {
+    "cta": {
+      "href": "/cakes",
+      "label": "Choose a cake"
+    },
+    "headline": {
+      "bold": "Baked. To order",
+      "light": "Birthday cakes",
+      "tail": "For your day"
+    },
+    "image": "/images/hero-birthday-cake.jpg",
+    "image_alt": "A chocolate birthday cake with its candles lit",
+    "label": "Cake shop · Ngõ Huế, Hà Nội",
+    "proof": {
+      "count": "cakes baked in Ngõ Huế",
+      "line": "Order by 18:00 and your cake is ready from 9:00 tomorrow."
+    }
+  },
+  "home": {
+    "before": {
+      "bold": "order",
+      "image": "/images/cakes-salted-caramel-coffee.jpg",
+      "light": "Before you",
+      "line": "Three things people ask us most, each one click away.",
+      "rows": [
+        {
+          "href": "/track",
+          "line": "Your order code and phone number show where the cake is.",
+          "title": "Track your order"
+        },
+        {
+          "href": "/contact",
+          "line": "Twelve districts from 15.000 ₫, free from 700.000 ₫.",
+          "title": "Delivery and pickup"
+        },
+        {
+          "href": "/about",
+          "line": "Four of us, one kitchen in Ngõ Huế, since 2019.",
+          "title": "Who bakes your cake"
+        }
+      ],
+      "tail": ""
+    },
+    "features": [
+      {
+        "bold": "Cash when it arrives",
+        "light": "Pay the driver, or at the counter when you collect."
+      },
+      {
+        "bold": "Order by 18:00",
+        "light": "Every cake is made for its day; tomorrow is the earliest."
+      },
+      {
+        "bold": "Your message, free",
+        "light": "Up to 30 letters piped on top, with candles and a knife."
       }
+    ],
+    "month": {
+      "bold": "the month",
+      "cta": "See this cake",
+      "inside": "Inside, top to bottom",
+      "light": "Cake of",
+      "tail": ""
+    },
+    "picks": {
+      "all": "All cakes",
+      "bold": "the counter",
+      "light": "More from",
+      "line": "The rest of what we are taking orders for, each with its price for the smallest size.",
+      "more": "See every cake",
+      "tail": ""
+    },
+    "reviews": {
+      "bold": "say",
+      "from": "from",
+      "light": "What people",
+      "ratings": "ratings",
+      "tail": ""
+    }
+  },
+  "nav": {
+    "cta": {
+      "href": "/cakes",
+      "label": "Choose a cake"
+    },
+    "links": [
+      {
+        "href": "/",
+        "label": "Home"
+      },
+      {
+        "href": "/cakes",
+        "label": "Cakes"
+      },
+      {
+        "href": "/about",
+        "label": "Our story"
+      },
+      {
+        "href": "/track",
+        "label": "Track an order"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
     }
   },
   "pages": {
-    "home": {
-      "title": "Sample & Co.",
-      "description": "A small shop of things for the kitchen, the house and the desk."
-    },
-    "shop": {
-      "title": "Shop",
-      "description": "Everything in the shop, by department.",
-      "heading": "All departments",
-      "crumb": "Shop",
-      "count": "products",
-      "filter_department": "Department",
-      "clear": "Show everything",
-      "empty": "Nothing in the shop matches that.",
-      "searching": "Results for",
-      "previous": "Previous",
-      "next": "Next"
-    },
-    "product": {
-      "missing": "That is not in the shop any more.",
-      "back": "Back to the shop",
-      "option": "Choose",
-      "quantity": "Quantity",
-      "add": "Add to bag",
-      "added": "In your bag",
-      "in_stock": "In stock",
-      "low": "Only a few left",
-      "out": "Out of stock",
-      "saved": "You save",
-      "delivery": "Sent the next working day",
-      "returns": "Fourteen days to send it back",
-      "tab_about": "About it",
-      "tab_details": "Details",
-      "tab_care": "Care",
-      "spec_department": "Department",
-      "spec_material": "Made of",
-      "spec_options": "Comes in",
-      "related": "More from this department"
-    },
-    "bag": {
-      "title": "Your bag",
-      "description": "What you have chosen.",
-      "heading": "Your bag",
-      "empty": "Nothing in your bag yet.",
-      "browse": "See the shop",
-      "total": "Total",
-      "checkout": "Check out",
-      "remove": "Remove",
-      "drawer_pay": "Check out"
-    },
-    "checkout": {
-      "title": "Check out",
-      "description": "Tell us where to send it.",
-      "heading": "Check out",
-      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
-      "summary": "Your order",
-      "total": "Total",
-      "empty": "Your bag is empty."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach the shop.",
-      "lead": "Message us about an order, a product or a return. We answer the same day.",
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Find us",
-      "hours": "Open"
+    "about": {
+      "description": "A small kitchen in Ngõ Huế baking cakes to order since 2019.",
+      "fig_cakes": "cakes baked",
+      "fig_rating": "average from",
+      "fig_since": "the year we opened",
+      "heading": {
+        "bold": "In Ngõ Huế",
+        "light": "A small kitchen",
+        "tail": ""
+      },
+      "label": "Since 2019 · Ngõ Huế, Hà Nội",
+      "made": {
+        "bold": "made",
+        "light": "How a cake is",
+        "tail": ""
+      },
+      "questions": {
+        "bold": "you order",
+        "light": "Questions before",
+        "tail": ""
+      },
+      "said": {
+        "bold": "say",
+        "light": "What customers",
+        "tail": ""
+      },
+      "steps": [
+        {
+          "what": "You order by 18:00. We call to confirm and write your message on the ticket.",
+          "when": "The day before"
+        },
+        {
+          "what": "Sponges are baked and cooled; mousses set overnight in the fridge.",
+          "when": "That night"
+        },
+        {
+          "what": "Cream, fruit and glaze go on, and your message is piped in chocolate.",
+          "when": "The morning"
+        },
+        {
+          "what": "Boxed cold with candles and a knife, delivered or waiting on the counter.",
+          "when": "Your time slot"
+        }
+      ],
+      "story_1": "Mây Ngọt began with one oven and birthday cakes for the neighbours in our lane. We still bake every cake for the day it is eaten, which is why we ask you to order one day ahead.",
+      "story_2": "Mây means cloud: the sponge should be that light, the cream not too sweet, and the fruit from places we know — strawberries from Đà Lạt, mangoes from Cao Lãnh, passion fruit from Sơn La.",
+      "team": {
+        "bold": "one kitchen",
+        "light": "Four of us,",
+        "tail": ""
+      },
+      "title": "Our story"
     },
     "admin": {
-      "nav": {
-        "overview": "Overview",
-        "catalogue": "Catalogue",
-        "products": "Products",
-        "kinds": "Departments"
-      },
-      "overview": {
-        "title": "Overview",
-        "products": "Products",
-        "drafts": "still in draft",
-        "kinds": "Departments",
-        "low": "Running low",
-        "low_note": "under ten left",
-        "worth": "Stock on the shelf",
-        "worth_note": "at the prices shown",
-        "low_title": "Running low",
-        "low_none": "Nothing is running low.",
-        "col_product": "Product",
-        "col_kind": "Department",
-        "col_stock": "In stock"
-      },
-      "products": {
-        "title": "Products",
-        "search": "Search by name",
-        "status": "Status",
-        "live": "Live",
-        "draft": "Draft"
+      "cakes": {
+        "col_kind": "Kind",
+        "col_large": "Large",
+        "col_medium": "Medium",
+        "col_name": "Cake",
+        "col_small": "Small",
+        "col_status": "Status",
+        "draft": "Draft",
+        "live": "On sale",
+        "search": "Search cakes",
+        "sold_out": "Sold out",
+        "title": "Cakes"
       },
       "kinds": {
-        "title": "Departments"
+        "search": "Search kinds",
+        "title": "Kinds"
+      },
+      "nav": {
+        "cakes": "Cakes",
+        "catalogue": "The counter",
+        "kinds": "Kinds",
+        "orders": "Orders",
+        "overview": "Overview",
+        "reviews": "Reviews",
+        "site": "On the site",
+        "work": "Today's work",
+        "zones": "Delivery districts"
+      },
+      "order": {
+        "summary": "This order"
+      },
+      "orders": {
+        "col_cakes": "Cakes",
+        "col_code": "Order",
+        "col_customer": "Customer",
+        "col_day": "Day",
+        "col_how": "How",
+        "col_status": "Status",
+        "col_time": "Time",
+        "col_total": "Total",
+        "delivery": "Delivery",
+        "pickup": "Pickup",
+        "search": "Search by code, name or phone",
+        "title": "Orders"
+      },
+      "overview": {
+        "any_status": "Any status",
+        "baking": "Being made",
+        "baking_note": "finish and box today",
+        "day": "Day",
+        "on_sale": "Cakes on sale",
+        "search": "Order code, name or phone",
+        "sold_out": "sold out, hidden",
+        "soon": "Today and tomorrow",
+        "soon_none": "No orders for today or tomorrow yet.",
+        "title": "Overview",
+        "today": "Today",
+        "tomorrow": "Wanted tomorrow",
+        "tomorrow_short": "Tomorrow",
+        "waiting": "Waiting to confirm",
+        "waiting_note": "call each customer"
+      },
+      "reviews": {
+        "search": "Search reviews",
+        "title": "Reviews"
       },
       "signin": {
-        "title": "Welcome back",
-        "description": "Sign in to run the shop.",
-        "note": "Ask the shop's owner for an account."
+        "description": "Sign in to see today's orders and change the cakes.",
+        "note": "Only the owner and the shop's staff have an account.",
+        "points": [
+          "Orders by the day they are wanted, and their status",
+          "Every cake with its price for each size",
+          "Mark a cake sold out and it leaves the site"
+        ],
+        "title": "Welcome back"
+      },
+      "zones": {
+        "search": "Search districts",
+        "title": "Delivery districts"
       }
+    },
+    "bag": {
+      "add_message": "Add a message",
+      "before_delivery": "Before delivery",
+      "browse": "Choose a cake",
+      "change_message": "Change",
+      "checkout": "Check out",
+      "cod": "Cash on delivery — nothing to pay now",
+      "cutoff": "Order by 18:00 for tomorrow",
+      "delivery": "Delivery",
+      "description": "The cakes you have chosen, their sizes and messages.",
+      "drawer_pay": "Check out",
+      "empty": "Nothing in your bag yet. Choose a cake, its size and its message, and it waits here.",
+      "empty_heading": {
+        "bold": "empty",
+        "light": "Your bag is",
+        "tail": ""
+      },
+      "example_message": "Happy birthday Lan",
+      "example_note": "An example bag, shown while the design is being looked at.",
+      "extras": "Candles, a knife and plates come free",
+      "free": "Free",
+      "full_heading": {
+        "bold": "bag",
+        "light": "Your",
+        "tail": ""
+      },
+      "heading": "Your bag",
+      "more": "Keep choosing",
+      "no_message": "No message",
+      "reached": "Delivery is free for this order.",
+      "remove": "Remove",
+      "save_message": "Save",
+      "short_a": "Add",
+      "short_b": "more for free delivery.",
+      "subtotal": "Cakes",
+      "summary": "Summary",
+      "title": "Your bag",
+      "total": "Total"
+    },
+    "cake": {
+      "add": "Add to bag",
+      "added": "Added — add another",
+      "back": "See today's cakes",
+      "cod": "Pay in cash when it arrives",
+      "day_before": "the day before",
+      "delivery": "Delivered in the inner districts, or collected at 12 Ngõ Huế",
+      "delivery_text": "We deliver to the inner districts of Hà Nội in the time slot you choose, boxed cold, or you collect the cake from the counter. Each district's fee is on the contact page.",
+      "description": "Choose the size, write the message for the top and order it for your day.",
+      "earliest": "Earliest day:",
+      "inside": {
+        "bold": "inside",
+        "light": "What is",
+        "tail": ""
+      },
+      "letters": "letters, free",
+      "letters_left": "letters left",
+      "message": "Message on the cake",
+      "message_hint": "Piped in chocolate on top, free. Leave it empty for no message.",
+      "message_placeholder": "Happy birthday Lan",
+      "missing": "That cake is not on the counter any more.",
+      "more": "More",
+      "picture": "Picture",
+      "ratings": "ratings",
+      "said": {
+        "bold": "said",
+        "light": "What people",
+        "tail": ""
+      },
+      "size": "Size",
+      "sold_out": "Sold out this week",
+      "spec_contains": "Contains",
+      "spec_keeps": "Keeps",
+      "spec_message": "Message",
+      "spec_order": "Order by",
+      "spec_serves": "Serves",
+      "spec_sizes": "Sizes",
+      "tab_about": "About this cake",
+      "tab_change": "Changing an order",
+      "tab_delivery": "Delivery and pickup",
+      "title": "A cake",
+      "view_bag": "View your bag"
+    },
+    "cakes": {
+      "all": "All",
+      "clear": "Show every cake",
+      "count": "cakes",
+      "crumb": "Cakes",
+      "description": "Every cake Mây Ngọt is taking orders for, with its sizes and prices.",
+      "empty": "No cake matches that.",
+      "empty_line": "Try fewer filters or another word — every cake is listed with what goes into it.",
+      "heading": {
+        "bold": "counter.",
+        "light": "Our",
+        "tail": "Today"
+      },
+      "home": "Home",
+      "large": "Serves 12 or more",
+      "line": "The cakes we are taking orders for, each in two or three sizes. Prices are for the smallest size.",
+      "next": "Next",
+      "order": "Order the cakes",
+      "order_high": "Price, high to low",
+      "order_low": "Price, low to high",
+      "order_ours": "Our order",
+      "order_rating": "Best rated",
+      "previous": "Previous",
+      "price_high": "Over 400.000 ₫",
+      "price_low": "Under 300.000 ₫",
+      "price_mid": "300.000–400.000 ₫",
+      "search": "Search: strawberry, mango…",
+      "searching": "Cakes with",
+      "title": "Cakes"
+    },
+    "checkout": {
+      "address": "Street address",
+      "choose_district": "Choose a district",
+      "cod": "Cash on delivery",
+      "cod_line": "Pay the driver when the cake arrives, or at the counter when you collect it.",
+      "day": "Day",
+      "delivery": "Deliver it",
+      "delivery_line": "Inner districts of Hà Nội, in the time you choose",
+      "description": "Choose delivery or pickup, the day and the time.",
+      "district": "District",
+      "earliest": "The earliest day for a new order is",
+      "empty": "There is nothing to check out yet.",
+      "full": "That day is full. Please choose another day or call us.",
+      "heading": {
+        "bold": "where",
+        "light": "When and",
+        "tail": ""
+      },
+      "lead": "Tell us how the cake reaches you and who to call. You pay in cash when it arrives.",
+      "name": "Your name",
+      "need_day": "Choose a day from the earliest one shown.",
+      "need_name": "Please write the name we should ask for.",
+      "need_phone": "Please give a phone number we can call.",
+      "need_where": "Choose the district and write the street address.",
+      "next": "What happens next",
+      "next_line": "We call to confirm within the hour, between 8:00 and 20:00. Your order code opens a page that shows where the cake is.",
+      "note": "Anything we should know (optional)",
+      "pay": "Payment",
+      "phone": "Phone number",
+      "pickup": "Collect it",
+      "pickup_free": "Free",
+      "pickup_line": "Free, from the counter at",
+      "place": "Place order",
+      "step_how": "How it reaches you",
+      "step_when": "Which day and time",
+      "step_where": "Where to deliver",
+      "step_who": "Who it is for",
+      "summary": "Your order",
+      "time": "Time",
+      "title": "Check out",
+      "total": "Total"
+    },
+    "contact": {
+      "address": "Shop",
+      "delivery": {
+        "bold": "deliver",
+        "light": "Where we",
+        "tail": ""
+      },
+      "delivery_caption": "Delivery fee by district",
+      "delivery_line": "Fees by district, paid with the cake. Delivery is free for orders from",
+      "description": "Call, message on Zalo or visit Mây Ngọt at 12 Ngõ Huế, Hai Bà Trưng, Hà Nội.",
+      "email": "Email",
+      "form_heading": "Write to us",
+      "form_line": "Your name, a phone or email, and your question. We reply the same day.",
+      "heading": {
+        "bold": "or visit",
+        "light": "Call, message",
+        "tail": ""
+      },
+      "hours": "Open",
+      "lead": "Ask about a cake, a size or a delivery. We answer the phone and Zalo during opening hours.",
+      "map_open": "Open in Google Maps",
+      "phone": "Phone",
+      "title": "Contact",
+      "zalo": "Zalo"
+    },
+    "home": {
+      "description": "Birthday cakes, mousse and choux baked to order in Ngõ Huế, Hà Nội. Order by 18:00 for tomorrow; cash on delivery.",
+      "title": "Birthday cakes, mousse and choux in Hà Nội"
+    },
+    "order": {
+      "ask": "Something to change?",
+      "ask_line": "Call or message us before 12:00 the day before.",
+      "between": "Between",
+      "cakes": "Your cakes",
+      "code": "Order",
+      "collect_from": "Collect it from",
+      "collect_on": "Collect on",
+      "deliver_on": "Delivered on",
+      "description": "Where your cake is now.",
+      "going_to": "Going to",
+      "missing": "We cannot find that order",
+      "missing_line": "Check the code in your confirmation, or look it up with your phone number.",
+      "pay_line": "Pay in cash when the cake arrives.",
+      "show": "Show my order",
+      "thanks": "Thank you — your order is in.",
+      "title": "Your order",
+      "to_pay": "To pay on arrival",
+      "try_again": "Look up an order",
+      "verify": "Type the phone number this order was placed with.",
+      "wrong_phone": "That is not the phone number this order was placed with.",
+      "your_cake": "Your cake is",
+      "zalo": "Zalo"
+    },
+    "track": {
+      "call": "Or call",
+      "code": "Order code",
+      "code_example": "MN-2811-0412",
+      "description": "Find your cake with its order code and your phone number.",
+      "explain": {
+        "baking": "The sponge is baked and the cake is being finished, message and all.",
+        "delivering": "Boxed cold and on its way to you, or ready on the counter.",
+        "done": "Delivered or collected. Happy birthday from all of us.",
+        "received": "We have your order and call to confirm it within the hour."
+      },
+      "heading": {
+        "bold": "my cake?",
+        "light": "Where is",
+        "tail": ""
+      },
+      "lead": "Type the order code from your confirmation and the phone number you ordered with.",
+      "not_found": "We could not find an order with that code and phone number. Check both, or call us.",
+      "phone": "Phone number",
+      "steps_heading": {
+        "bold": "four steps",
+        "light": "Every order,",
+        "tail": ""
+      },
+      "submit": "Find my order",
+      "title": "Track an order",
+      "where_code": "The code starts with MN and is on the page you saw after ordering."
+    }
+  },
+  "site": {
+    "description": "Mây Ngọt is a cake shop in Ngõ Huế, Hà Nội: birthday cakes, mousse and choux baked to order, delivered in the city or collected at the counter.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "Mây Ngọt"
+  },
+  "track": {
+    "steps": {
+      "baking": "Being made",
+      "delivering": "On its way",
+      "done": "Done",
+      "ready": "Ready to collect",
+      "received": "Received"
     }
   }
 }

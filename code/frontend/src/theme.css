@@ -1,7 +1,7 @@
-/* PASTEL, BUILT. The tokens of the template "Pastel" as the owner's picture
-   has them (design/template.jpg): a white page, one near-black navy for the
-   type and everything pressed, and the colour kept for the CARDS — pink,
-   butter, lilac and peach, each a tint a thing stands on.
+/* PASTEL, FOR MÂY NGỌT. The template "Pastel" (design/template.jpg) re-tinted
+   for a cake shop: a white page, one dark ganache for the type and everything
+   pressed, and the colour kept for the CARDS — strawberry cream for birthday
+   cakes, custard for choux, lilac for mousse and peach for the one band.
    
    A project that starts here may re-tint the four tints and the ink for its own
    business — each keeping its role: the page stays white, the type stays one
@@ -9,10 +9,10 @@
    no second face: a heading's emphasis is a change of WEIGHT inside the line. */
 :root {
   --ground: #FFFFFF;
-  --surface: #F6F6F6;
-  --ink: #191A2E;
-  --ink-soft: #767A8A;
-  --accent: #191A2E;
+  --surface: #F7F3F1;
+  --ink: #2A1B22;
+  --ink-soft: #66565C;
+  --accent: #2A1B22;
   --accent-ink: #FFFFFF;
   /* WHAT IS ABOUT TO BE LOST, and nothing else. A site's palette is the four
      colours its owner chose and this is not one of them: it is the colour of
@@ -25,14 +25,14 @@
      on, a row under the pointer, a tab's track. Derived from the palette
      rather than chosen, so it follows whatever the owner picked. */
   --wash: color-mix(in srgb, var(--ink) 6%, var(--surface));
-  --line: rgba(25, 26, 46, 0.12);
+  --line: rgba(42, 27, 34, 0.12);
   /* The edge of a form field, which is NOT --line. --line is a hairline
      between sections and is meant to be nearly invisible; an input has to be
      findable. One run set --line to #2A2B30 on a #0B0B0C ground — correct
      for a divider — and every field on the site came out at 1.39:1 against
      the page, ten defects the walk reported as field-edge. Give this one at
      least 3:1 against --ground. */
-  --field-line: rgba(25, 26, 46, 0.45);
+  --field-line: rgba(42, 27, 34, 0.45);
   /* One mode. A site has the palette its chosen direction settled on and no
      other: a second mode is a second design, and the ground nobody chose is
      the ground nobody checks. color-scheme tells the browser which it is, so
@@ -83,11 +83,11 @@
   /* The tile behind a product picture (ProductImage), seen until the
      photograph loads — and round a transparent .png, the one picture drawn
      with a margin. Light, so neither shows as a hole in the grid. */
-  --product-ground: #F6F6F6;
+  --product-ground: #F7F3F1;
   /* Words drawn ON that tile — a <Picture> block's caption where a product
      has no photograph yet. The tile is light in both modes, so --ink-soft
      (light on a dark site) was invisible there. */
-  --product-ground-ink: #767A8A;
+  --product-ground-ink: #66565C;
 
   /* The ground and the ink of a <Picture> block standing where a photograph
      is not there yet. The site's own surface by default; <ProductImage>
@@ -99,10 +99,12 @@
   /* THE TINTS. The only colour on the page, and it is in the cards: a thing
      is a photograph on one of these. Pale on purpose — a saturated card would
      fight what stands on it. */
-  --tint-1: #FFEBED;
-  --tint-2: #F6FFB0;
-  --tint-3: #EFE2FE;
-  --tint-4: #FFEFE2;
+  --tint-1: #FFE7EC;
+  --tint-2: #FFF4BE;
+  --tint-3: #EEE4FD;
+  --tint-4: #FFEDDF;
+  /* The one band of colour: the tracking and contact panels. */
+  --accent-soft: #FFE7EC;
   /* The bar across a tinted card's foot. */
   --glass: rgba(255, 255, 255, 0.72);
 }
