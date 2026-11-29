@@ -219,7 +219,7 @@ Behaviour:
 | AC-11 | The server is unreachable | "Place order" is pressed | "The order could not be placed. Please try again, or call us." shows; the bag and the typed answers remain |
 | AC-12 | Double press on "Place order" | Both presses happen | One order is stored |
 | AC-13 | An empty bag | `/checkout` is opened | The empty-bag screen shows, no form |
-| AC-14 | The note "Please ring the bell" | The order is placed | The admin reads it on the order |
+| AC-14 | The note "Please ring the bell" | The order is placed | The stored order holds the note. *Until ADMIN-002 and ADMIN-007 are merged Test reads it in the database (the lookup never returns the note); once they are, the admin reads it on the order.* |
 | AC-15 | Phone with spaces "090 123 4567" | The order is placed | Accepted; the lookup works with "0901234567" (ORDERS-007) |
 
 **Failure, boundary and permission behaviour**
