@@ -32,14 +32,19 @@ export default function Home() {
   usePageMeta("pages.home.title", "pages.home.description");
   const kinds = useCollection<Kind>("categories", { pageSize: 12 }).items;
   const lead = useCollection<Product>("products", { where: { status: "live", deal: true }, pageSize: 6 }).items;
-  const picks = useCollection<Product>("products", { where: { status: "live" }, pageSize: 8 });
+  // Every live cake once: the counter under the fold shows those the cards
+  // above have not, and the proof's rounds are second pictures, so no
+  // photograph appears twice on this page.
+  const live = useCollection<Product>("products", { where: { status: "live" }, pageSize: 50 });
+  const picks = live.items.filter((p) => !p.deal && !p.month).slice(0, 8);
+  const proof = live.items.filter((p) => p.image_back).slice(0, 3);
   const month = useCollection<Product>("products", { where: { status: "live", month: true }, pageSize: 1 }).items[0];
   const origins = useCollection<Origin>("origins", { pageSize: 5 }).items;
   const reviews = useCollection<Review>("reviews", { where: { id: ["r01", "r13", "r25"] }, pageSize: 3 }).items;
   const shop = useRecord<Shop>("shop", "mayngot").item;
   const features = useList<Feature>("home.features");
   const kindOf = (id: string) => kinds.find((k) => k.id === id);
-  const nameOf = (id: string) => picks.items.find((p) => p.id === id)?.name;
+  const nameOf = (id: string) => live.items.find((p) => p.id === id)?.name;
   // The three cards stand in the template's order: pink, butter, lilac.
   const three = [...lead].sort((a, b) => (kindOf(a.category)?.tint ?? 0) - (kindOf(b.category)?.tint ?? 0)).slice(0, 3);
   return (
@@ -67,9 +72,9 @@ export default function Home() {
           <div>
             <div className="flex items-center gap-3">
               <span className="flex -space-x-3">
-                {three.map((p) => (
-                  <span key={p.id} className="block w-11 overflow-hidden rounded-full ring-2 ring-[var(--ground)]">
-                    <ProductImage src={p.image} alt="" aspect="1/1" className="rounded-none" />
+                {proof.map((p) => (
+                  <span key={p.id} data-record={`products:${p.id}`} className="block w-11 overflow-hidden rounded-full ring-2 ring-[var(--ground)]">
+                    <ProductImage src={p.image_back} alt="" aspect="1/1" className="rounded-none" />
                   </span>
                 ))}
               </span>
@@ -86,7 +91,7 @@ export default function Home() {
 
       {three.length > 0 && (
         <Grid max={3} phone={1} count={three.length}>
-          {three.map((p, i) => <TintCard key={p.id} product={p} kind={kindOf(p.category)} eager={i < 3} />)}
+          {three.map((p, i) => <TintCard key={p.id} product={p} kind={kindOf(p.category)} eager={i < 3} second={false} />)}
         </Grid>
       )}
 
@@ -110,9 +115,9 @@ export default function Home() {
         <section className="flex flex-col gap-12 py-24 lg:flex-row lg:items-center lg:gap-16">
           <div className="flex items-end gap-5 lg:w-7/12">
             <Link to={`/cakes/${month.id}`} data-record={`products:${month.id}`} className={`block w-5/12 overflow-hidden rounded p-0 ${TINTS[2]}`}>
-              <ProductImage src={month.image_detail || month.image_back || month.image} alt={month.name} aspect="4/5" className="rounded-none" />
+              <ProductImage src={month.image_detail || month.image} alt={month.name} aspect="4/5" className="rounded-none" />
             </Link>
-            <Link to={`/cakes/${month.id}`} data-testid="month-cake" className={`block w-7/12 overflow-hidden rounded ${TINTS[0]}`}>
+            <Link to={`/cakes/${month.id}`} data-testid="month-cake" data-record={`products:${month.id}`} className={`block w-7/12 overflow-hidden rounded ${TINTS[0]}`}>
               <ProductImage src={month.image} alt={month.name} aspect="4/5" className="rounded-none" />
             </Link>
           </div>
@@ -146,7 +151,7 @@ export default function Home() {
         </section>
       )}
 
-      {picks.items.length > 0 && (
+      {picks.length > 0 && (
         <section className="py-24">
           <div className="mb-10 text-center">
             <h2 className="text-[length:var(--size-h2)] leading-tight text-ink"><Weights k="home.picks" /></h2>
@@ -159,10 +164,10 @@ export default function Home() {
               ))}
             </nav>
           </div>
-          <Grid max={4} count={picks.items.length}>{picks.items.map((p) => <ProductCard key={p.id} product={p} testid="pick" />)}</Grid>
+          <Grid max={4} count={picks.length}>{picks.map((p) => <ProductCard key={p.id} product={p} testid="pick" second={false} />)}</Grid>
           <div className="mt-10 text-center">
             <Link to="/cakes" className="inline-flex items-center gap-2 text-sm font-medium text-ink underline-offset-4 hover:underline">
-              <T k="home.picks.more" /><span className="tabular-nums">({picks.total})</span><Icon name="arrow" size={16} />
+              <T k="home.picks.more" /><span className="tabular-nums">({live.total})</span><Icon name="arrow" size={16} />
             </Link>
           </div>
         </section>
