@@ -409,7 +409,7 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | 15 cakes | `/admin/cakes` is opened | All are listed, with the columns above, 15 of any status |
+| AC-1 | 15 cakes | `/admin/cakes` is opened | All 15 are listed whatever their status, with the columns above |
 | AC-2 | A cake with no large price | Its row is read | "Large" shows "—" |
 | AC-3 | The page | "Status" is "Sold out" | Only sold-out cakes |
 | AC-4 | The page | "Kind" is "Mousse" | Only mousse cakes |
