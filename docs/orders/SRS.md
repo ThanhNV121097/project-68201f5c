@@ -211,7 +211,7 @@ Behaviour:
 | AC-3 | Phone "12345" | "Place order" is pressed | "Please give a phone number we can call." shows |
 | AC-4 | A valid delivery order with wish, day and "Minh Anh", "0912345678" | "Place order" is pressed | The page opens `/track/<code>` and the bag is empty |
 | AC-5 | The same | The address bar is read | It holds no phone number |
-| AC-6 | The same | The order is read as an admin | name "Minh Anh", phone "0912345678", `payment` "cod", the lines, day, slot, status "received" |
+| AC-6 | The same | The stored order is read | name "Minh Anh", phone "0912345678", `payment` "cod", the lines, day, slot, status "received". *Until ADMIN-002 is merged there is no admin session: Test reads the stored row in the database (and the lookup shows the lines, day, slot, `payment` and status); the name and phone are checked in the row. Once it is merged, the same is read as an admin.* |
 | AC-7 | The order is accepted | The owner's inbox is read | A message carries the code, the cake lines, the day, the time, how, the address and the total |
 | AC-8 | The owner's-inbox copy fails | The order is placed | The order is stored and the customer reaches the order page |
 | AC-9 | `website` filled | It is sent directly | 400; no order stored |
