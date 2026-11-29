@@ -42,7 +42,7 @@ export default function TintCard({ product, kind, testid = "tint", eager = false
       <Link to={`/cakes/${product.id}`} data-testid={`${testid}-${product.id}`} className="flex h-full flex-col">
         <span className="flex flex-col items-start gap-3 px-5 pb-4 pt-5 lg:px-6">
           {kind && <span className="rounded-full bg-ground px-3 py-1 text-xs text-ink">{kind.name}</span>}
-          <span className="line-clamp-2 min-h-[2.2em] text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>
+          <span className="line-clamp-2 text-2xl leading-[1.1] tracking-tight text-ink lg:text-[1.75rem]">{product.name}</span>
         </span>
         <span className="relative mt-auto block overflow-hidden rounded-t-[var(--radius)]">
           <ProductImage src={product.image} hover={second ? product.image_back : undefined} alt={product.name} aspect="4/5" eager={eager} className="rounded-none" />
