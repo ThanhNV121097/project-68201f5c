@@ -244,7 +244,7 @@ Common to every table unless stated: `created_at timestamptz NOT NULL DEFAULT no
 
 - `ck_products_status`: `status IN ('live','sold-out','draft')`.
 - `ck_products_price_range`: `price BETWEEN 1 AND 99999999`; `ck_products_price_m_range` / `ck_products_price_l_range`: `price_m IS NULL OR price_m BETWEEN 1 AND 99999999` (same for `price_l`) — ADMIN-012 b.2.
-- `ck_products_size_order`: `price_l IS NULL OR price_m IS NOT NULL` is **not** imposed (a cake made only in small and large is not forbidden by the SRS).
+- No rule links `price_m` to `price_l`: the SRS does not forbid a cake made only in small and large.
 - `ck_products_rating_range`: `rating IS NULL OR rating BETWEEN 0 AND 5`; `ck_products_review_count`: `review_count >= 0`.
 - `uq_products_one_month`: unique partial index `ON products ((true)) WHERE month` — at most one cake of the month, enforced by the database (ADMIN-012 b.4). Setting it on cake B clears it on A **in the same transaction, clear first**.
 - `ck_products_id_slug`: same slug pattern as §3.1.
@@ -275,7 +275,7 @@ No index for price range, sort by `price` / `rating`, or text search: 12–15 li
 | `time` | `text` | no | `''` | | "About 55 minutes" |
 | `source` | `text` | yes | | | See page intro |
 
-`time` is a type name but not a reserved word in PostgreSQL as a column identifier; it is kept because it is the API field the frontend already reads. The registry may expose it under the same name without quoting trouble (`"time"` is quoted in generated SQL to be safe).
+`time` is kept as the column name because it is the API field the frontend reads; it is not a reserved word in PostgreSQL, and generated SQL quotes it (`"time"`) to be safe.
 
 **Nullable columns** — `source` only.
 
@@ -294,7 +294,7 @@ No index for price range, sort by `price` / `rating`, or text search: 12–15 li
 
 ### 3.4 Picture references and `uploads`
 
-`categories.image`, `products.image`, `products.image_back`, `products.image_detail` are `text NOT NULL DEFAULT ''`. Empty means "no picture" (the form's "Leave empty"), and an empty string is a legitimate display state, so no NULL. A value is either a static asset path (`/images/...`, the seed) or `uploads/<uuid>`; the data API expands the latter to the public URL (`services.md`). They are **not** foreign keys: a seed value is not an upload, and a replaced picture must not block the save. The cost is that a deleted `uploads` row would leave a dangling reference — the application never deletes an `uploads` row that a cake or kind references (§3.12 lifecycle).
+`categories.image`, `products.image`, `products.image_back`, `products.image_detail` are `text NOT NULL DEFAULT ''`. Empty means "no picture" (the form's "Leave empty"), and an empty string is a legitimate display state, so no NULL. A value is either a static asset path (`/images/...`, the seed) or `uploads/<uuid>`; the data API expands the latter to the public URL (`services.md`). They are **not** foreign keys: a seed value is not an upload, and a replaced picture must not block the save. The cost is that a deleted `uploads` row would leave a dangling reference — the application never deletes an `uploads` row that a cake or kind references (§3.15 lifecycle).
 
 ### 3.5 `reviews`
 
