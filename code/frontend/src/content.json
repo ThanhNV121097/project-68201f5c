@@ -106,9 +106,9 @@
     },
     "picks": {
       "all": "All cakes",
-      "bold": "counter",
-      "light": "Today's",
-      "line": "Every cake we are taking orders for, with its price for the smallest size.",
+      "bold": "the counter",
+      "light": "More from",
+      "line": "The rest of what we are taking orders for, each with its price for the smallest size.",
       "more": "See every cake",
       "tail": ""
     },
@@ -204,7 +204,7 @@
         "light": "Four of us,",
         "tail": ""
       },
-      "title": "Our story — Mây Ngọt"
+      "title": "Our story"
     },
     "admin": {
       "cakes": {
@@ -234,6 +234,9 @@
         "work": "Today's work",
         "zones": "Delivery districts"
       },
+      "order": {
+        "summary": "This order"
+      },
       "orders": {
         "col_cakes": "Cakes",
         "col_code": "Order",
@@ -249,13 +252,17 @@
         "title": "Orders"
       },
       "overview": {
+        "any_status": "Any status",
         "baking": "Being made",
+        "day": "Day",
         "on_sale": "Cakes on sale",
         "sold_out": "sold out, hidden",
         "soon": "Today and tomorrow",
         "soon_none": "No orders for today or tomorrow yet.",
         "title": "Overview",
+        "today": "Today",
         "tomorrow": "Wanted tomorrow",
+        "tomorrow_short": "Tomorrow",
         "waiting": "Waiting to confirm",
         "waiting_note": "call each customer"
       },
@@ -266,6 +273,11 @@
       "signin": {
         "description": "Sign in to see today's orders and change the cakes.",
         "note": "Only the owner and the shop's staff have an account.",
+        "points": [
+          "Orders by the day they are wanted, and their status",
+          "Every cake with its price for each size",
+          "Mark a cake sold out and it leaves the site"
+        ],
         "title": "Welcome back"
       },
       "zones": {
@@ -309,7 +321,7 @@
       "short_b": "more for free delivery.",
       "subtotal": "Cakes",
       "summary": "Summary",
-      "title": "Your bag — Mây Ngọt",
+      "title": "Your bag",
       "total": "Total"
     },
     "cake": {
@@ -334,6 +346,7 @@
       "message_placeholder": "Happy birthday Lan",
       "missing": "That cake is not on the counter any more.",
       "more": "More",
+      "picture": "Picture",
       "ratings": "ratings",
       "said": {
         "bold": "said",
@@ -351,7 +364,7 @@
       "tab_about": "About this cake",
       "tab_change": "Changing an order",
       "tab_delivery": "Delivery and pickup",
-      "title": "A cake — Mây Ngọt",
+      "title": "A cake",
       "view_bag": "View your bag"
     },
     "cakes": {
@@ -382,7 +395,7 @@
       "price_mid": "300.000–400.000 ₫",
       "search": "Search: strawberry, mango…",
       "searching": "Cakes with",
-      "title": "Cakes — Mây Ngọt"
+      "title": "Cakes"
     },
     "checkout": {
       "address": "Street address",
@@ -423,7 +436,7 @@
       "step_who": "Who it is for",
       "summary": "Your order",
       "time": "Time",
-      "title": "Check out — Mây Ngọt",
+      "title": "Check out",
       "total": "Total"
     },
     "contact": {
@@ -447,12 +460,12 @@
       "hours": "Open",
       "lead": "Ask about a cake, a size or a delivery. We answer the phone and Zalo during opening hours.",
       "phone": "Phone",
-      "title": "Contact — Mây Ngọt",
+      "title": "Contact",
       "zalo": "Zalo"
     },
     "home": {
       "description": "Birthday cakes, mousse and choux baked to order in Ngõ Huế, Hà Nội. Order by 18:00 for tomorrow; cash on delivery.",
-      "title": "Mây Ngọt — birthday cakes, mousse and choux in Hà Nội"
+      "title": "Birthday cakes, mousse and choux in Hà Nội"
     },
     "order": {
       "ask": "Something to change?",
@@ -470,7 +483,7 @@
       "pay_line": "Pay in cash when the cake arrives.",
       "show": "Show my order",
       "thanks": "Thank you — your order is in.",
-      "title": "Your order — Mây Ngọt",
+      "title": "Your order",
       "to_pay": "To pay on arrival",
       "try_again": "Look up an order",
       "verify": "Type the phone number this order was placed with.",
@@ -503,7 +516,7 @@
         "tail": ""
       },
       "submit": "Find my order",
-      "title": "Track an order — Mây Ngọt",
+      "title": "Track an order",
       "where_code": "The code starts with MN and is on the page you saw after ordering."
     }
   },
