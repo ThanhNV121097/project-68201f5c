@@ -2,7 +2,7 @@ import { T } from "../editable";
 import Icon, { type IconName } from "./Icon";
 import { STATUSES, type OrderStatus } from "../lib/shop";
 
-const ICONS: Record<OrderStatus, IconName> = { received: "done", baking: "fresh", delivering: "shipping", done: "gift" };
+const ICONS: Record<OrderStatus, IconName> = { received: "done", baking: "food", delivering: "shipping", done: "gift" };
 
 /**
  * WHERE THE CAKE IS: the four steps of every order — received, being made, on
