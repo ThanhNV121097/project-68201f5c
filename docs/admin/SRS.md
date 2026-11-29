@@ -303,14 +303,14 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | An order "received" | It is moved forward | Status "baking"; "Saved."; the status line has two steps filled |
-| AC-2 | "baking", a delivery order | It is moved forward | "delivering", then "done" |
-| AC-3 | "baking", a pickup order | It is moved forward | "delivering", read as "Ready to collect" |
-| AC-4 | "received" | A direct jump to "done" is sent | 409; status unchanged |
-| AC-5 | "baking" | A direct set back to "received" is sent | 409 |
-| AC-6 | "baking" | "Move back one step" is pressed and confirmed | "received" |
-| AC-7 | "baking" | "Move back one step" is pressed and cancelled | Unchanged |
-| AC-8 | "done" | It is moved forward | Refused: nothing after "done" |
+| AC-1 | An order "received" | Its status is set to "baking" from the form and saved | Status "baking"; "Saved."; the status line has two steps filled |
+| AC-2 | "baking", a delivery order | Its status is set to "delivering", then to "done" | Each request is accepted; the status line reads "On its way", then "Done" |
+| AC-3 | "baking", a pickup order | Its status is set to "delivering" | Accepted; the third step reads "Ready to collect" |
+| AC-4 | "received" | Its status is set directly to "done" | 200; status "done"; no 409 |
+| AC-5 | "baking" | Its status is set back to "received" | 200; status "received" |
+| AC-6 | "done" | Its status is set to "baking" | 200; status "baking" |
+| AC-7 | "baking" | Its status is set to "baking" again | 200; status unchanged and the change time is not moved |
+| AC-8 | "done" | The form is read | The Status field still offers all four values |
 | AC-9 | A change | The order is read | It carries the time of the change |
 | AC-10 | The owner moved the order to "baking" | The customer looks it up with code and phone | The lookup shows "baking" |
 | AC-11 | No session | A status change is sent | 401 |
