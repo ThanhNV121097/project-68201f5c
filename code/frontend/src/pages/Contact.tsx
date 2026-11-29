@@ -1,32 +1,99 @@
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
+import { useCollection, useRecord } from "../data";
+import { formatPrice } from "../lib/format";
+import type { Shop, Zone } from "../lib/shop";
 import ContactForm from "../components/ContactForm";
-import SpecList from "../components/SpecList";
+import { digits } from "../components/ContactDock";
+import Icon, { type IconName } from "../components/Icon";
+import MapEmbed from "../components/MapEmbed";
+import SocialIcon from "../components/SocialIcon";
+import Weights from "../components/Weights";
 
 /**
- * How to reach the shop, and the form that reaches it. The details at the
- * left are drawn only where the owner has given them: a shop with no street
- * address shows no "Find us" row, and never a sentence about what is missing.
+ * CALL, MESSAGE OR VISIT. The ways to reach the shop at the left, each on its
+ * own mark — phone, Zalo, email, the address, the hours — and the form on the
+ * pink panel at the right. Under them the map, and beside it the twelve
+ * districts the shop delivers to with what each costs.
  */
 export default function Contact() {
   usePageMeta("pages.contact.title", "pages.contact.description");
   const phone = useContent("contact.phone");
+  const zalo = useContent("contact.zalo");
   const email = useContent("contact.email");
   const address = useContent("contact.address");
   const hours = useContent("contact.hours");
+  const zones = useCollection<Zone>("zones", { sort: "fee", pageSize: 50 }).items;
+  const shop = useRecord<Shop>("shop", "mayngot").item;
+  const rows: { icon: IconName | "zalo"; label: string; value: string; href?: string; testid: string }[] = [
+    { icon: "phone", label: "pages.contact.phone", value: phone, href: phone ? `tel:${digits(phone)}` : undefined, testid: "contact-phone" },
+    { icon: "zalo", label: "pages.contact.zalo", value: zalo, href: zalo ? `https://zalo.me/${digits(zalo)}` : undefined, testid: "contact-zalo" },
+    { icon: "mail", label: "pages.contact.email", value: email, href: email ? `mailto:${email}` : undefined, testid: "contact-email" },
+    { icon: "address", label: "pages.contact.address", value: address, testid: "contact-address" },
+    { icon: "hours", label: "pages.contact.hours", value: hours, testid: "contact-hours" },
+  ];
   return (
-    <div className="py-8">
-      <h1 data-testid="contact-heading" className="text-[length:var(--size-h1)] leading-tight text-ink"><T k="contact.heading" /></h1>
-      <T k="pages.contact.lead" as="p" className="mt-6 max-w-[52ch] text-sm leading-relaxed text-ink-soft" />
-      <section className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
-        <ContactForm className="min-w-0 flex-1 lg:max-w-[40rem]" />
-        <div className="rounded bg-surface p-6 lg:w-96 lg:shrink-0">
-          <SpecList items={[
-            [<T key="p" k="pages.contact.phone" />, phone && <a href={`tel:${phone}`} className="font-medium text-accent hover:underline">{phone}</a>],
-            [<T key="e" k="pages.contact.email" />, email && <a href={`mailto:${email}`} className="font-medium text-accent hover:underline">{email}</a>],
-            [<T key="a" k="pages.contact.address" />, address],
-            [<T key="h" k="pages.contact.hours" />, hours],
-          ]} />
+    <div className="pt-10">
+      <section className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-6">
+          <h1 data-testid="contact-heading" className="text-[length:var(--size-h1)] leading-[1.12] text-ink"><Weights k="pages.contact.heading" /></h1>
+          <T k="pages.contact.lead" as="p" className="mt-5 max-w-[50ch] text-sm leading-relaxed text-ink-soft" />
+          <ul className="mt-8 border-t border-line">
+            {rows.filter((r) => r.value).map((r) => {
+              const inner = (
+                <>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-ink">
+                    {r.icon === "zalo" ? <SocialIcon network="zalo" size={18} /> : <Icon name={r.icon} size={18} />}
+                  </span>
+                  <span className="min-w-0">
+                    <T k={r.label} className="block text-xs uppercase tracking-wider text-ink-soft" />
+                    <span className="block font-medium text-ink">{r.value}</span>
+                  </span>
+                  {r.href && <Icon name="arrow-out" size={16} className="ml-auto shrink-0 text-ink-soft" />}
+                </>
+              );
+              return (
+                <li key={r.label} className="border-b border-line">
+                  {r.href ? (
+                    <a href={r.href} data-testid={r.testid} target={r.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
+                      className="flex items-center gap-4 py-4 hover:bg-surface">{inner}</a>
+                  ) : (
+                    <div data-testid={r.testid} className="flex items-center gap-4 py-4">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="rounded bg-[var(--accent-soft)] p-6 sm:p-8 lg:col-span-6 lg:p-10">
+          <T k="pages.contact.form_heading" as="h2" className="text-2xl font-bold text-ink" />
+          <T k="pages.contact.form_line" as="p" className="mt-2 text-sm text-ink" />
+          <ContactForm className="mt-6" />
+        </div>
+      </section>
+
+      <section id="delivery" className="grid gap-10 py-24 lg:grid-cols-12 lg:gap-12">
+        <div className="overflow-hidden rounded lg:col-span-7">
+          <MapEmbed className="h-80 w-full lg:h-full lg:min-h-[28rem]" />
+        </div>
+        <div className="lg:col-span-5">
+          <h2 className="text-[length:var(--size-h2)] leading-tight text-ink"><Weights k="pages.contact.delivery" /></h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            <T k="pages.contact.delivery_line" />{" "}
+            {shop && <span className="font-semibold tabular-nums text-ink">{formatPrice(shop.free_delivery_from)}</span>}
+          </p>
+          <table className="mt-6 w-full text-sm">
+            <caption className="sr-only"><T k="pages.contact.delivery_caption" /></caption>
+            <tbody>
+              {zones.map((z) => (
+                <tr key={z.id} data-record={`zones:${z.id}`} className="border-b border-line">
+                  <td className="py-2.5 text-ink">{z.name}</td>
+                  <td className="py-2.5 text-ink-soft">{z.time}</td>
+                  <td className="py-2.5 text-right font-semibold tabular-nums text-ink">{formatPrice(z.fee)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>
