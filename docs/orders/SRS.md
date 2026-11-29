@@ -410,7 +410,7 @@ Behaviour:
 | AC-16 | The server is unreachable | The page is read | The sentence "We could not reach the shop just now. Please try again, or call us." and "Look up an order" show |
 | AC-17 | The answer is pending | The page is read | A blank wait area, no order content |
 | AC-18 | The card "Something to change?" | The buttons are read | "Call us" is `tel:0901234567`; the Zalo button is `https://zalo.me/0901234567` |
-| AC-19 | The owner changes the status in `admin` | The page is reloaded | The new status word shows |
+| AC-19 | The order's status is changed to "baking" | The page is reloaded | The new status word shows. *Until ADMIN-008 is merged there is no admin desk: Test changes the status in the database. Once it is, the owner changes it in `admin`.* |
 | AC-20 | The order page | The browser's stored data is cleared | The page works the same (no local copy is used) |
 
 **Failure, boundary and permission behaviour**
