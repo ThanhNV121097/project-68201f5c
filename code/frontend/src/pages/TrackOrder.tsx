@@ -1,4 +1,40 @@
 import { useState, type FormEvent } from "react";
+
+function Missing() {
+  return (
+    <div className="pt-12">
+      <T k="pages.order.missing" as="h1" className="text-[length:var(--size-h1)] leading-[1.12] text-ink" />
+      <T k="pages.order.missing_line" as="p" className="mt-4 max-w-[52ch] text-sm text-ink-soft" />
+      <Link to="/track" className="mt-6 inline-flex rounded-full bg-accent px-8 py-3.5 text-sm font-medium text-accent-ink"><T k="pages.order.try_again" /></Link>
+    </div>
+  );
+}
+
+/** An order opened by its code alone asks for its phone number first. */
+function Verify({ order, onPhone }: { order: Order; onPhone: (digits: string) => void }) {
+  const wrongPhone = useContent("pages.order.wrong_phone");
+  const [problem, setProblem] = useState("");
+  const verify = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const given = String(new FormData(e.currentTarget).get("phone") ?? "");
+    if (!phoneMatches(order, given)) return setProblem(wrongPhone);
+    onPhone(digitsOf(given));
+  };
+  return (
+    <div className="pt-12">
+      <section className="max-w-xl rounded bg-[var(--accent-soft)] p-8 lg:p-10">
+        <p className="text-sm tabular-nums tracking-wider text-ink-soft">{order.code}</p>
+        <T k="pages.order.verify" as="h1" className="mt-3 text-[length:var(--size-h2)] font-bold leading-tight text-ink" />
+        <form onSubmit={verify} className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <input id="verify-phone" name="phone" type="tel" required aria-label={wrongPhone}
+            className="min-w-0 flex-1 appearance-none rounded-full border border-field bg-ground px-5 py-3 text-ink" />
+          <button type="submit" className="rounded-full bg-accent px-7 py-3 font-medium text-accent-ink"><T k="pages.order.show" /></button>
+        </form>
+        {problem && <p role="alert" className="mt-3 text-sm font-medium text-danger">{problem}</p>}
+      </section>
+    </div>
+  );
+}
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { T, useContent } from "../editable";
 import { usePageMeta } from "../seo";
@@ -34,43 +70,11 @@ export default function TrackOrder() {
   const phone = useContent("contact.phone");
   const zalo = useContent("contact.zalo");
   const shopAddress = useContent("contact.address");
-  const wrongPhone = useContent("pages.order.wrong_phone");
-  const [problem, setProblem] = useState("");
   const fresh = params.get("new") === "1";
   const tel = params.get("phone") ?? "";
 
-  if (!order) {
-    return (
-      <div className="pt-12">
-        <T k="pages.order.missing" as="h1" className="text-[length:var(--size-h1)] leading-[1.12] text-ink" />
-        <T k="pages.order.missing_line" as="p" className="mt-4 max-w-[52ch] text-sm text-ink-soft" />
-        <Link to="/track" className="mt-6 inline-flex rounded-full bg-accent px-8 py-3.5 text-sm font-medium text-accent-ink"><T k="pages.order.try_again" /></Link>
-      </div>
-    );
-  }
-
-  if (!demo && !phoneMatches(order, tel)) {
-    const verify = (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      const given = String(new FormData(e.currentTarget).get("phone") ?? "");
-      if (!phoneMatches(order, given)) return setProblem(wrongPhone);
-      setParams({ phone: digitsOf(given) });
-    };
-    return (
-      <div className="pt-12">
-        <section className="max-w-xl rounded bg-[var(--accent-soft)] p-8 lg:p-10">
-          <p className="text-sm tabular-nums tracking-wider text-ink-soft">{order.code}</p>
-          <T k="pages.order.verify" as="h1" className="mt-3 text-[length:var(--size-h2)] font-bold leading-tight text-ink" />
-          <form onSubmit={verify} className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <input id="verify-phone" name="phone" type="tel" required aria-label={wrongPhone}
-              className="min-w-0 flex-1 appearance-none rounded-full border border-field bg-ground px-5 py-3 text-ink" />
-            <button type="submit" className="rounded-full bg-accent px-7 py-3 font-medium text-accent-ink"><T k="pages.order.show" /></button>
-          </form>
-          {problem && <p role="alert" className="mt-3 text-sm font-medium text-danger">{problem}</p>}
-        </section>
-      </div>
-    );
-  }
+  if (!order) return <Missing />;
+  if (!demo && !phoneMatches(order, tel)) return <Verify order={order} onPhone={(p) => setParams({ phone: p })} />;
 
   const pickup = order.mode === "pickup";
   const word = pickup && order.status === "delivering" ? "ready" : order.status;
