@@ -5,6 +5,9 @@ import { useCollection } from "../data";
 import { formatDate, formatDateTime, formatPrice } from "../lib/format";
 import type { Order, Zone } from "../lib/shop";
 
+const useT = (k: string) => useContent(`pages.admin.order.${k}`);
+const useCol = (k: string) => useContent(`pages.admin.orders.${k}`);
+
 function Facts({ rows }: { rows: readonly (readonly [string, ReactNode])[] }) {
   return (
     <dl className="grid gap-4 text-sm sm:grid-cols-2">
@@ -21,34 +24,39 @@ function Facts({ rows }: { rows: readonly (readonly [string, ReactNode])[] }) {
 /** Everything else about the order, read only, on the three tabs. */
 export default function OrderTabs({ order }: { order: Order }) {
   const zones = useCollection<Zone>("zones", { pageSize: 100 }).items;
-  const t = (k: string) => useContent(`pages.admin.order.${k}`);
-  const col = (k: string) => useContent(`pages.admin.orders.${k}`);
   const how = useContent(order.mode === "pickup" ? "pages.admin.orders.pickup" : "pages.admin.orders.delivery");
   const district = zones.find((z) => z.id === order.district)?.name ?? order.district;
+  const note = [useT("note"), order.note] as const;
+  const pickupNote = useT("pickup_note");
   const delivery = order.mode === "delivery"
-    ? ([[t("district"), district], [t("address"), order.address], [t("note"), order.note]] as const)
-    : ([[t("pickup_note"), ""], [t("note"), order.note]] as const);
+    ? <Facts rows={[[useT("district"), district], [useT("address"), order.address], note]} />
+    : (
+      <div className="flex flex-col gap-4">
+        <p className="text-sm text-ink-soft">{pickupNote}</p>
+        <Facts rows={[note]} />
+      </div>
+    );
   return (
     <Sections
       tabs={[
         {
-          label: t("tab_basics"),
+          label: useT("tab_basics"),
           content: (
             <Facts rows={[
-              [col("col_customer"), order.customer], [t("phone"), order.phone],
-              [col("col_day"), formatDate(order.date, "long")], [col("col_time"), order.slot],
-              [col("col_how"), how],
+              [useCol("col_customer"), order.customer], [useT("phone"), order.phone],
+              [useCol("col_day"), formatDate(order.date, "long")], [useCol("col_time"), order.slot],
+              [useCol("col_how"), how],
             ]} />
           ),
         },
-        { label: t("tab_delivery"), content: <Facts rows={delivery} /> },
+        { label: useT("tab_delivery"), content: delivery },
         {
-          label: t("tab_money"),
+          label: useT("tab_money"),
           content: (
             <Facts rows={[
-              [t("subtotal"), formatPrice(order.subtotal)], [t("fee"), formatPrice(order.delivery_fee)],
-              [t("total"), formatPrice(order.total)], [t("payment"), t("cod")],
-              [t("placed"), formatDateTime(order.placed, "medium")],
+              [useT("subtotal"), formatPrice(order.subtotal)], [useT("fee"), formatPrice(order.delivery_fee)],
+              [useT("total"), formatPrice(order.total)], [useT("payment"), useT("cod")],
+              [useT("placed"), formatDateTime(order.placed, "medium")],
             ]} />
           ),
         },
