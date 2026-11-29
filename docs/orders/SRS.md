@@ -364,6 +364,7 @@ Behaviour:
 | AC-8 | Wrong code, right phone | "Find my order" is pressed | The identical sentence shows |
 | AC-9 | The server is unreachable | "Find my order" is pressed | "We could not reach the shop just now. Please try again, or call us." shows |
 | AC-10 | Code typed in lower case | It is read | It shows in capitals |
+| AC-11 | The lookup answers 429 (eleven lookups within one minute from this address) | "Find my order" is pressed | The alert line "Too many tries. Please wait a minute, or call us." shows on `/track`; the customer stays and no navigation happens |
 
 **Failure, boundary and permission behaviour**
 
