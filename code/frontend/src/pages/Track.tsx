@@ -8,7 +8,7 @@ import { digits } from "../components/ContactDock";
 import Icon, { type IconName } from "../components/Icon";
 import Weights from "../components/Weights";
 
-const ICONS: IconName[] = ["done", "fresh", "shipping", "gift"];
+const ICONS: IconName[] = ["done", "food", "shipping", "gift"];
 
 /**
  * WHERE IS MY CAKE: one pink band with the question as its heading and the two
