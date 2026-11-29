@@ -23,6 +23,8 @@ export default function Contact() {
   const email = useContent("contact.email");
   const address = useContent("contact.address");
   const hours = useContent("contact.hours");
+  const name = useContent("site.name");
+  const mapsHref = address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${address}`.trim())}` : undefined;
   const zones = useCollection<Zone>("zones", { sort: "fee", pageSize: 50 }).items;
   const shop = useRecord<Shop>("shop", "mayngot").item;
   const tableLabel = useContent("pages.contact.delivery_caption");
@@ -77,8 +79,29 @@ export default function Contact() {
       </section>
 
       <section id="delivery" className="grid gap-10 py-24 lg:grid-cols-12 lg:gap-12">
-        <div className="overflow-hidden rounded lg:col-span-7">
-          <MapEmbed className="h-80 w-full lg:h-full lg:min-h-[28rem]" />
+        {/* The map, with the address and the way to it always on top: where the
+            map is slow or cannot load, the slot still says where the shop is. */}
+        <div data-testid="contact-map" className="relative h-96 overflow-hidden rounded bg-surface lg:col-span-7 lg:h-auto lg:min-h-[28rem]">
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-ink-soft">
+            <Icon name="address" size={40} />
+          </div>
+          <MapEmbed className="absolute inset-0 h-full" />
+          {address && (
+            <div className="absolute inset-x-3 bottom-3 flex flex-col gap-3 rounded border border-line bg-ground p-4 sm:inset-x-4 sm:bottom-4 sm:flex-row sm:items-center sm:gap-4">
+              <span className="flex min-w-0 items-start gap-3">
+                <Icon name="address" size={18} className="mt-0.5 text-ink" />
+                <span className="min-w-0">
+                  <span className="block font-medium text-ink">{name}</span>
+                  <span className="block text-sm text-ink-soft">{address}</span>
+                </span>
+              </span>
+              <a href={mapsHref} target="_blank" rel="noreferrer" data-testid="contact-map-open"
+                className="inline-flex shrink-0 items-center gap-2 self-start whitespace-nowrap rounded bg-accent px-4 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90 sm:ml-auto sm:self-auto">
+                <T k="pages.contact.map_open" />
+                <Icon name="arrow-out" size={16} />
+              </a>
+            </div>
+          )}
         </div>
         <div className="lg:col-span-5">
           <h2 className="text-[length:var(--size-h2)] leading-tight text-ink"><Weights k="pages.contact.delivery" /></h2>
