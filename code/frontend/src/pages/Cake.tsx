@@ -38,6 +38,8 @@ export default function Cake() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const placeholder = useContent("pages.cake.message_placeholder");
+  const letters = useContent("pages.cake.letters");
+  const dayBefore = useContent("pages.cake.day_before");
   if (!item) {
     if (loading) return <div className="min-h-[60vh]" />;
     return (
@@ -160,8 +162,8 @@ export default function Cake() {
             [<T key="v" k="pages.cake.spec_serves" />, sizes.map((s) => `${s.label}: ${s.serves}`).join(" · ")],
             [<T key="a" k="pages.cake.spec_contains" />, item.allergens],
             [<T key="k" k="pages.cake.spec_keeps" />, item.keeps],
-            [<T key="m" k="pages.cake.spec_message" />, shop ? `${shop.message_limit} ${useContentless("letters")}` : undefined],
-            [<T key="o" k="pages.cake.spec_order" />, shop?.cutoff ? `${shop.cutoff}` : undefined],
+            [<T key="m" k="pages.cake.spec_message" />, shop ? `${shop.message_limit} ${letters}` : undefined],
+            [<T key="o" k="pages.cake.spec_order" />, shop?.cutoff ? `${shop.cutoff} ${dayBefore}` : undefined],
           ]} />
           <ProductTabs className="mt-10" tabs={[
             { label: <T k="pages.cake.tab_about" />, content: item.description },
@@ -189,9 +191,4 @@ export default function Cake() {
       </RelatedRow>
     </div>
   );
-}
-
-/** A word for a figure in the facts table, read from content.json. */
-function useContentless(word: "letters"): string {
-  return word;
 }
