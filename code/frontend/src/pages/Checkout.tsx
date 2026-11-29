@@ -157,7 +157,7 @@ export default function Checkout() {
             {lines.map((l) => {
               const v = readVariant(l.variant);
               return (
-                <li key={`${l.id}-${l.variant ?? ""}`} className="flex gap-4">
+                <li key={`${l.id}-${l.variant ?? ""}`} data-record={`products:${l.id}`} className="flex gap-4">
                   <span className="w-16 shrink-0"><ProductImage src={l.image} alt={l.name} aspect="1/1" className="rounded-[var(--radius-sm)]" /></span>
                   <span className="min-w-0 flex-1 text-sm">
                     <span className="block font-semibold text-ink">{l.name}</span>
