@@ -473,7 +473,7 @@ Behaviour:
 
 | Area | Requirement |
 |---|---|
-| Responsive | Layout follows the design's breakpoints: single column and mobile menu below 640px, StatusLine four columns from 640px, desktop nav and no dock from 1024px |
+| Responsive | Layout follows the design's breakpoints: mobile menu and dock below 1024px; desktop navigation, "Sign in" link and no dock from 1024px |
 | Accessibility | Icon-only buttons carry a label; size chips and bag-line choices are radio groups; the bag drawer traps focus and closes on Esc; text contrast is as in the design system's audit (≥ 4.5:1 for text). Known deviation recorded in the design system: field borders are about 2.8:1 and no explicit focus ring is drawn |
 | Localisation | Words are the owner's, as in `content.json` (English, with the owner's Vietnamese hours line); prices are in VND with a dot as thousands separator and "₫" (e.g. 15.000 ₫); dates are formatted for `vi-VN` |
 | Motion | The "lively" motion level; reduced-motion visitors get no motion |
