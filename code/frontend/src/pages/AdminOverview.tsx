@@ -1,11 +1,11 @@
 import { useContent } from "../editable";
 import OverviewPage from "../components/admin/OverviewPage";
 import DataTable, { type Column } from "../components/DataTable";
-import TableFilters, { Badge, FilterSelect } from "../components/TableFilters";
+import TableFilters, { Badge, FilterSelect, SearchBox } from "../components/TableFilters";
 import { useTableQuery } from "../lib/table";
 import { useCollection } from "../data";
 import { formatDate, formatPrice } from "../lib/format";
-import { isoDay, type Order, type Product } from "../lib/shop";
+import { digitsOf, isoDay, type Order, type Product } from "../lib/shop";
 import { STATUS_TONE, useAdminNav } from "./admin-nav";
 
 /**
@@ -24,9 +24,15 @@ export default function AdminOverview() {
   const t = useTableQuery();
   const day = t.get("day");
   const status = t.get("status");
+  // The search finds an order by its code, the customer's name or the phone
+  // they gave, among the days the list is showing.
+  const text = t.q.toLowerCase();
+  const dialled = digitsOf(t.q);
   const soon = orders
     .filter((o) => (day ? o.date === day : o.date === today || o.date === tomorrow))
     .filter((o) => !status || o.status === status)
+    .filter((o) => !text || o.code.toLowerCase().includes(text) || o.customer.toLowerCase().includes(text)
+      || (dialled.length >= 3 && digitsOf(o.phone).includes(dialled)))
     .sort((a, b) => `${a.date}${a.slot}`.localeCompare(`${b.date}${b.slot}`));
   const words: Record<string, string> = {
     received: useContent("track.steps.received"),
@@ -53,7 +59,7 @@ export default function AdminOverview() {
       nav={nav}
       stats={[
         { label: useContent("pages.admin.overview.tomorrow"), value: orders.filter((o) => o.date === tomorrow).length, icon: "date", to: `/admin/orders?date=${tomorrow}`,
-          note: formatDate(tomorrow, "long") },
+          note: formatDate(tomorrow, "medium") },
         { label: useContent("pages.admin.overview.baking"), value: orders.filter((o) => o.status === "baking").length, icon: "food", to: "/admin/orders?status=baking",
           note: useContent("pages.admin.overview.baking_note") },
         { label: useContent("pages.admin.overview.waiting"), value: orders.filter((o) => o.status === "received").length, icon: "notify", to: "/admin/orders?status=received",
@@ -66,6 +72,7 @@ export default function AdminOverview() {
         content: (
           <>
           <TableFilters onClear={t.filtering ? t.clear : undefined}>
+            <SearchBox value={t.q} onChange={t.setQ} placeholder={useContent("pages.admin.overview.search")} />
             <FilterSelect label={useContent("pages.admin.overview.day")} value={day} onChange={(v) => t.set("day", v)}
               options={[[today, useContent("pages.admin.overview.today")], [tomorrow, useContent("pages.admin.overview.tomorrow_short")]]} />
             <FilterSelect label={useContent("pages.admin.orders.col_status")} value={status} onChange={(v) => t.set("status", v)}
