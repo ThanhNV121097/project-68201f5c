@@ -58,17 +58,18 @@ export default function Cakes() {
         {one && (<><Icon name="next" size={14} /><span className="text-ink">{one.name}</span></>)}
       </nav>
 
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      {/* The counter's heading on ganache: what is on it, how many, and the search. */}
+      <div className="flex flex-col gap-6 rounded bg-accent p-6 text-accent-ink sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:p-10">
         <div>
-          <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-ink">
+          <h1 className="text-[length:var(--size-h1)] leading-[1.12] text-accent-ink">
             {one ? <span className="font-bold">{one.name}</span> : <Weights k="pages.cakes.heading" />}
           </h1>
           <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-            <p data-testid="shop-count" className="flex shrink-0 items-baseline gap-2 text-sm text-ink-soft">
-              <span className="text-2xl font-bold tabular-nums text-ink">{total}</span><T k="pages.cakes.count" />
+            <p data-testid="shop-count" className="flex shrink-0 items-baseline gap-2 text-sm text-accent-ink/75">
+              <span className="text-2xl font-bold tabular-nums text-accent-ink">{total}</span><T k="pages.cakes.count" />
             </p>
-            {one?.line ? <p className="max-w-[52ch] text-sm leading-relaxed text-ink-soft">{one.line}</p>
-              : <T k="pages.cakes.line" as="p" className="max-w-[52ch] text-sm leading-relaxed text-ink-soft" />}
+            {one?.line ? <p className="max-w-[52ch] text-sm leading-relaxed text-accent-ink/75">{one.line}</p>
+              : <T k="pages.cakes.line" as="p" className="max-w-[52ch] text-sm leading-relaxed text-accent-ink/75" />}
           </div>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
