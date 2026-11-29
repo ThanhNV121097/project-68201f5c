@@ -81,13 +81,15 @@ export default function Contact() {
       <section id="delivery" className="grid gap-10 py-24 lg:grid-cols-12 lg:gap-12">
         {/* The map, with the address and the way to it always on top: where the
             map is slow or cannot load, the slot still says where the shop is. */}
-        <div data-testid="contact-map" className="relative h-96 overflow-hidden rounded bg-surface lg:col-span-7 lg:h-auto lg:min-h-[28rem]">
-          <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-ink-soft">
-            <Icon name="address" size={40} />
+        <div data-testid="contact-map" className="flex flex-col overflow-hidden rounded bg-surface lg:col-span-7">
+          <div className="relative h-80 lg:h-auto lg:min-h-[24rem] lg:flex-1">
+            <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-ink-soft">
+              <Icon name="address" size={40} />
+            </div>
+            <MapEmbed className="absolute inset-0 h-full rounded-b-none" />
           </div>
-          <MapEmbed className="absolute inset-0 h-full" />
           {address && (
-            <div className="absolute inset-x-3 bottom-3 flex flex-col gap-3 rounded border border-line bg-ground p-4 sm:inset-x-4 sm:bottom-4 sm:flex-row sm:items-center sm:gap-4">
+            <div className="flex flex-col gap-3 border-t border-line p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
               <span className="flex min-w-0 items-start gap-3">
                 <Icon name="address" size={18} className="mt-0.5 text-ink" />
                 <span className="min-w-0">
