@@ -104,6 +104,8 @@ Behaviour:
 | AC-10 | A session 7 days and 1 minute old | "Who am I" is asked | 401 |
 | AC-11 | Over https | The cookie is read | It carries Secure |
 | AC-12 | A body with an empty password | Sign-in | 401 (not 500) |
+| AC-13 | 20 failed attempts from one IP address within 15 minutes, spread over different emails so that no email has reached 5 | A 21st attempt from that address, with a right email and password | 429 with `Retry-After`; no session |
+| AC-14 | The same IP lock | 15 minutes pass | The right password signs in |
 
 **Failure, boundary and permission behaviour**
 
