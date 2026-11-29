@@ -93,7 +93,7 @@ function listOf(v: unknown): string[] {
 }
 
 export const kindsGateway: Gateway = {
-  async save(values) {
+  async save(values): Promise<Outcome> {
     const name = String(values.name ?? "").trim();
     if (!name) return { fields: { name: "Name is needed" } };
     if (listOf(values.sizes).length !== listOf(values.serves).length) {
