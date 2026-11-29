@@ -465,6 +465,7 @@
       },
       "hours": "Open",
       "lead": "Ask about a cake, a size or a delivery. We answer the phone and Zalo during opening hours.",
+      "map_open": "Open in Google Maps",
       "phone": "Phone",
       "title": "Contact",
       "zalo": "Zalo"
